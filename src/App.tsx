@@ -2,14 +2,18 @@ import React, { useState, useEffect } from "react";
 import { socket } from "./socketio/socket";
 import { ConnectionManager } from "./socketio/components/ConnectionManager";
 import { ConnectionState } from "./socketio/components/ConnectionState";
-// import { Events } from "./components/Events";
-// import { MyForm } from "./components/MyForm";
+import { MyForm } from "./socketio/components/MyForm";
+import { Events } from "./socketio/components/Events";
 
 export default function App() {
   const [isConnected, setIsConnected] = useState(socket.connected);
-  // const [fooEvents, setFooEvents] = useState([]);
+  const [fooEvents, setFooEvents] = useState<string[]>([]);
 
   useEffect(() => {
+    function onFooEvent(value: string) {
+      setFooEvents((previous) => [...previous, value]);
+    }
+
     function onConnect() {
       setIsConnected(true);
     }
@@ -18,18 +22,14 @@ export default function App() {
       setIsConnected(false);
     }
 
-    // function onFooEvent(value) {
-    //   setFooEvents((previous) => [...previous, value]);
-    // }
-
     socket.on("connect", onConnect);
     socket.on("disconnect", onDisconnect);
-    // socket.on("foo", onFooEvent);
+    socket.on("foo", onFooEvent);
 
     return () => {
       socket.off("connect", onConnect);
       socket.off("disconnect", onDisconnect);
-      // socket.off("foo", onFooEvent);
+      socket.off("foo", onFooEvent);
     };
   }, []);
 
@@ -39,7 +39,7 @@ export default function App() {
       <ConnectionState isConnected={isConnected} />
       {/* <Events events={fooEvents} /> */}
       <ConnectionManager />
-      {/* <MyForm /> */}
+      <MyForm />
     </div>
   );
 }
