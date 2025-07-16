@@ -4,10 +4,12 @@ import { ConnectionManager } from "./socketio/components/ConnectionManager";
 import { ConnectionState } from "./socketio/components/ConnectionState";
 import { MyForm } from "./socketio/components/MyForm";
 import { Events } from "./socketio/components/Events";
+import { v4 as uuidv4 } from "uuid";
 
 export default function App() {
   const [isConnected, setIsConnected] = useState(socket.connected);
   const [fooEvents, setFooEvents] = useState<string[]>([]);
+  const [userId, setUserId] = useState<string>(uuidv4());
 
   useEffect(() => {
     const onMessageSent = (value: string) =>
@@ -31,6 +33,7 @@ export default function App() {
   return (
     <div className="App">
       <h1>Socket.IO Client</h1>
+      <h2>User ID: {userId}</h2>
       <ConnectionState isConnected={isConnected} />
       <ConnectionManager />
       <Events events={fooEvents} />
