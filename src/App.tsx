@@ -5,15 +5,18 @@ import { ConnectionState } from "./socketio/components/ConnectionState";
 import { MyForm } from "./socketio/components/MyForm";
 import { Events } from "./socketio/components/Events";
 import { v4 as uuidv4 } from "uuid";
+import Lobby from "./lobby/Lobby";
+// import type { LobbyType } from "./types";
 
 export default function App() {
   const [isConnected, setIsConnected] = useState(socket.connected);
-  const [fooEvents, setFooEvents] = useState<string[]>([]);
   const [userId, setUserId] = useState<string>(uuidv4());
+
+  const [mainChat, setMainChat] = useState<string[]>([]);
 
   useEffect(() => {
     const onMessageSent = (value: string) =>
-      setFooEvents((previous) => [...previous, value]);
+      setMainChat((previous) => [...previous, value]);
 
     const onConnect = () => setIsConnected(true);
 
@@ -36,8 +39,10 @@ export default function App() {
       <h2>User ID: {userId}</h2>
       <ConnectionState isConnected={isConnected} />
       <ConnectionManager />
-      <Events events={fooEvents} />
+      <Events chat={mainChat} />
       <MyForm />
+
+      <Lobby />
     </div>
   );
 }

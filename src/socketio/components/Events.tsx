@@ -1,8 +1,8 @@
-export function Events({ events }: { events: string[] }) {
+export function Events({ chat }: { chat: string[] }) {
   return (
     <ul>
       Chat
-      {events.map((event, index) => (
+      {chat.map((event, index) => (
         <li key={index}>{event}</li>
       ))}
     </ul>
