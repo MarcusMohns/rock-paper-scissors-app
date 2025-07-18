@@ -6,11 +6,12 @@ import { MyForm } from "./socketio/components/MyForm";
 import { Events } from "./socketio/components/Events";
 import { v4 as uuidv4 } from "uuid";
 import Lobby from "./lobby/Lobby";
+import { UserContext } from "./Context";
 // import type { LobbyType } from "./types";
 
 export default function App() {
   const [isConnected, setIsConnected] = useState(socket.connected);
-  const [userId, setUserId] = useState<string>(uuidv4());
+  const [userName, setUserName] = useState<string>(uuidv4());
 
   const [mainChat, setMainChat] = useState<string[]>([]);
 
@@ -34,15 +35,17 @@ export default function App() {
   }, []);
 
   return (
-    <div className="App">
-      <h1>Socket.IO Client</h1>
-      <h2>User ID: {userId}</h2>
-      <ConnectionState isConnected={isConnected} />
-      <ConnectionManager />
-      <Events chat={mainChat} />
-      <MyForm />
+    <UserContext value={userName}>
+      <div className="App">
+        <h1>Socket.IO Client</h1>
+        <h2>Username: {userName}</h2>
+        <ConnectionState isConnected={isConnected} />
+        <ConnectionManager />
+        <Events chat={mainChat} />
+        <MyForm />
 
-      <Lobby />
-    </div>
+        <Lobby />
+      </div>
+    </UserContext>
   );
 }
