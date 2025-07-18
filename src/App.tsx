@@ -7,11 +7,16 @@ import { Events } from "./socketio/components/Events";
 import { v4 as uuidv4 } from "uuid";
 import Lobby from "./lobby/Lobby";
 import { UserContext } from "./Context";
-// import type { LobbyType } from "./types";
+import type { UserType } from "./types";
 
 export default function App() {
   const [isConnected, setIsConnected] = useState(socket.connected);
-  const [userName, setUserName] = useState<string>(uuidv4());
+  const [user, setUser] = useState<UserType>({
+    name: "unnamed",
+    id: uuidv4(),
+  });
+
+  console.log(user);
 
   const [mainChat, setMainChat] = useState<string[]>([]);
 
@@ -35,10 +40,10 @@ export default function App() {
   }, []);
 
   return (
-    <UserContext value={userName}>
+    <UserContext value={user}>
       <div className="App">
         <h1>Socket.IO Client</h1>
-        <h2>Username: {userName}</h2>
+        <h2>Username: {user.name}</h2>
         <ConnectionState isConnected={isConnected} />
         <ConnectionManager />
         <Events chat={mainChat} />
