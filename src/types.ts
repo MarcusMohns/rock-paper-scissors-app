@@ -17,3 +17,15 @@ export type ChatMessageType = {
   name: string;
   message: string;
 };
+
+export type MessageType = {
+  message: string;
+  username: string;
+  date: string;
+};
+
+export type RoomsType = {
+  lobby: LobbyType;
+  joinRoom: (roomName: string) => void;
+  createRoom: () => void;
+};
