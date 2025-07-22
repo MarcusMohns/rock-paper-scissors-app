@@ -4,6 +4,7 @@ import { useState, useEffect, useCallback } from "react";
 import LobbyChat from "./components/LobbyChat";
 import Rooms from "./components/Rooms";
 import Box from "@mui/material/Box";
+import Typography from "@mui/material/Typography";
 
 const Lobby = () => {
   const [lobby, setLobby] = useState<LobbyType>({
@@ -37,13 +38,15 @@ const Lobby = () => {
 
   return (
     <Box>
-      <h2>Lobby</h2>
+      <Typography variant="h4">Lobby</Typography>
       <Box
         sx={{
           display: "flex",
-          flexDirection: "row",
+          flexDirection: { xs: "column", md: "row" },
           width: "100%",
           justifyContent: "space-between",
+          gap: 5,
+          p: 2,
         }}
       >
         <Rooms lobby={lobby} joinRoom={joinRoom} createRoom={createRoom} />

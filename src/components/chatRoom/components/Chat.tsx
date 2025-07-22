@@ -8,19 +8,25 @@ import Typography from "@mui/material/Typography";
 
 const Chat = ({ chat }: { chat: MessageType[] }) => {
   return (
-    <List>
+    <List
+      sx={{
+        minHeight: { xs: "50vh", sm: "30vh" },
+        overflow: "auto",
+        maxHeight: "50vh",
+        mb: 3,
+      }}
+    >
       {chat.map((chatMessage, index) => (
         <ListItem
           sx={{
             bgcolor: "primary.light",
-            borderBottom: "1px solid #999",
-            borderTop: "1px solid #999",
+            borderRadius: 3,
             my: 1,
           }}
           key={index}
         >
           <ListItemIcon>
-            <Avatar sx={{ bgcolor: "primary.dark" }}>
+            <Avatar sx={{ bgcolor: "secondary.main" }}>
               {chatMessage.username[0]}
             </Avatar>
           </ListItemIcon>

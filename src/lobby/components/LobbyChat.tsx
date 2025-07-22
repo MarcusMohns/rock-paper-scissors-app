@@ -3,6 +3,7 @@ import { socket } from "../../socketio/socket.ts";
 import type { MessageType } from "../../types.ts";
 import ChatRoom from "../../components/chatRoom/ChatRoom.tsx";
 import Box from "@mui/material/Box";
+import { Typography } from "@mui/material";
 
 const LobbyChat = () => {
   const [lobbyChat, setLobbyChat] = useState<MessageType[]>([]);
@@ -18,8 +19,16 @@ const LobbyChat = () => {
   }, []);
 
   return (
-    <Box sx={{ width: "100%", p: 2, border: "1px solid #ccc" }}>
-      <h2>Lobby Chat</h2>
+    <Box
+      sx={{
+        width: "100%",
+        p: 2,
+        borderRadius: 2,
+        backgroundColor: "background.paper",
+        boxShadow: 2,
+      }}
+    >
+      <Typography variant="h6">Chat</Typography>
       <ChatRoom chat={lobbyChat} room="lobbyChat" />
     </Box>
   );

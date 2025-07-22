@@ -57,18 +57,18 @@ export const lightTheme = createTheme({
     mode: "light",
     background: {
       default: "#fffbf5",
-      paper: "#f4ede2",
+      paper: "#e9d7b9",
     },
     primary: {
       main: "#f3e9d9",
-      light: "#ffffff",
-      dark: "#bd9e71",
+      light: "#f0e8dc",
+      dark: "#e2d2b8",
       contrastText: "#000000",
     },
     secondary: {
-      main: "#f1e5d2",
-      light: "#cfaf7f",
-      dark: "#849af1",
+      main: "#b9cbe9",
+      light: "#c9d5e9",
+      dark: "#a6bde4",
       contrastText: "#000000",
     },
     success: {
@@ -87,7 +87,6 @@ export const lightTheme = createTheme({
       main: "#3f3939",
       light: "#696060",
       dark: "#2c2727",
-      contrastText: "#dfdfdf",
     },
     warning: {
       main: "#e6c56a",

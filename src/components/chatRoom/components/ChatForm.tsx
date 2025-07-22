@@ -35,19 +35,19 @@ const ChatForm = ({ room }: { room: string }) => {
   }
 
   return (
-    <Box component="form" onSubmit={onSubmit} noValidate autoComplete="off">
+    <Box component="form" onSubmit={onSubmit} noValidate sx={{ mt: "auto" }}>
       <Input
         sx={{
           borderRadius: "4px",
           padding: "8px",
-          backgroundColor: "secondary.main",
+          backgroundColor: "primary.light",
         }}
+        spellCheck="false"
         type="text"
         placeholder="Type your message here..."
         disableUnderline
         error={error}
         fullWidth
-        defaultValue="message"
         endAdornment={
           <Button
             variant="text"
