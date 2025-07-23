@@ -20,6 +20,7 @@ export default function App() {
   const [user, setUser] = useState<UserType>({
     name: "unnamed",
     id: uuidv4(),
+    socketId: socket.id,
   });
 
   useEffect(() => {
@@ -41,10 +42,8 @@ export default function App() {
       <ThemeProvider theme={lightTheme}>
         <CssBaseline />
         <Box className="App">
-          <Navbar />
-          <Container>
-            <h1>Rock Paper Scissors</h1>
-            <h2>Username: {user.name}</h2>
+          <Navbar user={user} />
+          <Container maxWidth="xl" sx={{ mt: 2 }}>
             {/* <ConnectionState isConnected={isConnected} /> */}
             {/* <ConnectionManager /> */}
             {/* <MyForm /> */}
