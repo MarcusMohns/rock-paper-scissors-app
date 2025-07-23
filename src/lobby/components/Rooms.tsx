@@ -27,10 +27,10 @@ const Rooms = ({ lobby, joinRoom, createRoom }: RoomsType) => {
             alignItems: "flex-start",
             display: "flex",
             flexDirection: "column",
-            boxShadow: 2,
+            boxShadow: 1,
           }}
         >
-          <Typography variant="h5">{room.name}</Typography>
+          <Typography variant="h6">{room.name}</Typography>
           <Box
             sx={{
               display: "flex",

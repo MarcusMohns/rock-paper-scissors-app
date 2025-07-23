@@ -69,7 +69,6 @@ export const lightTheme = createTheme({
       main: "#b9cbe9",
       light: "#c9d5e9",
       dark: "#a6bde4",
-      contrastText: "#000000",
     },
     success: {
       main: "#2dbb11",

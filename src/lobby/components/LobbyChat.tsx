@@ -21,11 +21,11 @@ const LobbyChat = () => {
   return (
     <Box
       sx={{
-        width: "100%",
+        width: "40%",
         p: 2,
         borderRadius: 2,
         backgroundColor: "background.paper",
-        boxShadow: 2,
+        boxShadow: 1,
       }}
     >
       <Typography variant="h6">Chat</Typography>
