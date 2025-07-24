@@ -24,7 +24,9 @@ export default function App() {
   });
 
   useEffect(() => {
-    const onConnect = () => setIsConnected(true);
+    const onConnect = () => {
+      setIsConnected(true);
+    };
 
     const onDisconnect = () => setIsConnected(false);
 
