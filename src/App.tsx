@@ -7,7 +7,7 @@ import { useState, useEffect } from "react";
 import { socket } from "./socketio/socket";
 import { ConnectionManager } from "./socketio/components/ConnectionManager";
 import { ConnectionState } from "./socketio/components/ConnectionState";
-
+import Typography from "@mui/material/Typography";
 import { v4 as uuidv4 } from "uuid";
 import Lobby from "./lobby/Lobby";
 import { UserContext } from "./Context";
@@ -20,24 +20,39 @@ export default function App() {
   const [user, setUser] = useState<UserType>({
     name: "unnamed",
     id: uuidv4(),
-    socketId: socket.id,
   });
 
   useEffect(() => {
     const onConnect = () => {
+      // Onconnect set the user preferably from
+      // localstorage - also set user when we edit the name
+      socket.emit("setUser", user);
       setIsConnected(true);
     };
 
     const onDisconnect = () => setIsConnected(false);
 
+    const handleSetUser = (userData: UserType) =>
+      console.log("User set:", userData);
+
     socket.on("connect", onConnect);
     socket.on("disconnect", onDisconnect);
+    socket.on("setUser", handleSetUser);
 
     return () => {
       socket.off("connect", onConnect);
       socket.off("disconnect", onDisconnect);
+      socket.off("setUser", handleSetUser);
     };
-  }, []);
+  }, [user]);
+
+  if (!isConnected) {
+    return (
+      <Box sx={{ textAlign: "center", mt: 5 }}>
+        <Typography variant="h4">Connecting...</Typography>
+      </Box>
+    );
+  }
 
   return (
     <UserContext value={user}>
