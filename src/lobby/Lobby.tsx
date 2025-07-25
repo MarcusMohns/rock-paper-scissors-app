@@ -5,20 +5,16 @@ import LobbyChat from "./components/LobbyChat";
 import Rooms from "./components/Rooms";
 import Box from "@mui/material/Box";
 import Typography from "@mui/material/Typography";
+import UserList from "../components/UserList";
 
 const Lobby = () => {
   const [lobby, setLobby] = useState<LobbyType>({
     rooms: [],
   });
 
-  // const createRoom = () => {
-  //   // TODO Make it so they can name it whatever they want but check if the name is already taken
-  //   socket.emit("createRoom", `${socket.id}'s Room`);
-  //   // What we ewmit is the name and check if the name is already taken .. hopefully we can return something useful form the server
-  // };
-
   const createRoom = useCallback(() => {
-    socket.emit("createRoom", `${socket.id}'s Room`);
+    socket.emit("createRoom", "My room =)");
+    // TODO Check if room exists
   }, []);
 
   const joinRoom = useCallback((roomName: string) => {
@@ -49,6 +45,7 @@ const Lobby = () => {
           p: 2,
         }}
       >
+        <UserList roomName="lobby" />
         <Rooms lobby={lobby} joinRoom={joinRoom} createRoom={createRoom} />
         <LobbyChat />
       </Box>
