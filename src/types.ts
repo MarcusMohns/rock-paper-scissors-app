@@ -1,12 +1,11 @@
 export type UserType = {
   id: string;
   name: string;
-  socketId: string;
 };
 
 export type RoomType = {
   name: string;
-  users: string[];
+  users: UserType[];
 };
 
 export type LobbyType = {

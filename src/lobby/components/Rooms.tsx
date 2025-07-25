@@ -48,11 +48,11 @@ const Rooms = ({ lobby, joinRoom, createRoom }: RoomsType) => {
                 <Chip
                   avatar={
                     <Avatar sx={{ bgcolor: "secondary.dark" }}>
-                      {user[0]}
+                      {user.name[0]}
                     </Avatar>
                   }
-                  label={user}
-                  key={user}
+                  label={user.name}
+                  key={user.name}
                 />
               ))}
             </Stack>
