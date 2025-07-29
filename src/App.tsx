@@ -26,8 +26,9 @@ export default function App() {
     const onConnect = () => {
       // Onconnect set the user preferably from
       // localstorage - also set user when we edit the name
-      socket.emit("setUser", user);
+      // socket.emit("setUser", user);
       setIsConnected(true);
+      socket.emit("connected", user);
     };
 
     const onDisconnect = () => setIsConnected(false);
@@ -60,7 +61,7 @@ export default function App() {
         <CssBaseline />
         <Box className="App">
           <Navbar user={user} />
-          <Container maxWidth="xl" sx={{ mt: 2 }}>
+          <Container component="main" maxWidth={false}>
             {/* <ConnectionState isConnected={isConnected} /> */}
             {/* <ConnectionManager /> */}
             {/* <MyForm /> */}
