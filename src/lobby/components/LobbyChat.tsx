@@ -21,7 +21,8 @@ const LobbyChat = () => {
   return (
     <Box
       sx={{
-        width: "40%",
+        width: { md: "50%" },
+        height: "100%",
         p: 2,
         borderRadius: 2,
         backgroundColor: "background.paper",
