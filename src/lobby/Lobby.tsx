@@ -15,7 +15,7 @@ const Lobby = () => {
   });
 
   const createRoom = useCallback(() => {
-    socket.emit("createRoom", user.id);
+    socket.emit("createRoom", `${user.name}s room`);
     // TODO Check if room exists
   }, [user]);
 
