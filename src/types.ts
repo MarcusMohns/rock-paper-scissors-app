@@ -1,6 +1,7 @@
 export type UserType = {
   id: string;
   name: string;
+  socketId: string;
 };
 
 export type RoomType = {
