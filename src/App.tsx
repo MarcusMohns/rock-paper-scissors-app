@@ -21,6 +21,8 @@ export default function App() {
     name: "unnamed",
     id: uuidv4(),
     socketId: "0",
+    color: "red",
+    themePreference: "light",
   });
 
   const handleSetUser = useCallback((user: UserType) => {

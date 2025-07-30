@@ -2,10 +2,10 @@ import AppBar from "@mui/material/AppBar";
 import Box from "@mui/material/Box";
 import Toolbar from "@mui/material/Toolbar";
 import Typography from "@mui/material/Typography";
-import AccountCircleIcon from "@mui/icons-material/AccountCircle";
 import Popover from "@mui/material/Popover";
 import Button from "@mui/material/Button";
 import TextField from "@mui/material/TextField";
+import Avatar from "@mui/material/Avatar";
 import { useState } from "react";
 
 import type { UserType } from "../types";
@@ -23,6 +23,8 @@ const Navbar = ({
     name: user.name,
     id: user.id,
     socketId: user.socketId,
+    color: user.color,
+    themePreference: user.themePreference,
   });
 
   const handleClick = (event: React.MouseEvent<HTMLButtonElement>) => {
@@ -55,7 +57,7 @@ const Navbar = ({
               {user.name}
             </Typography>
 
-            <AccountCircleIcon sx={{ color: "secondary.dark" }} />
+            <Avatar sx={{ bgcolor: user.color }}>{user.name[0]}</Avatar>
           </Button>
           <Popover open={open} anchorEl={anchorEl} onClose={handleClose}>
             <Box sx={{ p: 2, minHeight: "400px" }}>

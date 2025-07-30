@@ -2,6 +2,8 @@ export type UserType = {
   id: string;
   name: string;
   socketId: string;
+  color: string;
+  themePreference: string;
 };
 
 export type RoomType = {
