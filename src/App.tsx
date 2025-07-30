@@ -3,7 +3,7 @@ import CssBaseline from "@mui/material/CssBaseline";
 import { ThemeProvider } from "@mui/material/styles";
 import { darkTheme, lightTheme } from "./themes.ts";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback } from "react";
 import { socket } from "./socketio/socket";
 import { ConnectionManager } from "./socketio/components/ConnectionManager";
 import { ConnectionState } from "./socketio/components/ConnectionState";
@@ -20,7 +20,12 @@ export default function App() {
   const [user, setUser] = useState<UserType>({
     name: "unnamed",
     id: uuidv4(),
+    socketId: "0",
   });
+
+  const handleSetUser = useCallback((user: UserType) => {
+    socket.emit("setUser", user, (response: UserType) => setUser(response));
+  }, []);
 
   useEffect(() => {
     const onConnect = () => {
@@ -28,22 +33,19 @@ export default function App() {
       // localstorage - also set user when we edit the name
       // socket.emit("setUser", user);
       setIsConnected(true);
-      socket.emit("connected", user);
+      socket.emit("connected", user, (response: UserType) => {
+        setUser(response);
+      });
     };
 
     const onDisconnect = () => setIsConnected(false);
 
-    const handleSetUser = (userData: UserType) =>
-      console.log("User set:", userData);
-
     socket.on("connect", onConnect);
     socket.on("disconnect", onDisconnect);
-    socket.on("setUser", handleSetUser);
 
     return () => {
       socket.off("connect", onConnect);
       socket.off("disconnect", onDisconnect);
-      socket.off("setUser", handleSetUser);
     };
   }, [user]);
 
@@ -60,7 +62,7 @@ export default function App() {
       <ThemeProvider theme={lightTheme}>
         <CssBaseline />
         <Box className="App">
-          <Navbar user={user} />
+          <Navbar user={user} handleSetUser={handleSetUser} />
           <Container component="main" maxWidth={false}>
             {/* <ConnectionState isConnected={isConnected} /> */}
             {/* <ConnectionManager /> */}
