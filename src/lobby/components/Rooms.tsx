@@ -10,20 +10,36 @@ const Rooms = ({ lobby, joinRoom, createRoom }: RoomsType) => {
   return (
     <Box
       sx={{
-        width: "100%",
+        minWidth: { xs: "100%", md: "30%" },
         height: "100%",
+        minHeight: "70vh",
+        p: 2,
+        borderRadius: 2,
         display: "flex",
         flexDirection: "column",
+        backgroundColor: "background.paper",
         gap: 2,
       }}
     >
+      <Stack sx={{ display: "flex", flexDirection: "row", gap: 2 }}>
+        <Typography variant="h5">Rooms</Typography>
+        <Button
+          onClick={createRoom}
+          color="secondary"
+          variant="contained"
+          sx={{ mt: "auto", ml: "auto", width: "max-content" }}
+          size="large"
+        >
+          Create Room
+        </Button>
+      </Stack>
       {lobby.rooms.map((room) => (
         <Box
           key={room.name}
           sx={{
             p: 2,
             borderRadius: 2,
-            backgroundColor: "background.paper",
+            backgroundColor: "primary.main",
             alignItems: "flex-start",
             display: "flex",
             flexDirection: "column",
@@ -47,19 +63,17 @@ const Rooms = ({ lobby, joinRoom, createRoom }: RoomsType) => {
               {room.users.map((user) => (
                 <Chip
                   avatar={
-                    <Avatar sx={{ bgcolor: "secondary.dark" }}>
-                      {user.name[0]}
-                    </Avatar>
+                    <Avatar sx={{ bgcolor: user.color }}>{user.name[0]}</Avatar>
                   }
                   label={user.name}
-                  key={user.name}
+                  key={user.id}
                 />
               ))}
             </Stack>
           </Box>
           <Button
             onClick={() => joinRoom(room.name)}
-            color="primary"
+            color="secondary"
             variant="contained"
             sx={{
               mt: 2,
@@ -69,15 +83,6 @@ const Rooms = ({ lobby, joinRoom, createRoom }: RoomsType) => {
           </Button>
         </Box>
       ))}
-      <Button
-        onClick={createRoom}
-        color="primary"
-        variant="contained"
-        sx={{ mt: "auto" }}
-        size="large"
-      >
-        Create Room
-      </Button>
     </Box>
   );
 };

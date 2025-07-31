@@ -4,6 +4,8 @@ import type { MessageType } from "../../types.ts";
 import ChatRoom from "../../components/chatRoom/ChatRoom.tsx";
 import Box from "@mui/material/Box";
 import { Typography } from "@mui/material";
+import UserList from "../../components/UserList.tsx";
+import Stack from "@mui/material/Stack";
 
 const LobbyChat = () => {
   const [lobbyChat, setLobbyChat] = useState<MessageType[]>([]);
@@ -21,16 +23,21 @@ const LobbyChat = () => {
   return (
     <Box
       sx={{
+        display: "flex",
+        flexDirection: "row",
         width: { md: "50%" },
         height: "100%",
         p: 2,
         borderRadius: 2,
-        backgroundColor: "background.paper",
+        bgcolor: "background.paper",
         boxShadow: 1,
       }}
     >
-      <Typography variant="h6">Chat</Typography>
-      <ChatRoom chat={lobbyChat} room="lobbyChat" />
+      <Stack direction="column" sx={{ flexGrow: 1 }}>
+        <Typography variant="h5">Chat</Typography>
+        <ChatRoom chat={lobbyChat} room="lobbyChat" />
+      </Stack>
+      <UserList roomName="lobby" />
     </Box>
   );
 };

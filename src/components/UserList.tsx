@@ -26,22 +26,19 @@ const UserList = ({ roomName }: { roomName: string }) => {
   return (
     <Box
       sx={{
-        minHeight: "88vh",
-        p: 2,
+        minHeight: "70vh",
+        minWidth: { xs: "30%", md: "30%" },
+        maxWidth: "40%",
+        textAlign: "center",
         borderRadius: 2,
-        boxShadow: 1,
+        ml: 2,
+        backgroundColor: "primary.main",
       }}
     >
-      <Typography variant="h6" sx={{}}>
-        Users in {roomName}
-      </Typography>
+      <Typography variant="h6">Users in {roomName}</Typography>
       <List>
         {usersState.map((user) => (
-          <ListItem
-            key={user.id}
-            disablePadding
-            sx={{ backgroundColor: "background.paper", borderRadius: 2, mb: 1 }}
-          >
+          <ListItem key={user.id} disablePadding sx={{ mb: 1 }}>
             <ListItemButton>
               <ListItemIcon>
                 <InboxIcon />

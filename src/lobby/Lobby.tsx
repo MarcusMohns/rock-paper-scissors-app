@@ -35,20 +35,18 @@ const Lobby = () => {
   }, []);
 
   return (
-    <Box sx={{ display: "flex", flexDirection: "row", p: 3, gap: 2 }}>
-      <Typography variant="h4">Lobby</Typography>
-      <Box
-        sx={{
-          display: "flex",
-          flexDirection: { xs: "column", md: "row" },
-          width: "100%",
-          gap: 2,
-        }}
-      >
-        <Rooms lobby={lobby} joinRoom={joinRoom} createRoom={createRoom} />
-        <LobbyChat />
-      </Box>
-      <UserList roomName="lobby" />
+    <Box
+      sx={{
+        display: "flex",
+        flexDirection: { xs: "column", md: "row" },
+        width: "100%",
+        justifyContent: "center",
+        p: { xs: 0, md: 3 },
+        gap: 10,
+      }}
+    >
+      <Rooms lobby={lobby} joinRoom={joinRoom} createRoom={createRoom} />
+      <LobbyChat />
     </Box>
   );
 };

@@ -19,8 +19,9 @@ const ChatForm = ({ room }: { room: string }) => {
 
     socket.emit(
       // TODO add timeout
+      // Date needs to be saved in UTC prolly and translated when rendered to local time.
       room,
-      { username: user.name, message: value, date: new Date().toDateString() },
+      { username: user.name, message: value, date: new Date().toUTCString() },
       (response: { status: "ok" | "error" }) => {
         if (response.status === "ok") {
           setIsLoading(false);

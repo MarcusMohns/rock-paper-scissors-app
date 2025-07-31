@@ -9,6 +9,7 @@ const ChatRoom = ({ chat, room }: { chat: MessageType[]; room: string }) => {
       sx={{
         display: "flex",
         flexDirection: "column",
+        flexGrow: 1,
       }}
     >
       <Chat chat={chat} />
