@@ -21,7 +21,7 @@ export default function App() {
     name: "unnamed",
     id: uuidv4(),
     socketId: "0",
-    color: "red",
+    color: "secondary.dark",
     themePreference: "light",
   });
 
@@ -61,11 +61,17 @@ export default function App() {
 
   return (
     <UserContext value={user}>
-      <ThemeProvider theme={lightTheme}>
+      <ThemeProvider
+        theme={user.themePreference === "light" ? lightTheme : darkTheme}
+      >
         <CssBaseline />
         <Box className="App">
           <Navbar user={user} handleSetUser={handleSetUser} />
-          <Container component="main" maxWidth={false}>
+          <Container
+            component="main"
+            maxWidth={"xl"}
+            sx={{ backgroundColor: "background.default", mt: 5 }}
+          >
             {/* <ConnectionState isConnected={isConnected} /> */}
             {/* <ConnectionManager /> */}
             {/* <MyForm /> */}
