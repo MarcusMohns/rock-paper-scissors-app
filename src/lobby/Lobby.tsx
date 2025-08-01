@@ -4,8 +4,6 @@ import { useState, useEffect, useCallback, useContext } from "react";
 import LobbyChat from "./components/LobbyChat";
 import Rooms from "./components/Rooms";
 import Box from "@mui/material/Box";
-import Typography from "@mui/material/Typography";
-import UserList from "../components/UserList";
 import { UserContext } from "../Context";
 
 const Lobby = () => {
