@@ -39,8 +39,12 @@ const Lobby = () => {
         flexDirection: { xs: "column", md: "row" },
         width: "100%",
         justifyContent: "center",
-        p: { xs: 0, md: 3 },
-        gap: 10,
+        p: { xs: 0, md: 5 },
+        gap: 20,
+        backgroundImage: "url('images/pattern.svg')",
+        backgroundRepeat: "no-repeat",
+        backgroundSize: "cover",
+        backgroundPosition: "center",
       }}
     >
       <Rooms lobby={lobby} joinRoom={joinRoom} createRoom={createRoom} />
