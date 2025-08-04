@@ -12,6 +12,7 @@ import Lobby from "./lobby/Lobby";
 import { UserContext } from "./Context";
 import type { UserType } from "./types";
 import Navbar from "./navbar/Navbar.tsx";
+import Footer from "./Footer.tsx";
 import { Container, Box } from "@mui/material";
 
 export default function App() {
@@ -22,7 +23,7 @@ export default function App() {
           name: "unnamed",
           id: uuidv4(),
           socketId: "0",
-          color: "secondary.dark",
+          color: "red",
           themePreference: "light",
         }
       : JSON.parse(storedUser);
@@ -73,16 +74,13 @@ export default function App() {
         <CssBaseline />
         <Box className="App">
           <Navbar user={user} handleSetUser={handleSetUser} />
-          <Container
-            component="main"
-            maxWidth={"xl"}
-            sx={{ backgroundColor: "background.default", mt: 5 }}
-          >
+          <Container component="main" maxWidth={false}>
             {/* <ConnectionState isConnected={isConnected} /> */}
             {/* <ConnectionManager /> */}
             {/* <MyForm /> */}
             <Lobby />
           </Container>
+          <Footer />
         </Box>
       </ThemeProvider>
     </UserContext>
