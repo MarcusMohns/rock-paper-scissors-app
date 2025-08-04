@@ -34,7 +34,9 @@ const LobbyChat = () => {
       }}
     >
       <Stack direction="column" sx={{ flexGrow: 1 }}>
-        <Typography variant="h5">Chat</Typography>
+        <Typography variant="h5" sx={{ fontWeight: 700 }}>
+          Chat
+        </Typography>
         <ChatRoom chat={lobbyChat} room="lobbyChat" />
       </Stack>
       <UserList roomName="lobby" />

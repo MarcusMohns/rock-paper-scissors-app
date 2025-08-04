@@ -35,8 +35,9 @@ const UserList = ({ roomName }: { roomName: string }) => {
         backgroundColor: "primary.main",
       }}
     >
-      <Typography variant="h6">Users in {roomName}</Typography>
+      <Typography variant="h6">Chatters</Typography>
       <List>
+        {usersState.length === 0 && <Typography>No users</Typography>}
         {usersState.map((user) => (
           <ListItem key={user.id} disablePadding sx={{ mb: 1 }}>
             <ListItemButton>
