@@ -28,21 +28,25 @@ export const darkTheme = createTheme({
       default: grey[900],
     },
     primary: {
-      main: blueGrey[700],
-      light: blueGrey[600],
-      dark: blueGrey[800],
-      contrastText: "#000",
+      main: blueGrey[800],
+      light: blueGrey[700],
+      dark: blueGrey[900],
     },
     secondary: {
       main: amber[500],
       light: amber[300],
       dark: amber[700],
-      contrastText: "#000",
     },
     info: {
       main: grey[200],
       light: grey[100],
       dark: grey[400],
+    },
+    success: {
+      main: green[700],
+      light: green[500],
+      dark: green[800],
+      contrastText: "#fff",
     },
   },
 });
@@ -59,12 +63,12 @@ export const lightTheme = createTheme({
     mode: "light",
 
     background: {
-      default: amber[200],
-      paper: amber[50],
+      default: amber[50],
+      paper: amber[200],
     },
     primary: {
-      main: amber[200],
-      light: amber[200],
+      main: amber[50],
+      light: amber[50],
       dark: amber[500],
       contrastText: "#000",
     },
@@ -78,6 +82,12 @@ export const lightTheme = createTheme({
       main: grey[800],
       light: grey[700],
       dark: grey[900],
+    },
+    success: {
+      main: lightGreen[400],
+      light: lightGreen[300],
+      dark: lightGreen[600],
+      contrastText: "#000",
     },
   },
 });
