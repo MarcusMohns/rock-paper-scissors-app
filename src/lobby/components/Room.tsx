@@ -42,8 +42,17 @@ const Room = ({
         <Stack sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
           {room.users.map((user) => (
             <Chip
+              variant="outlined"
               avatar={
-                <Avatar sx={{ bgcolor: user.color }}>{user.name[0]}</Avatar>
+                <Avatar
+                  sx={{
+                    bgcolor: user.color,
+                  }}
+                >
+                  <Typography variant="subtitle2" color="primary.contrastText">
+                    {user.name[0]}
+                  </Typography>
+                </Avatar>
               }
               label={user.name}
               key={user.id}
