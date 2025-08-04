@@ -4,11 +4,11 @@ import ListItem from "@mui/material/ListItem";
 import ListItemButton from "@mui/material/ListItemButton";
 import ListItemIcon from "@mui/material/ListItemIcon";
 import ListItemText from "@mui/material/ListItemText";
-import InboxIcon from "@mui/icons-material/Inbox";
 import { socket } from "../socketio/socket.ts";
 import type { UserType } from "../types.ts";
 import Box from "@mui/material/Box";
 import { Typography } from "@mui/material";
+import Avatar from "@mui/material/Avatar";
 
 const UserList = ({ roomName }: { roomName: string }) => {
   const [usersState, setUsersState] = useState<UserType[]>([]);
@@ -42,7 +42,11 @@ const UserList = ({ roomName }: { roomName: string }) => {
           <ListItem key={user.id} disablePadding sx={{ mb: 1 }}>
             <ListItemButton>
               <ListItemIcon>
-                <InboxIcon />
+                <Avatar
+                  sx={{ bgcolor: user.color, color: "primary.contrastText" }}
+                >
+                  {user.name[0]}
+                </Avatar>
               </ListItemIcon>
               <ListItemText primary={user.name} secondary={user.id} />
             </ListItemButton>
