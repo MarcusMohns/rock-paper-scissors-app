@@ -6,8 +6,9 @@ import TextField from "@mui/material/TextField";
 import Avatar from "@mui/material/Avatar";
 import ToggleButton from "@mui/material/ToggleButton";
 import ToggleButtonGroup from "@mui/material/ToggleButtonGroup";
-import { useState } from "react";
+import { useCallback, useState } from "react";
 import type { UserType } from "../../types";
+import ColorPickerPopover from "./ColorPickerPopover";
 
 const UserSettingsPopover = ({
   user,
@@ -26,7 +27,11 @@ const UserSettingsPopover = ({
     themePreference: user.themePreference,
   });
 
-  const handleClick = (event: React.MouseEvent<HTMLButtonElement>) => {
+  const handleSetUserMenuState = useCallback((user: UserType) => {
+    setUserMenuState(user);
+  }, []);
+
+  const handleOpen = (event: React.MouseEvent<HTMLButtonElement>) => {
     setAnchorEl(event.currentTarget);
   };
   const saveSettings = () => {
@@ -45,7 +50,7 @@ const UserSettingsPopover = ({
         aria-describedby={"popover"}
         variant="text"
         color="inherit"
-        onClick={handleClick}
+        onClick={handleOpen}
         sx={{
           textTransform: "none",
         }}
@@ -54,7 +59,9 @@ const UserSettingsPopover = ({
           {user.name}
         </Typography>
 
-        <Avatar sx={{ bgcolor: user.color }}>{user.name[0]}</Avatar>
+        <Avatar sx={{ bgcolor: user.color, color: "primary.contrastText" }}>
+          {user.name[0]}
+        </Avatar>
       </Button>
       <Popover open={open} anchorEl={anchorEl} onClose={saveSettings}>
         <Box
@@ -92,17 +99,25 @@ const UserSettingsPopover = ({
             color="info"
             value={userMenuState.name}
             onChange={(e) =>
-              setUserMenuState({ ...userMenuState, name: e.target.value })
+              handleSetUserMenuState({ ...userMenuState, name: e.target.value })
             }
             spellCheck={false}
           />
+          <Box>
+            <Typography variant="subtitle2">Avatar Color</Typography>
+            <ColorPickerPopover
+              userMenuState={userMenuState}
+              handleSetUserMenuState={handleSetUserMenuState}
+            />
+          </Box>
+
           <Box>
             <Typography variant="subtitle2">Theme</Typography>
             <ToggleButtonGroup
               value={userMenuState.themePreference}
               exclusive
               onChange={(e, newThemePreference) =>
-                setUserMenuState({
+                handleSetUserMenuState({
                   ...userMenuState,
                   themePreference: newThemePreference,
                 })
