@@ -7,29 +7,18 @@ import { useState, useEffect, useCallback } from "react";
 import { socket } from "./socketio/socket";
 
 import Typography from "@mui/material/Typography";
-import { v4 as uuidv4 } from "uuid";
 import Lobby from "./lobby/Lobby";
 import { UserContext } from "./Context";
 import type { UserType } from "./types";
 import Navbar from "./navbar/Navbar.tsx";
 import Footer from "./Footer.tsx";
 import { Container, Box } from "@mui/material";
+import { defaultUser } from "./store.ts";
 
 export default function App() {
-  const storedUser = localStorage.getItem("user");
-  const defaultUser =
-    storedUser === null
-      ? {
-          name: "unnamed",
-          id: uuidv4(),
-          socketId: "0",
-          color: "red",
-          themePreference: "light",
-        }
-      : JSON.parse(storedUser);
-
   const [isConnected, setIsConnected] = useState(socket.connected);
   const [user, setUser] = useState<UserType>(defaultUser);
+  const [room, setRoom] = useState("lobby");
 
   const handleSetUser = useCallback((user: UserType) => {
     socket.emit("setUser", user, (response: UserType) => {
@@ -38,15 +27,24 @@ export default function App() {
     });
   }, []);
 
+  const createRoom = useCallback(() => {
+    socket.emit("createRoom", `${user.name}s room`, (response: string) =>
+      setRoom(response)
+    );
+    // TODO Check if room exists
+  }, [user]);
+
+  const joinRoom = useCallback((roomName: string) => {
+    socket.emit("joinRoom", roomName, (response: string) => setRoom(response));
+  }, []);
+
   useEffect(() => {
     const onConnect = () => {
-      // this emit should check if user is connected
       setIsConnected(true);
       socket.emit("connected", user, (response: UserType) => {
         setUser(response);
       });
     };
-
     const onDisconnect = () => setIsConnected(false);
 
     socket.on("connect", onConnect);
@@ -72,20 +70,16 @@ export default function App() {
         theme={user.themePreference === "light" ? lightTheme : darkTheme}
       >
         <CssBaseline />
-        <>
-          <Navbar user={user} handleSetUser={handleSetUser} />
-          <Container
-            component="main"
-            maxWidth={false}
-            sx={{ mt: 5, backgroundColor: "background.default" }}
-          >
-            {/* <ConnectionState isConnected={isConnected} /> */}
-            {/* <ConnectionManager /> */}
-            {/* <MyForm /> */}
-            <Lobby />
-          </Container>
-          <Footer />
-        </>
+        <Navbar user={user} handleSetUser={handleSetUser} />
+        <Container
+          component="main"
+          maxWidth={false}
+          sx={{ mt: 5, backgroundColor: "background.default" }}
+        >
+          <Box>In Room! {room} ! </Box>
+          <Lobby createRoom={createRoom} joinRoom={joinRoom} />
+        </Container>
+        <Footer />
       </ThemeProvider>
     </UserContext>
   );

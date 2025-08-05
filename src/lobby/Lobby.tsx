@@ -1,25 +1,19 @@
 import type { LobbyType } from "../types";
 import { socket } from "../socketio/socket";
-import { useState, useEffect, useCallback, useContext } from "react";
+import { useState, useEffect } from "react";
 import LobbyChat from "./components/LobbyChat";
 import RoomCardList from "./components/RoomCardList";
 import Box from "@mui/material/Box";
-import { UserContext } from "../Context";
 
-const Lobby = () => {
-  const user = useContext(UserContext);
+type LobbyProps = {
+  joinRoom: (roomName: string) => void;
+  createRoom: () => void;
+};
+
+const Lobby = ({ joinRoom, createRoom }: LobbyProps) => {
   const [lobby, setLobby] = useState<LobbyType>({
     rooms: [],
   });
-
-  const createRoom = useCallback(() => {
-    socket.emit("createRoom", `${user.name}s room`);
-    // TODO Check if room exists
-  }, [user]);
-
-  const joinRoom = useCallback((roomName: string) => {
-    socket.emit("joinRoom", roomName);
-  }, []);
 
   const onUpdateLobby = (updatedLobby: LobbyType) => {
     setLobby(updatedLobby);
