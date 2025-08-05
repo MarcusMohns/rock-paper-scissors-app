@@ -22,6 +22,7 @@ const LobbyChat = () => {
 
   return (
     <Box
+      className="chat"
       sx={{
         display: "flex",
         flexDirection: "row",

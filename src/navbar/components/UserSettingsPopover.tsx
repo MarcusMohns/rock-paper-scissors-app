@@ -18,6 +18,11 @@ const UserSettingsPopover = ({
   handleSetUser: (user: UserType) => void;
 }) => {
   const [anchorEl, setAnchorEl] = useState<HTMLButtonElement | null>(null);
+  const open = Boolean(anchorEl);
+  const handleOpen = (event: React.MouseEvent<HTMLButtonElement>) => {
+    setAnchorEl(event.currentTarget);
+  };
+  const closeSettings = () => setAnchorEl(null);
 
   const [userMenuState, setUserMenuState] = useState({
     name: user.name,
@@ -31,9 +36,6 @@ const UserSettingsPopover = ({
     setUserMenuState(user);
   }, []);
 
-  const handleOpen = (event: React.MouseEvent<HTMLButtonElement>) => {
-    setAnchorEl(event.currentTarget);
-  };
   const saveSettings = () => {
     closeSettings();
     if (JSON.stringify(user) !== JSON.stringify(userMenuState))
@@ -41,9 +43,6 @@ const UserSettingsPopover = ({
       handleSetUser(userMenuState);
   };
 
-  const closeSettings = () => setAnchorEl(null);
-
-  const open = Boolean(anchorEl);
   return (
     <>
       <Button

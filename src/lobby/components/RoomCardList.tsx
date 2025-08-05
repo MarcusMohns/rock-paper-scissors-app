@@ -3,13 +3,14 @@ import Button from "@mui/material/Button";
 import Box from "@mui/material/Box";
 import Typography from "@mui/material/Typography";
 import Stack from "@mui/material/Stack";
-import Room from "./Room";
+import RoomCard from "./RoomCard";
 
-const Rooms = ({ lobby, joinRoom, createRoom }: RoomsType) => {
+const RoomCardList = ({ lobby, joinRoom, createRoom }: RoomsType) => {
   return (
     <Box
+      className="rooms"
       sx={{
-        minWidth: { xs: "100%", md: "30%" },
+        width: { xs: "100%", md: "50%", lg: "30%" },
         height: "100%",
         minHeight: "70vh",
         p: 2,
@@ -41,11 +42,11 @@ const Rooms = ({ lobby, joinRoom, createRoom }: RoomsType) => {
         )}
         {lobby.rooms.map((room) => (
           // add animation when rendered
-          <Room key={room.name} joinRoom={joinRoom} room={room} />
+          <RoomCard key={room.name} joinRoom={joinRoom} room={room} />
         ))}
       </Box>
     </Box>
   );
 };
 
-export default Rooms;
+export default RoomCardList;

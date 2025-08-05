@@ -14,7 +14,7 @@ const Navbar = ({
   handleSetUser: (user: UserType) => void;
 }) => {
   return (
-    <Box sx={{ flexGrow: 1 }}>
+    <Box sx={{ flexGrow: 1 }} component={"nav"}>
       <AppBar position="static" sx={{ backgroundColor: "background.paper" }}>
         <Toolbar>
           <Typography variant="h6" component="div" sx={{ flexGrow: 1 }}>

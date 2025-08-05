@@ -4,6 +4,7 @@ import Box from "@mui/material/Box";
 const Footer = () => {
   return (
     <Box
+      component={"footer"}
       sx={{
         height: "100px",
         width: "100%",

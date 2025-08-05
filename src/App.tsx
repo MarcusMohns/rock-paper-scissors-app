@@ -72,16 +72,20 @@ export default function App() {
         theme={user.themePreference === "light" ? lightTheme : darkTheme}
       >
         <CssBaseline />
-        <Box className="App">
+        <>
           <Navbar user={user} handleSetUser={handleSetUser} />
-          <Container component="main" maxWidth={false}>
+          <Container
+            component="main"
+            maxWidth={false}
+            sx={{ mt: 5, backgroundColor: "background.default" }}
+          >
             {/* <ConnectionState isConnected={isConnected} /> */}
             {/* <ConnectionManager /> */}
             {/* <MyForm /> */}
             <Lobby />
           </Container>
           <Footer />
-        </Box>
+        </>
       </ThemeProvider>
     </UserContext>
   );
