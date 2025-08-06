@@ -23,7 +23,7 @@ export type ChatMessageType = {
 
 export type MessageType = {
   message: string;
-  username: string;
+  user: UserType;
   date: string;
 };
 

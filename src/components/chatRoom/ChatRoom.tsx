@@ -1,4 +1,4 @@
-import ChatForm from "./components/ChatForm.tsx";
+import ChatInput from "./components/ChatInput.tsx";
 import Chat from "./components/Chat.tsx";
 import type { MessageType } from "../../types.ts";
 import Box from "@mui/material/Box";
@@ -13,7 +13,7 @@ const ChatRoom = ({ chat, room }: { chat: MessageType[]; room: string }) => {
       }}
     >
       <Chat chat={chat} />
-      <ChatForm room={room} />
+      <ChatInput room={room} />
     </Box>
   );
 };
