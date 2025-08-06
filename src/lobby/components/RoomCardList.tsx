@@ -4,8 +4,26 @@ import Box from "@mui/material/Box";
 import Typography from "@mui/material/Typography";
 import Stack from "@mui/material/Stack";
 import RoomCard from "./RoomCard";
+import Dialog from "@mui/material/Dialog";
+import DialogTitle from "@mui/material/DialogTitle";
+import DialogContent from "@mui/material/DialogContent";
+import DialogActions from "@mui/material/DialogActions";
+import DialogContentText from "@mui/material/DialogContentText";
+import TextField from "@mui/material/TextField";
+import { useState } from "react";
 
 const RoomCardList = ({ lobby, joinRoom, createRoom }: RoomsType) => {
+  const [dialogOpen, setDialogOpen] = useState(false);
+  const [dialogInput, setDialogInput] = useState({
+    roomName: "",
+  });
+  const handleClickOpen = () => {
+    setDialogOpen(true);
+  };
+  const handleClose = () => {
+    setDialogOpen(false);
+  };
+
   return (
     <Box
       className="rooms"
@@ -27,7 +45,7 @@ const RoomCardList = ({ lobby, joinRoom, createRoom }: RoomsType) => {
           Rooms
         </Typography>
         <Button
-          onClick={createRoom}
+          onClick={handleClickOpen}
           color="secondary"
           variant="contained"
           sx={{ mt: "auto", ml: "auto", width: "max-content" }}
@@ -35,6 +53,46 @@ const RoomCardList = ({ lobby, joinRoom, createRoom }: RoomsType) => {
         >
           Create Room
         </Button>
+        <Dialog
+          open={dialogOpen}
+          onClose={handleClose}
+          aria-labelledby="alert-dialog-title"
+          aria-describedby="alert-dialog-description"
+        >
+          <DialogTitle id="alert-dialog-title">Create a room</DialogTitle>
+          <DialogContent
+            sx={{ display: "flex", justifyContent: "center", p: 15 }}
+          >
+            <DialogContentText id="alert-dialog-description">
+              <TextField
+                autoFocus
+                margin="dense"
+                id="name"
+                label="Room name"
+                type="text"
+                fullWidth
+                color="info"
+                variant="standard"
+                onChange={(e) => {
+                  setDialogInput({ ...dialogInput, roomName: e.target.value });
+                }}
+              />
+            </DialogContentText>
+          </DialogContent>
+          <DialogActions>
+            <Button onClick={handleClose} variant="outlined" color="info">
+              Close
+            </Button>
+            <Button
+              onClick={() => createRoom(dialogInput.roomName)}
+              autoFocus
+              variant="contained"
+              color="secondary"
+            >
+              Create
+            </Button>
+          </DialogActions>
+        </Dialog>
       </Stack>
       <Box>
         {lobby.rooms.length === 0 && (

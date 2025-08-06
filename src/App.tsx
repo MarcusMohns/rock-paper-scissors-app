@@ -31,12 +31,12 @@ export default function App() {
     [room]
   );
 
-  const createRoom = useCallback(() => {
-    socket.emit("createRoom", `${user.name}'s room`, (response: string) =>
+  const createRoom = useCallback((roomName: string) => {
+    socket.emit("createRoom", roomName, (response: string) =>
       setRoom(response)
     );
     // TODO Check if room exists
-  }, [user]);
+  }, []);
 
   const joinRoom = useCallback((roomName: string) => {
     socket.emit("joinRoom", roomName, (response: string) => setRoom(response));

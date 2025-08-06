@@ -7,7 +7,7 @@ import Box from "@mui/material/Box";
 
 type LobbyProps = {
   joinRoom: (roomName: string) => void;
-  createRoom: () => void;
+  createRoom: (roomName: string) => void;
 };
 
 const Lobby = ({ joinRoom, createRoom }: LobbyProps) => {

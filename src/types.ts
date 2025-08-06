@@ -30,5 +30,5 @@ export type MessageType = {
 export type RoomsType = {
   lobby: LobbyType;
   joinRoom: (roomName: string) => void;
-  createRoom: () => void;
+  createRoom: (roomName: string) => void;
 };
