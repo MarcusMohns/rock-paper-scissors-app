@@ -1,6 +1,6 @@
 import Box from "@mui/material/Box";
 import RoomChat from "./components/RoomChat.tsx";
-import UserList from "../components/UserList.tsx";
+import RoomUserList from "./components/RoomUserList.tsx";
 
 const Room = ({ roomName }: { roomName: string }) => {
   return (
@@ -19,8 +19,9 @@ const Room = ({ roomName }: { roomName: string }) => {
         backgroundPosition: "center",
       }}
     >
+      <h1>{roomName}</h1>
       <RoomChat roomName={roomName} />
-      <UserList roomName={roomName} />
+      <RoomUserList />
     </Box>
   );
 };
