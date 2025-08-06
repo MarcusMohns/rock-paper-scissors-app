@@ -14,21 +14,25 @@ import Navbar from "./navbar/Navbar.tsx";
 import Footer from "./Footer.tsx";
 import { Container, Box } from "@mui/material";
 import { defaultUser } from "./store.ts";
+import Room from "./room/Room.tsx";
 
 export default function App() {
   const [isConnected, setIsConnected] = useState(socket.connected);
   const [user, setUser] = useState<UserType>(defaultUser);
   const [room, setRoom] = useState("lobby");
 
-  const handleSetUser = useCallback((user: UserType) => {
-    socket.emit("setUser", user, (response: UserType) => {
-      setUser(response);
-      localStorage.setItem("user", JSON.stringify(response));
-    });
-  }, []);
+  const handleSetUser = useCallback(
+    (user: UserType) => {
+      socket.emit("setUser", user, room, (response: UserType) => {
+        setUser(response);
+        localStorage.setItem("user", JSON.stringify(response));
+      });
+    },
+    [room]
+  );
 
   const createRoom = useCallback(() => {
-    socket.emit("createRoom", `${user.name}s room`, (response: string) =>
+    socket.emit("createRoom", `${user.name}'s room`, (response: string) =>
       setRoom(response)
     );
     // TODO Check if room exists
@@ -76,8 +80,11 @@ export default function App() {
           maxWidth={false}
           sx={{ mt: 5, backgroundColor: "background.default" }}
         >
-          <Box>In Room! {room} ! </Box>
-          <Lobby createRoom={createRoom} joinRoom={joinRoom} />
+          {room !== "lobby" ? (
+            <Room roomName={room} />
+          ) : (
+            <Lobby createRoom={createRoom} joinRoom={joinRoom} />
+          )}
         </Container>
         <Footer />
       </ThemeProvider>

@@ -14,9 +14,9 @@ const LobbyChat = () => {
     setLobbyChat((previous) => [...previous, message]);
 
   useEffect(() => {
-    socket.on("lobbyChat", onMessageSent);
+    socket.on("chatMessage", onMessageSent);
     return () => {
-      socket.off("lobbyChat", onMessageSent);
+      socket.off("chatMessage", onMessageSent);
     };
   }, []);
 
@@ -38,7 +38,7 @@ const LobbyChat = () => {
         <Typography variant="h5" sx={{ fontWeight: 700 }}>
           Chat
         </Typography>
-        <ChatRoom chat={lobbyChat} room="lobbyChat" />
+        <ChatRoom chat={lobbyChat} roomName="lobby" />
       </Stack>
       <UserList roomName="lobby" />
     </Box>

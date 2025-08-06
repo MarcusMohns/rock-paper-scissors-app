@@ -12,7 +12,6 @@ import Avatar from "@mui/material/Avatar";
 
 const UserList = ({ roomName }: { roomName: string }) => {
   const [usersState, setUsersState] = useState<UserType[]>([]);
-
   useEffect(() => {
     socket.on("updateUserList", (users: UserType[]) => {
       setUsersState(users);

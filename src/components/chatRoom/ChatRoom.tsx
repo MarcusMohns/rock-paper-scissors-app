@@ -3,7 +3,13 @@ import Chat from "./components/Chat.tsx";
 import type { MessageType } from "../../types.ts";
 import Box from "@mui/material/Box";
 
-const ChatRoom = ({ chat, room }: { chat: MessageType[]; room: string }) => {
+const ChatRoom = ({
+  chat,
+  roomName,
+}: {
+  chat: MessageType[];
+  roomName: string;
+}) => {
   return (
     <Box
       sx={{
@@ -13,7 +19,7 @@ const ChatRoom = ({ chat, room }: { chat: MessageType[]; room: string }) => {
       }}
     >
       <Chat chat={chat} />
-      <ChatInput room={room} />
+      <ChatInput roomName={roomName} />
     </Box>
   );
 };

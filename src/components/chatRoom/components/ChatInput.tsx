@@ -6,7 +6,7 @@ import Input from "@mui/material/Input";
 // import TextField from "@mui/material/TextField";
 import Button from "@mui/material/Button";
 
-const ChatInput = ({ room }: { room: string }) => {
+const ChatInput = ({ roomName }: { roomName: string }) => {
   const user = useContext(UserContext);
 
   const [value, setValue] = useState("");
@@ -18,10 +18,13 @@ const ChatInput = ({ room }: { room: string }) => {
     setIsLoading(true);
 
     socket.emit(
-      // TODO add timeout
-      // Date needs to be saved in UTC prolly and translated when rendered to local time.
-      room,
-      { user: user, message: value, date: new Date().toUTCString() },
+      "chatMessage",
+      {
+        user: user,
+        message: value,
+        date: new Date().toUTCString(),
+        room: roomName,
+      },
       (response: { status: "ok" | "error" }) => {
         if (response.status === "ok") {
           setIsLoading(false);
