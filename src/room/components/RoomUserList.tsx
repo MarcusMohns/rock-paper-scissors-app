@@ -2,8 +2,12 @@ import UserList from "../../components/UserList";
 import { useState, useEffect } from "react";
 import { socket } from "../../socketio/socket";
 import type { UserType } from "../../types";
-const RoomUserList = () => {
-  const [usersState, setUsersState] = useState<UserType[]>([]);
+const RoomUserList = ({
+  initialUserState,
+}: {
+  initialUserState: UserType[];
+}) => {
+  const [usersState, setUsersState] = useState(initialUserState);
   useEffect(() => {
     socket.on("updateRoomUserList", (users: UserType[]) => {
       setUsersState(users);
