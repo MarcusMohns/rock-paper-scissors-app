@@ -57,16 +57,23 @@ export default function App() {
         setUser(response);
       });
     };
-    const onDisconnect = () => setIsConnected(false);
+    // const onDisconnect = () => setIsConnected(false);
+    const onDisconnect = () => {
+      setIsConnected(false);
+    };
 
+    // const onUserDisconnecting = () => {
+    //   socket.emit("updateRoom", room);
+    // };
     socket.on("connect", onConnect);
+    // socket.on("userDisconnecting", onUserDisconnecting);
     socket.on("disconnect", onDisconnect);
 
     return () => {
       socket.off("connect", onConnect);
       socket.off("disconnect", onDisconnect);
     };
-  }, [user]);
+  }, []);
 
   if (!isConnected) {
     return (
