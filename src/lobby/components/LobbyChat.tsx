@@ -6,8 +6,8 @@ import Box from "@mui/material/Box";
 import { Typography } from "@mui/material";
 import Stack from "@mui/material/Stack";
 import LobbyUserList from "./LobbyUserList.tsx";
-
-const LobbyChat = () => {
+import type { UserType } from "../../types";
+const LobbyChat = ({ usersInLobby }: { usersInLobby: UserType[] }) => {
   const [lobbyChat, setLobbyChat] = useState<MessageType[]>([]);
 
   const onMessageSent = (message: MessageType) =>
@@ -40,7 +40,7 @@ const LobbyChat = () => {
         </Typography>
         <ChatRoom chat={lobbyChat} roomName="lobby" />
       </Stack>
-      <LobbyUserList />
+      <LobbyUserList usersInLobby={usersInLobby} />
     </Box>
   );
 };

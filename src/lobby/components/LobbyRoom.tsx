@@ -6,7 +6,7 @@ import Chip from "@mui/material/Chip";
 import Avatar from "@mui/material/Avatar";
 import Stack from "@mui/material/Stack";
 
-const RoomCard = ({
+const LobbyRoom = ({
   room,
   joinRoom,
 }: {
@@ -74,4 +74,4 @@ const RoomCard = ({
   );
 };
 
-export default RoomCard;
+export default LobbyRoom;

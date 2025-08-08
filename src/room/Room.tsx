@@ -1,14 +1,12 @@
 import Box from "@mui/material/Box";
 import RoomChat from "./components/RoomChat.tsx";
 import RoomUserList from "./components/RoomUserList.tsx";
-import type { UserType } from "../types.ts";
 
 type RoomType = {
   roomName: string;
-  initialUserState: UserType[];
 };
 
-const Room = ({ roomName, initialUserState }: RoomType) => {
+const Room = ({ roomName }: RoomType) => {
   return (
     <Box
       className="lobby"
@@ -27,7 +25,7 @@ const Room = ({ roomName, initialUserState }: RoomType) => {
     >
       <h1>{roomName}</h1>
       <RoomChat roomName={roomName} />
-      <RoomUserList initialUserState={initialUserState} />
+      <RoomUserList />
     </Box>
   );
 };

@@ -1,30 +1,58 @@
-import type { LobbyType } from "../types";
-import { socket } from "../socketio/socket";
-import { useState, useEffect } from "react";
 import LobbyChat from "./components/LobbyChat";
-import RoomCardList from "./components/RoomCardList";
 import Box from "@mui/material/Box";
-
+import LobbyRoomList from "./components/LobbyRoomList";
+import { socket } from "../socketio/socket";
+import { useState, useEffect, useCallback } from "react";
+import type { UserType, RoomType } from "../types";
 type LobbyProps = {
   joinRoom: (roomName: string) => void;
   createRoom: (roomName: string) => void;
 };
 
 const Lobby = ({ joinRoom, createRoom }: LobbyProps) => {
-  const [lobby, setLobby] = useState<LobbyType>({
-    rooms: [],
-  });
+  const [rooms, setRooms] = useState<RoomType[]>([]);
+  const [usersInLobby, setUsersInLobby] = useState<UserType[]>([]);
 
-  const onUpdateLobby = (updatedLobby: LobbyType) => {
-    setLobby(updatedLobby);
+  const onRoomJoined = () => {
+    socket.emit("fetchRoomsInLobby", (response: RoomType[]) => {
+      setRooms(response);
+    });
+    socket.emit("fetchUsersInRoom", "lobby", (response: UserType[]) => {
+      setUsersInLobby(response);
+    });
   };
 
+  const onUpdateUser = useCallback(
+    (updatedUser: UserType) => {
+      // Update User List
+      const updatedUsersState = usersInLobby.map((user) =>
+        user.id === updatedUser.id ? updatedUser : user
+      );
+      setUsersInLobby(updatedUsersState);
+
+      // Update Room List
+      const updatedRoomsState = rooms.map((room) => ({
+        ...room,
+        users: room.users.map((user) =>
+          user.id === updatedUser.id ? updatedUser : user
+        ),
+      }));
+      setRooms(updatedRoomsState);
+    },
+
+    [usersInLobby, setUsersInLobby, rooms, setRooms]
+  );
+
   useEffect(() => {
-    socket.on("updateLobby", onUpdateLobby);
+    socket.on("roomJoined", onRoomJoined);
+    socket.on("roomLeft", onRoomJoined);
+    socket.on("updateUser", onUpdateUser);
     return () => {
-      socket.off("updateLobby", onUpdateLobby);
+      socket.off("roomJoined", onRoomJoined);
+      socket.off("roomLeft", onRoomJoined);
+      socket.off("updateUser", onUpdateUser);
     };
-  }, []);
+  }, [onUpdateUser]);
 
   return (
     <Box
@@ -42,8 +70,12 @@ const Lobby = ({ joinRoom, createRoom }: LobbyProps) => {
         backgroundPosition: "center",
       }}
     >
-      <RoomCardList lobby={lobby} joinRoom={joinRoom} createRoom={createRoom} />
-      <LobbyChat />
+      <LobbyRoomList
+        rooms={rooms}
+        joinRoom={joinRoom}
+        createRoom={createRoom}
+      />
+      <LobbyChat usersInLobby={usersInLobby} />
     </Box>
   );
 };

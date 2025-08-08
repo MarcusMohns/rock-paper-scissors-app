@@ -3,7 +3,7 @@ import Button from "@mui/material/Button";
 import Box from "@mui/material/Box";
 import Typography from "@mui/material/Typography";
 import Stack from "@mui/material/Stack";
-import RoomCard from "./RoomCard";
+import RoomCard from "./LobbyRoom";
 import Dialog from "@mui/material/Dialog";
 import DialogTitle from "@mui/material/DialogTitle";
 import DialogContent from "@mui/material/DialogContent";
@@ -12,11 +12,12 @@ import DialogContentText from "@mui/material/DialogContentText";
 import TextField from "@mui/material/TextField";
 import { useState } from "react";
 
-const RoomCardList = ({ lobby, joinRoom, createRoom }: RoomsType) => {
+const LobbyRoomList = ({ joinRoom, createRoom, rooms }: RoomsType) => {
   const [dialogOpen, setDialogOpen] = useState(false);
   const [dialogInput, setDialogInput] = useState({
     roomName: "",
   });
+
   const handleClickOpen = () => {
     setDialogOpen(true);
   };
@@ -95,10 +96,7 @@ const RoomCardList = ({ lobby, joinRoom, createRoom }: RoomsType) => {
         </Dialog>
       </Stack>
       <Box>
-        {lobby.rooms.length === 0 && (
-          <Typography>No rooms available</Typography>
-        )}
-        {lobby.rooms.map((room) => (
+        {rooms.map((room) => (
           // add animation when rendered
           <RoomCard key={room.name} joinRoom={joinRoom} room={room} />
         ))}
@@ -107,4 +105,4 @@ const RoomCardList = ({ lobby, joinRoom, createRoom }: RoomsType) => {
   );
 };
 
-export default RoomCardList;
+export default LobbyRoomList;

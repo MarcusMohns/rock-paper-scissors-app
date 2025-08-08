@@ -11,10 +11,6 @@ export type RoomType = {
   users: UserType[];
 };
 
-export type LobbyType = {
-  rooms: RoomType[];
-};
-
 export type ChatMessageType = {
   userId: string;
   name: string;
@@ -28,7 +24,7 @@ export type MessageType = {
 };
 
 export type RoomsType = {
-  lobby: LobbyType;
   joinRoom: (roomName: string) => void;
   createRoom: (roomName: string) => void;
+  rooms: RoomType[];
 };

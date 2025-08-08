@@ -5,7 +5,7 @@ import { darkTheme, lightTheme } from "./themes.ts";
 
 import { useState, useEffect, useCallback } from "react";
 import { socket } from "./socketio/socket";
-
+import Button from "@mui/material/Button";
 import Typography from "@mui/material/Typography";
 import Lobby from "./lobby/Lobby";
 import { UserContext } from "./Context";
@@ -19,36 +19,32 @@ import Room from "./room/Room.tsx";
 export default function App() {
   const [isConnected, setIsConnected] = useState(socket.connected);
   const [user, setUser] = useState<UserType>(defaultUser);
-  const [room, setRoom] = useState<{
-    name: string;
-    initialUserState: UserType[];
-  }>({
-    name: "lobby",
-    initialUserState: [],
-    // initialUserState gives us the initial state of the users in the room before the listener is registered
-  });
+  const [room, setRoom] = useState<string>("lobby");
+  const [inMenu, setInMenu] = useState(true);
 
-  const handleSetUser = useCallback(
-    (user: UserType) => {
-      socket.emit("setUser", user, room.name, (response: UserType) => {
-        setUser(response);
-        localStorage.setItem("user", JSON.stringify(response));
-      });
-    },
-    [room]
-  );
+  const handleSetUser = useCallback((user: UserType) => {
+    socket.emit("setUser", user, (response: UserType) => {
+      localStorage.setItem("user", JSON.stringify(response));
+      setUser(response);
+    });
+  }, []);
 
   const createRoom = useCallback((roomName: string) => {
-    socket.emit("createRoom", roomName, (roomName: string, users: UserType[]) =>
-      setRoom({ name: roomName, initialUserState: users })
-    );
+    socket.emit("createRoom", roomName, (response: string) => {
+      setRoom(response);
+    });
   }, []);
 
   const joinRoom = useCallback((roomName: string) => {
-    socket.emit("joinRoom", roomName, (roomName: string, users: UserType[]) =>
-      setRoom({ name: roomName, initialUserState: users })
-    );
+    socket.emit("joinRoom", roomName, (response: string) => {
+      setRoom(response);
+    });
   }, []);
+
+  const handleStartGame = useCallback(() => {
+    joinRoom("lobby");
+    setInMenu(false);
+  }, [joinRoom]);
 
   useEffect(() => {
     const onConnect = () => {
@@ -57,32 +53,36 @@ export default function App() {
         setUser(response);
       });
     };
-    // const onDisconnect = () => setIsConnected(false);
+
     const onDisconnect = () => {
       setIsConnected(false);
     };
 
-    // const onUserDisconnecting = () => {
-    //   socket.emit("updateRoom", room);
-    // };
     socket.on("connect", onConnect);
-    // socket.on("userDisconnecting", onUserDisconnecting);
     socket.on("disconnect", onDisconnect);
 
     return () => {
       socket.off("connect", onConnect);
       socket.off("disconnect", onDisconnect);
     };
-  }, []);
+  }, [user]);
 
-  if (!isConnected) {
+  if (!isConnected || user.socketId === "0") {
     return (
       <Box sx={{ textAlign: "center", mt: 5 }}>
         <Typography variant="h4">Connecting...</Typography>
       </Box>
     );
   }
-  console.log(room.initialUserState);
+
+  if (inMenu) {
+    return (
+      <Box sx={{ textAlign: "center", mt: 5 }}>
+        <Typography variant="h4">Menu!</Typography>
+        <Button onClick={handleStartGame}>Start</Button>
+      </Box>
+    );
+  }
 
   return (
     <UserContext value={user}>
@@ -90,17 +90,20 @@ export default function App() {
         theme={user.themePreference === "light" ? lightTheme : darkTheme}
       >
         <CssBaseline />
+        <Box>
+          Connected: {isConnected ? "true" : "false"}
+          <Button color="inherit" onClick={() => socket.connect()}>
+            Connect
+          </Button>
+        </Box>
         <Navbar user={user} handleSetUser={handleSetUser} />
         <Container
           component="main"
           maxWidth={false}
           sx={{ mt: 5, backgroundColor: "background.default" }}
         >
-          {room.name !== "lobby" && room.initialUserState.length > 0 ? (
-            <Room
-              roomName={room.name}
-              initialUserState={room.initialUserState}
-            />
+          {room !== "lobby" ? (
+            <Room roomName={room} />
           ) : (
             <Lobby createRoom={createRoom} joinRoom={joinRoom} />
           )}
