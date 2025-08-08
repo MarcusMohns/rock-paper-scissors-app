@@ -25,7 +25,7 @@ const Room = ({ roomName }: RoomType) => {
     >
       <h1>{roomName}</h1>
       <RoomChat roomName={roomName} />
-      <RoomUserList />
+      <RoomUserList room={roomName} />
     </Box>
   );
 };
