@@ -71,6 +71,12 @@ export default function App() {
     return (
       <Box sx={{ textAlign: "center", mt: 5 }}>
         <Typography variant="h4">Connecting...</Typography>
+        <Box>
+          Connected: {isConnected ? "true" : "false"}
+          <Button color="inherit" onClick={() => socket.connect()}>
+            Connect
+          </Button>
+        </Box>
       </Box>
     );
   }
@@ -90,12 +96,7 @@ export default function App() {
         theme={user.themePreference === "light" ? lightTheme : darkTheme}
       >
         <CssBaseline />
-        <Box>
-          Connected: {isConnected ? "true" : "false"}
-          <Button color="inherit" onClick={() => socket.connect()}>
-            Connect
-          </Button>
-        </Box>
+        <Box>Hello there</Box>
         <Navbar user={user} handleSetUser={handleSetUser} />
         <Container
           component="main"

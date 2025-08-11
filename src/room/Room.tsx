@@ -1,7 +1,8 @@
 import Box from "@mui/material/Box";
 import RoomChat from "./components/RoomChat.tsx";
 import RoomUserList from "./components/RoomUserList.tsx";
-import { Button } from "@mui/material";
+import Button from "@mui/material/Button";
+import Stack from "@mui/material/Stack";
 
 type RoomType = {
   roomName: string;
@@ -20,8 +21,6 @@ const Room = ({ roomName, joinRoom }: RoomType) => {
         flexDirection: "column",
         width: "100%",
         justifyContent: "center",
-        p: { xs: 0, sm: 2, md: 5 },
-        gap: { xs: 2, lg: 20 },
       }}
     >
       <Button
@@ -41,7 +40,12 @@ const Room = ({ roomName, joinRoom }: RoomType) => {
         }}
       >
         <h1>{roomName}</h1>
-        <RoomChat roomName={roomName} />
+        <Stack direction="row">
+          <Box sx={{ width: "200px", height: "200px", backgroundColor: "red" }}>
+            Game
+          </Box>
+          <RoomChat roomName={roomName} />
+        </Stack>
         <RoomUserList room={roomName} />
       </Box>
     </Box>

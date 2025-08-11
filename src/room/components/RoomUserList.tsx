@@ -3,6 +3,7 @@ import { useState, useEffect } from "react";
 import { socket } from "../../socketio/socket";
 import type { UserType } from "../../types";
 import { useCallback } from "react";
+import Box from "@mui/material/Box";
 const RoomUserList = ({ room }: { room: string }) => {
   const [usersInRoom, setUsersInRoom] = useState<UserType[]>([]);
 
@@ -40,7 +41,11 @@ const RoomUserList = ({ room }: { room: string }) => {
     updateUserList();
   }, [updateUserList]);
 
-  return <UserList usersState={usersInRoom} />;
+  return (
+    <Box sx={{ backgroundColor: "background.paper", borderRadius: 2 }}>
+      <UserList usersState={usersInRoom} />
+    </Box>
+  );
 };
 
 export default RoomUserList;
