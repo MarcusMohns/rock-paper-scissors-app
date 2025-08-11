@@ -41,7 +41,7 @@ export default function App() {
     });
   }, []);
 
-  const handleStartGame = useCallback(() => {
+  const handleMenuJoinLobby = useCallback(() => {
     joinRoom("lobby");
     setInMenu(false);
   }, [joinRoom]);
@@ -79,7 +79,7 @@ export default function App() {
     return (
       <Box sx={{ textAlign: "center", mt: 5 }}>
         <Typography variant="h4">Menu!</Typography>
-        <Button onClick={handleStartGame}>Start</Button>
+        <Button onClick={handleMenuJoinLobby}>Start</Button>
       </Box>
     );
   }
@@ -103,7 +103,7 @@ export default function App() {
           sx={{ mt: 5, backgroundColor: "background.default" }}
         >
           {room !== "lobby" ? (
-            <Room roomName={room} />
+            <Room roomName={room} joinRoom={joinRoom} />
           ) : (
             <Lobby createRoom={createRoom} joinRoom={joinRoom} />
           )}

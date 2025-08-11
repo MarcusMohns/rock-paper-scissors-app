@@ -6,7 +6,7 @@ import { useCallback } from "react";
 const RoomUserList = ({ room }: { room: string }) => {
   const [usersInRoom, setUsersInRoom] = useState<UserType[]>([]);
 
-  const onRoomJoined = useCallback(() => {
+  const updateUserList = useCallback(() => {
     socket.emit("fetchUsersInRoom", room, (response: UserType[]) => {
       setUsersInRoom(response);
     });
@@ -24,19 +24,21 @@ const RoomUserList = ({ room }: { room: string }) => {
   );
 
   useEffect(() => {
-    socket.on("roomJoined", onRoomJoined);
-    socket.on("roomLeft", onRoomJoined);
+    // Updates state whenever a user joins/leaves or changes their profile 'live'
+    socket.on("roomJoined", updateUserList);
+    socket.on("roomLeft", updateUserList);
     socket.on("updateUser", onUpdateUser);
     return () => {
-      socket.off("roomJoined", onRoomJoined);
-      socket.off("roomLeft", onRoomJoined);
+      socket.off("roomJoined", updateUserList);
+      socket.off("roomLeft", updateUserList);
       socket.off("updateUser", onUpdateUser);
     };
-  }, [room, onRoomJoined, onUpdateUser, usersInRoom, setUsersInRoom]);
+  }, [updateUserList, onUpdateUser]);
 
   useEffect(() => {
-    onRoomJoined();
-  }, [onRoomJoined]);
+    // Update states on page load
+    updateUserList();
+  }, [updateUserList]);
 
   return <UserList usersState={usersInRoom} />;
 };

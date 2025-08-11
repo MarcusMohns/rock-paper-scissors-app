@@ -13,14 +13,14 @@ const Lobby = ({ joinRoom, createRoom }: LobbyProps) => {
   const [rooms, setRooms] = useState<RoomType[]>([]);
   const [usersInLobby, setUsersInLobby] = useState<UserType[]>([]);
 
-  const onRoomJoined = () => {
+  const updateUserAndRoomList = useCallback(() => {
     socket.emit("fetchRoomsInLobby", (response: RoomType[]) => {
       setRooms(response);
     });
     socket.emit("fetchUsersInRoom", "lobby", (response: UserType[]) => {
       setUsersInLobby(response);
     });
-  };
+  }, []);
 
   const onUpdateUser = useCallback(
     (updatedUser: UserType) => {
@@ -40,19 +40,25 @@ const Lobby = ({ joinRoom, createRoom }: LobbyProps) => {
       setRooms(updatedRoomsState);
     },
 
-    [usersInLobby, setUsersInLobby, rooms, setRooms]
+    [usersInLobby, rooms]
   );
 
   useEffect(() => {
-    socket.on("roomJoined", onRoomJoined);
-    socket.on("roomLeft", onRoomJoined);
+    // Updates states whenever a user joins/leaves or changes their profile 'live'
+    socket.on("roomJoined", updateUserAndRoomList);
+    socket.on("roomLeft", updateUserAndRoomList);
     socket.on("updateUser", onUpdateUser);
     return () => {
-      socket.off("roomJoined", onRoomJoined);
-      socket.off("roomLeft", onRoomJoined);
+      socket.off("roomJoined", updateUserAndRoomList);
+      socket.off("roomLeft", updateUserAndRoomList);
       socket.off("updateUser", onUpdateUser);
     };
-  }, [onUpdateUser]);
+  }, [onUpdateUser, updateUserAndRoomList]);
+
+  useEffect(() => {
+    // Update states on page load
+    updateUserAndRoomList();
+  }, [updateUserAndRoomList]);
 
   return (
     <Box
