@@ -1,8 +1,13 @@
 import Box from "@mui/material/Box";
-import RoomChat from "./components/RoomChat.tsx";
-import RoomUserList from "./components/RoomUserList.tsx";
 import Button from "@mui/material/Button";
+import UserListPopover from "./components/UserListPopover";
+import RoomChat from "./components/RoomChat";
 import Stack from "@mui/material/Stack";
+import Game from "./components/game/Game";
+import ArrowCircleLeftRoundedIcon from "@mui/icons-material/ArrowCircleLeftRounded";
+import { socket } from "../socketio/socket";
+import { useCallback, useEffect, useState } from "react";
+import type { UserType } from "../types";
 
 type RoomType = {
   roomName: string;
@@ -10,12 +15,50 @@ type RoomType = {
 };
 
 const Room = ({ roomName, joinRoom }: RoomType) => {
+  const [usersInRoom, setUsersInRoom] = useState<UserType[]>([]);
+
   const backToLobby = () => {
     joinRoom("lobby");
   };
+
+  const updateUserList = useCallback(() => {
+    socket.emit("fetchUsersInRoom", roomName, (response: UserType[]) => {
+      setUsersInRoom(response);
+    });
+  }, [roomName, setUsersInRoom]);
+
+  const onUpdateUser = useCallback(
+    (updatedUser: UserType) => {
+      // Update User List
+      const updatedUsersState = usersInRoom.map((user) =>
+        user.id === updatedUser.id ? updatedUser : user
+      );
+      setUsersInRoom(updatedUsersState);
+    },
+    [usersInRoom, setUsersInRoom]
+  );
+
+  useEffect(() => {
+    // Updates state whenever a user joins/leaves or changes their profile 'live'
+    socket.on("roomJoined", updateUserList);
+    socket.on("roomLeft", updateUserList);
+    socket.on("updateUser", onUpdateUser);
+    return () => {
+      socket.off("roomJoined", updateUserList);
+      socket.off("roomLeft", updateUserList);
+      socket.off("updateUser", onUpdateUser);
+    };
+  }, [updateUserList, onUpdateUser]);
+
+  useEffect(() => {
+    // Update states on page load
+    updateUserList();
+  }, [updateUserList]);
+
   return (
     <Box
-      className="lobby"
+      className="room"
+      component="section"
       sx={{
         display: "flex",
         flexDirection: "column",
@@ -27,11 +70,13 @@ const Room = ({ roomName, joinRoom }: RoomType) => {
         onClick={backToLobby}
         color="info"
         variant="outlined"
+        size="large"
         sx={{
           width: "max-content",
         }}
+        startIcon={<ArrowCircleLeftRoundedIcon />}
       >
-        Back to Lobby
+        Leave Game
       </Button>
       <Box
         sx={{
@@ -39,14 +84,20 @@ const Room = ({ roomName, joinRoom }: RoomType) => {
           flexDirection: { xs: "column", md: "row" },
         }}
       >
-        <h1>{roomName}</h1>
-        <Stack direction="row">
-          <Box sx={{ width: "200px", height: "200px", backgroundColor: "red" }}>
-            Game
-          </Box>
+        <Game usersInRoom={usersInRoom} />
+        <Stack
+          direction="column"
+          sx={{
+            width: { xs: "100%", md: "50%" },
+            height: "100%",
+            display: "flex",
+            backgroundColor: "background.paper",
+            borderRadius: 1,
+          }}
+        >
+          <UserListPopover usersInRoom={usersInRoom} />
           <RoomChat roomName={roomName} />
         </Stack>
-        <RoomUserList room={roomName} />
       </Box>
     </Box>
   );

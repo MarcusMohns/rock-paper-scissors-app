@@ -11,6 +11,7 @@ import DialogActions from "@mui/material/DialogActions";
 import DialogContentText from "@mui/material/DialogContentText";
 import TextField from "@mui/material/TextField";
 import { useState } from "react";
+import AddCircleRoundedIcon from "@mui/icons-material/AddCircleRounded";
 
 const LobbyRoomList = ({ joinRoom, createRoom, rooms }: RoomsType) => {
   const [dialogOpen, setDialogOpen] = useState(false);
@@ -51,6 +52,7 @@ const LobbyRoomList = ({ joinRoom, createRoom, rooms }: RoomsType) => {
           variant="contained"
           sx={{ mt: "auto", ml: "auto", width: "max-content" }}
           size="large"
+          endIcon={<AddCircleRoundedIcon />}
         >
           Create Room
         </Button>

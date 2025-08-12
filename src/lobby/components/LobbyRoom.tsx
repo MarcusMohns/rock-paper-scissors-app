@@ -5,6 +5,7 @@ import Typography from "@mui/material/Typography";
 import Chip from "@mui/material/Chip";
 import Avatar from "@mui/material/Avatar";
 import Stack from "@mui/material/Stack";
+import PlayCircleFilledIcon from "@mui/icons-material/PlayCircleFilled";
 
 const LobbyRoom = ({
   room,
@@ -67,6 +68,7 @@ const LobbyRoom = ({
         sx={{
           mt: 2,
         }}
+        endIcon={<PlayCircleFilledIcon />}
       >
         Join
       </Button>

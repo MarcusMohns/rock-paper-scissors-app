@@ -63,6 +63,7 @@ const Lobby = ({ joinRoom, createRoom }: LobbyProps) => {
   return (
     <Box
       className="lobby"
+      component="section"
       sx={{
         display: "flex",
         flexDirection: { xs: "column", md: "row" },

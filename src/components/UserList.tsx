@@ -13,7 +13,7 @@ const UserList = ({ usersState }: { usersState: UserType[] }) => {
       {usersState.length === 0 && <Typography>No users</Typography>}
       {usersState.map((user) => {
         return (
-          <ListItem key={user.id} disablePadding sx={{ mb: 1 }}>
+          <ListItem key={user.id} disablePadding>
             <ListItemButton>
               <ListItemIcon>
                 <Avatar
@@ -22,7 +22,18 @@ const UserList = ({ usersState }: { usersState: UserType[] }) => {
                   {user.name[0]}
                 </Avatar>
               </ListItemIcon>
-              <ListItemText primary={user.name} secondary={user.id} />
+              <ListItemText
+                primary={
+                  <Typography variant="body1" fontSize={16}>
+                    {user.name}
+                  </Typography>
+                }
+                secondary={
+                  <Typography variant="body2" fontSize={12}>
+                    {user.id}
+                  </Typography>
+                }
+              />
             </ListItemButton>
           </ListItem>
         );
