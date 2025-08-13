@@ -2,7 +2,7 @@ import "./App.css";
 import CssBaseline from "@mui/material/CssBaseline";
 import { ThemeProvider } from "@mui/material/styles";
 import { darkTheme, lightTheme } from "./themes.ts";
-
+import InfoBar from "./InfoBar.tsx";
 import { useState, useEffect, useCallback } from "react";
 import { socket } from "./socketio/socket";
 import Button from "@mui/material/Button";
@@ -15,11 +15,12 @@ import Footer from "./Footer.tsx";
 import { Container, Box } from "@mui/material";
 import { defaultUser } from "./store.ts";
 import Room from "./room/Room.tsx";
+import Fade from "@mui/material/Fade";
 
 export default function App() {
   const [isConnected, setIsConnected] = useState(socket.connected);
   const [user, setUser] = useState<UserType>(defaultUser);
-  const [room, setRoom] = useState<string>("lobby");
+  const [inRoom, setInRoom] = useState<string>("lobby");
   const [inMenu, setInMenu] = useState(true);
 
   const handleSetUser = useCallback((user: UserType) => {
@@ -30,21 +31,27 @@ export default function App() {
   }, []);
 
   const createRoom = useCallback((roomName: string) => {
+    if (!roomName) return;
+    // Add better error handling
     socket.emit("createRoom", roomName, (response: string) => {
-      setRoom(response);
+      setInRoom(response);
     });
   }, []);
 
   const joinRoom = useCallback((roomName: string) => {
     socket.emit("joinRoom", roomName, (response: string) => {
-      setRoom(response);
+      setInRoom(response);
     });
   }, []);
 
-  const handleMenuJoinLobby = useCallback(() => {
+  const handleMenuJoinLobby = useCallback(async () => {
     joinRoom("lobby");
     setInMenu(false);
   }, [joinRoom]);
+
+  const handleOpenMenu = useCallback(() => {
+    setInMenu(true);
+  }, []);
 
   useEffect(() => {
     const onConnect = () => {
@@ -56,6 +63,7 @@ export default function App() {
 
     const onDisconnect = () => {
       setIsConnected(false);
+      setInMenu(true);
     };
 
     socket.on("connect", onConnect);
@@ -67,28 +75,45 @@ export default function App() {
     };
   }, [user]);
 
-  if (!isConnected || user.socketId === "0") {
-    return (
-      <Box sx={{ textAlign: "center", mt: 5 }}>
-        <Typography variant="h4">Connecting...</Typography>
-        <Box>
-          Connected: {isConnected ? "true" : "false"}
-          <Button color="inherit" onClick={() => socket.connect()}>
-            Connect
-          </Button>
-        </Box>
-      </Box>
-    );
-  }
+  const mainMenu = (
+    <Box
+      sx={{
+        display: "flex",
+        flexDirection: "column",
+        alignItems: "center",
+        width: "100%",
+        mt: 5,
+        minHeight: "100vh",
+        grow: 1,
+      }}
+    >
+      <Typography variant="h4">Menu!</Typography>
+      <Button
+        onClick={handleMenuJoinLobby}
+        color="info"
+        variant="contained"
+        sx={{
+          width: "max-content",
+        }}
+      >
+        Start
+      </Button>
+    </Box>
+  );
 
-  if (inMenu) {
-    return (
-      <Box sx={{ textAlign: "center", mt: 5 }}>
-        <Typography variant="h4">Menu!</Typography>
-        <Button onClick={handleMenuJoinLobby}>Start</Button>
+  const room = <Room roomName={inRoom} joinRoom={joinRoom} />;
+
+  const lobby = (
+    <Fade in timeout={500}>
+      <Box sx={{ width: "100%" }}>
+        <Lobby
+          createRoom={createRoom}
+          joinRoom={joinRoom}
+          handleOpenMenu={handleOpenMenu}
+        />
       </Box>
-    );
-  }
+    </Fade>
+  );
 
   return (
     <UserContext value={user}>
@@ -96,18 +121,14 @@ export default function App() {
         theme={user.themePreference === "light" ? lightTheme : darkTheme}
       >
         <CssBaseline />
-        <Box>Hello there</Box>
+        <InfoBar isConnected={isConnected} />
         <Navbar user={user} handleSetUser={handleSetUser} />
         <Container
           component="main"
           maxWidth={false}
           sx={{ mt: 5, backgroundColor: "background.default" }}
         >
-          {room !== "lobby" ? (
-            <Room roomName={room} joinRoom={joinRoom} />
-          ) : (
-            <Lobby createRoom={createRoom} joinRoom={joinRoom} />
-          )}
+          {inMenu ? mainMenu : inRoom === "lobby" ? lobby : room}
         </Container>
         <Footer />
       </ThemeProvider>

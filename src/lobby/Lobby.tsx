@@ -4,12 +4,15 @@ import LobbyRoomList from "./components/LobbyRoomList";
 import { socket } from "../socketio/socket";
 import { useState, useEffect, useCallback } from "react";
 import type { UserType, RoomType } from "../types";
+import { Button } from "@mui/material";
+import ArrowCircleLeftRoundedIcon from "@mui/icons-material/ArrowCircleLeftRounded";
 type LobbyProps = {
   joinRoom: (roomName: string) => void;
   createRoom: (roomName: string) => void;
+  handleOpenMenu: () => void;
 };
 
-const Lobby = ({ joinRoom, createRoom }: LobbyProps) => {
+const Lobby = ({ joinRoom, createRoom, handleOpenMenu }: LobbyProps) => {
   const [rooms, setRooms] = useState<RoomType[]>([]);
   const [usersInLobby, setUsersInLobby] = useState<UserType[]>([]);
 
@@ -62,28 +65,44 @@ const Lobby = ({ joinRoom, createRoom }: LobbyProps) => {
 
   return (
     <Box
+      sx={{ display: "flex", flexDirection: "column", height: "100%" }}
       className="lobby"
       component="section"
-      sx={{
-        display: "flex",
-        flexDirection: { xs: "column", md: "row" },
-        width: "100%",
-        justifyContent: "center",
-        p: { xs: 0 },
-        mt: 8,
-        gap: { xs: 2, lg: 20 },
-        backgroundImage: "url('images/pattern.svg')",
-        backgroundRepeat: "no-repeat",
-        backgroundSize: "cover",
-        backgroundPosition: "center",
-      }}
     >
-      <LobbyRoomList
-        rooms={rooms}
-        joinRoom={joinRoom}
-        createRoom={createRoom}
-      />
-      <LobbyChat usersInLobby={usersInLobby} />
+      <Button
+        onClick={handleOpenMenu}
+        color="info"
+        variant="outlined"
+        size="large"
+        sx={{
+          width: "max-content",
+        }}
+        startIcon={<ArrowCircleLeftRoundedIcon />}
+      >
+        Back to Menu
+      </Button>
+      <Box
+        sx={{
+          display: "flex",
+          flexDirection: { xs: "column", md: "row" },
+          width: "100%",
+          justifyContent: "center",
+          p: { xs: 0 },
+          mt: 8,
+          gap: { xs: 2, lg: 20 },
+          backgroundImage: "url('images/pattern.svg')",
+          backgroundRepeat: "no-repeat",
+          backgroundSize: "cover",
+          backgroundPosition: "center",
+        }}
+      >
+        <LobbyRoomList
+          rooms={rooms}
+          joinRoom={joinRoom}
+          createRoom={createRoom}
+        />
+        <LobbyChat usersInLobby={usersInLobby} />
+      </Box>
     </Box>
   );
 };

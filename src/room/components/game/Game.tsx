@@ -15,7 +15,6 @@ const Game = ({ usersInRoom }: { usersInRoom: UserType[] }) => {
         height: "100%",
         minHeight: "50vh",
         grow: 1,
-        m: 5,
       }}
     >
       <Stack

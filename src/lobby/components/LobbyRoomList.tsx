@@ -3,7 +3,7 @@ import Button from "@mui/material/Button";
 import Box from "@mui/material/Box";
 import Typography from "@mui/material/Typography";
 import Stack from "@mui/material/Stack";
-import RoomCard from "./LobbyRoom";
+import LobbyRoom from "./LobbyRoom";
 import Dialog from "@mui/material/Dialog";
 import DialogTitle from "@mui/material/DialogTitle";
 import DialogContent from "@mui/material/DialogContent";
@@ -12,6 +12,8 @@ import DialogContentText from "@mui/material/DialogContentText";
 import TextField from "@mui/material/TextField";
 import { useState } from "react";
 import AddCircleRoundedIcon from "@mui/icons-material/AddCircleRounded";
+import Zoom from "@mui/material/Zoom";
+import { TransitionGroup } from "react-transition-group";
 
 const LobbyRoomList = ({ joinRoom, createRoom, rooms }: RoomsType) => {
   const [dialogOpen, setDialogOpen] = useState(false);
@@ -59,14 +61,23 @@ const LobbyRoomList = ({ joinRoom, createRoom, rooms }: RoomsType) => {
         <Dialog
           open={dialogOpen}
           onClose={handleClose}
-          aria-labelledby="alert-dialog-title"
+          aria-labelledby="create-room-alert"
           aria-describedby="alert-dialog-description"
+          sx={
+            {
+              // change backgroundcolor
+            }
+          }
         >
-          <DialogTitle id="alert-dialog-title">Create a room</DialogTitle>
+          <DialogTitle id="create-room-alert">Create a room</DialogTitle>
           <DialogContent
-            sx={{ display: "flex", justifyContent: "center", p: 15 }}
+            sx={{
+              display: "flex",
+              justifyContent: "center",
+              p: 10,
+            }}
           >
-            <DialogContentText id="alert-dialog-description">
+            <DialogContentText id="alert-dialog-description" component="div">
               <TextField
                 autoFocus
                 margin="dense"
@@ -76,6 +87,10 @@ const LobbyRoomList = ({ joinRoom, createRoom, rooms }: RoomsType) => {
                 fullWidth
                 color="info"
                 variant="standard"
+                value={dialogInput.roomName}
+                autoComplete="off"
+                error={!dialogInput.roomName}
+                helperText={!dialogInput.roomName ? "Room name required" : ""}
                 onChange={(e) => {
                   setDialogInput({ ...dialogInput, roomName: e.target.value });
                 }}
@@ -91,17 +106,30 @@ const LobbyRoomList = ({ joinRoom, createRoom, rooms }: RoomsType) => {
               autoFocus
               variant="contained"
               color="secondary"
+              disabled={!dialogInput.roomName}
             >
               Create
             </Button>
           </DialogActions>
         </Dialog>
       </Stack>
-      <Box>
-        {rooms.map((room) => (
-          // add animation when rendered
-          <RoomCard key={room.name} joinRoom={joinRoom} room={room} />
-        ))}
+      <Box
+        sx={{
+          gap: 1,
+          display: "flex",
+          flexDirection: "column",
+        }}
+      >
+        <TransitionGroup>
+          {rooms.map((room) => (
+            // add animation when rendered
+            <Zoom>
+              <Box sx={{ height: "100%" }}>
+                <LobbyRoom key={room.name} joinRoom={joinRoom} room={room} />
+              </Box>
+            </Zoom>
+          ))}
+        </TransitionGroup>
       </Box>
     </Box>
   );

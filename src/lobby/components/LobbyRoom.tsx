@@ -4,8 +4,9 @@ import Box from "@mui/material/Box";
 import Typography from "@mui/material/Typography";
 import Chip from "@mui/material/Chip";
 import Avatar from "@mui/material/Avatar";
-import Stack from "@mui/material/Stack";
 import PlayCircleFilledIcon from "@mui/icons-material/PlayCircleFilled";
+import { TransitionGroup } from "react-transition-group";
+import Grow from "@mui/material/Grow";
 
 const LobbyRoom = ({
   room,
@@ -40,26 +41,32 @@ const LobbyRoom = ({
         <Typography variant="subtitle1">
           Players: {room.users.length}/2
         </Typography>
-        <Stack sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
+        <TransitionGroup>
           {room.users.map((user) => (
-            <Chip
-              variant="outlined"
-              avatar={
-                <Avatar
-                  sx={{
-                    bgcolor: user.color,
-                  }}
-                >
-                  <Typography variant="subtitle2" color="primary.contrastText">
-                    {user.name[0]}
-                  </Typography>
-                </Avatar>
-              }
-              label={user.name}
-              key={user.id}
-            />
+            <Grow>
+              <Chip
+                variant="filled"
+                sx={{ ml: 0.5 }}
+                avatar={
+                  <Avatar
+                    sx={{
+                      bgcolor: user.color,
+                    }}
+                  >
+                    <Typography
+                      variant="subtitle2"
+                      color="primary.contrastText"
+                    >
+                      {user.name[0]}
+                    </Typography>
+                  </Avatar>
+                }
+                label={user.name}
+                key={user.id}
+              />
+            </Grow>
           ))}
-        </Stack>
+        </TransitionGroup>
       </Box>
       <Button
         onClick={() => joinRoom(room.name)}

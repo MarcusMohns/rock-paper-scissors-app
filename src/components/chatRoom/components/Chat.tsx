@@ -1,5 +1,8 @@
 import type { MessageType } from "../../../types.ts";
 import List from "@mui/material/List";
+import { TransitionGroup } from "react-transition-group";
+import Grow from "@mui/material/Grow";
+import Box from "@mui/material/Box";
 
 import Message from "./Message.tsx";
 const Chat = ({ chat }: { chat: MessageType[] }) => {
@@ -12,9 +15,15 @@ const Chat = ({ chat }: { chat: MessageType[] }) => {
         mb: 3,
       }}
     >
-      {chat.map((chatMessage, index) => (
-        <Message chatMessage={chatMessage} key={index} />
-      ))}
+      <TransitionGroup>
+        {chat.map((chatMessage, index) => (
+          <Grow in>
+            <Box sx={{ width: "100%" }}>
+              <Message chatMessage={chatMessage} key={index} />
+            </Box>
+          </Grow>
+        ))}
+      </TransitionGroup>
     </List>
   );
 };
