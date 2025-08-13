@@ -5,9 +5,8 @@ import { darkTheme, lightTheme } from "./themes.ts";
 import InfoBar from "./InfoBar.tsx";
 import { useState, useEffect, useCallback } from "react";
 import { socket } from "./socketio/socket";
-import Button from "@mui/material/Button";
-import Typography from "@mui/material/Typography";
 import Lobby from "./lobby/Lobby";
+import MainMenu from "./MainMenu.tsx";
 import { UserContext } from "./Context";
 import type { UserType } from "./types";
 import Navbar from "./navbar/Navbar.tsx";
@@ -44,7 +43,7 @@ export default function App() {
     });
   }, []);
 
-  const handleMenuJoinLobby = useCallback(async () => {
+  const joinLobby = useCallback(async () => {
     joinRoom("lobby");
     setInMenu(false);
   }, [joinRoom]);
@@ -75,32 +74,6 @@ export default function App() {
     };
   }, [user]);
 
-  const mainMenu = (
-    <Box
-      sx={{
-        display: "flex",
-        flexDirection: "column",
-        alignItems: "center",
-        width: "100%",
-        mt: 5,
-        minHeight: "100vh",
-        grow: 1,
-      }}
-    >
-      <Typography variant="h4">Menu!</Typography>
-      <Button
-        onClick={handleMenuJoinLobby}
-        color="info"
-        variant="contained"
-        sx={{
-          width: "max-content",
-        }}
-      >
-        Start
-      </Button>
-    </Box>
-  );
-
   const room = <Room roomName={inRoom} joinRoom={joinRoom} />;
 
   const lobby = (
@@ -128,7 +101,13 @@ export default function App() {
           maxWidth={false}
           sx={{ mt: 5, backgroundColor: "background.default" }}
         >
-          {inMenu ? mainMenu : inRoom === "lobby" ? lobby : room}
+          {inMenu ? (
+            <MainMenu joinLobby={joinLobby} />
+          ) : inRoom === "lobby" ? (
+            lobby
+          ) : (
+            room
+          )}
         </Container>
         <Footer />
       </ThemeProvider>
