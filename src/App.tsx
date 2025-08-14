@@ -58,7 +58,6 @@ export default function App() {
       socket.emit("connected", user, (response: UserType) => {
         setUser(response);
       });
-      // Check if user was in a room and if it exists join it ...
     };
 
     const onDisconnect = () => {
@@ -67,12 +66,31 @@ export default function App() {
 
     socket.on("connect", onConnect);
     socket.on("disconnect", onDisconnect);
+    // socket.on("reconnect_failed", () => {
+    //   setIsConnected(false) ;
+    // }); Set Connected state to true false or pending
+
+    //     socket.io.on("reconnect_failed", () => {
+    //   // ...
+    // });
 
     return () => {
       socket.off("connect", onConnect);
       socket.off("disconnect", onDisconnect);
     };
   }, [user]);
+
+  useEffect(() => {
+    // Sometimes socketIO doesn't emit the connect event to client (page reload, history navigation)
+    if (socket.connected && !isConnected) {
+      // Check if socket is actually connected and if isConnected is false,
+      // if it is none of the onConnect operations have been called so do it here
+      setIsConnected(true);
+      socket.emit("connected", user, (response: UserType) => {
+        setUser(response);
+      });
+    }
+  }, [isConnected, user]);
 
   const room = <Room roomName={inRoom} joinRoom={joinRoom} />;
 
@@ -102,7 +120,7 @@ export default function App() {
           sx={{ mt: 5, backgroundColor: "background.default" }}
         >
           {inMenu ? (
-            <MainMenu joinLobby={joinLobby} />
+            <MainMenu joinLobby={joinLobby} isConnected={isConnected} />
           ) : inRoom === "lobby" ? (
             lobby
           ) : (
