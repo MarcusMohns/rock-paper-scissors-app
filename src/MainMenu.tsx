@@ -2,8 +2,11 @@ import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
 import Typography from "@mui/material/Typography";
 import Stack from "@mui/material/Stack";
-
-const MainMenu = ({ joinLobby }: { joinLobby: () => void }) => {
+type MainMenuType = {
+  joinLobby: () => void;
+  isConnected: boolean;
+};
+const MainMenu = ({ joinLobby, isConnected }: MainMenuType) => {
   return (
     <Box
       sx={{
@@ -27,6 +30,7 @@ const MainMenu = ({ joinLobby }: { joinLobby: () => void }) => {
           color="info"
           variant="outlined"
           size="large"
+          disabled={!isConnected}
         >
           Enter Lobby
         </Button>
