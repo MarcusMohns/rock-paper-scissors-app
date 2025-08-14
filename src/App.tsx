@@ -58,11 +58,11 @@ export default function App() {
       socket.emit("connected", user, (response: UserType) => {
         setUser(response);
       });
+      // Check if user was in a room and if it exists join it ...
     };
 
     const onDisconnect = () => {
       setIsConnected(false);
-      setInMenu(true);
     };
 
     socket.on("connect", onConnect);

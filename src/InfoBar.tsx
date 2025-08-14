@@ -6,11 +6,11 @@ const InfoBar = ({ isConnected }: { isConnected: boolean }) => {
   return isConnected ? (
     <Box
       sx={{
-        backgroundColor: "background.paper",
+        backgroundColor: "info",
       }}
     >
       Connected
-      <Button onClick={() => socket.disconnect()}>disconnect</Button>
+      <Button onClick={() => socket.io.engine.close()}>disconnect</Button>
     </Box>
   ) : (
     <Box
