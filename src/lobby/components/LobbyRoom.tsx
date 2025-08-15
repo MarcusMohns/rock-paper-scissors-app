@@ -45,7 +45,7 @@ const LobbyRoom = ({
           {room.users.map((user) => (
             <Grow>
               <Chip
-                variant="filled"
+                variant="outlined"
                 sx={{ ml: 0.5 }}
                 avatar={
                   <Avatar

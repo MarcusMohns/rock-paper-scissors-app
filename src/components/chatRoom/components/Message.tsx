@@ -1,9 +1,9 @@
 import ListItem from "@mui/material/ListItem";
 import ListItemIcon from "@mui/material/ListItemIcon";
 import ListItemText from "@mui/material/ListItemText";
-import Avatar from "@mui/material/Avatar";
 import Typography from "@mui/material/Typography";
 import type { MessageType } from "../../../types";
+import UserAvatar from "../../UserAvatar";
 
 const Message = ({ chatMessage }: { chatMessage: MessageType }) => {
   return (
@@ -15,9 +15,7 @@ const Message = ({ chatMessage }: { chatMessage: MessageType }) => {
       }}
     >
       <ListItemIcon>
-        <Avatar sx={{ bgcolor: chatMessage.user.color, color: "inherit" }}>
-          {chatMessage.user.name[0]}
-        </Avatar>
+        <UserAvatar user={chatMessage.user} />
       </ListItemIcon>
       <ListItemText
         primary={

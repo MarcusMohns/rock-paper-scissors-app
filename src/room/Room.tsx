@@ -10,7 +10,7 @@ import { useCallback, useEffect, useState } from "react";
 import type { UserType } from "../types";
 import Grow from "@mui/material/Grow";
 import Fade from "@mui/material/Fade";
-import Typography from "@mui/material/Typography";
+import RoomInfo from "./components/RoomInfo";
 
 type RoomType = {
   roomName: string;
@@ -81,22 +81,19 @@ const Room = ({ roomName, joinRoom }: RoomType) => {
       >
         Leave Game
       </Button>
-      <Typography variant="h3">
-        Roomname: (room info i guess? maybe) {roomName}
-      </Typography>
+      <RoomInfo usersInRoom={usersInRoom} roomName={roomName} />
       <Box
         sx={{
           display: "flex",
           flexDirection: { xs: "column", md: "row" },
         }}
       >
-        {/* Maybe Animate Grow the Game and Animate Fade In the Chat */}
         <Grow in>
           <Box sx={{ width: "100%" }}>
             <Game usersInRoom={usersInRoom} />
           </Box>
         </Grow>
-        <Fade in timeout={500}>
+        <Fade in>
           <Stack
             direction="column"
             sx={{

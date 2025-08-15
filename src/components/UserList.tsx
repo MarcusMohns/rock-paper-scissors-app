@@ -5,9 +5,9 @@ import ListItemIcon from "@mui/material/ListItemIcon";
 import ListItemText from "@mui/material/ListItemText";
 import type { UserType } from "../types.ts";
 import { Typography } from "@mui/material";
-import Avatar from "@mui/material/Avatar";
 import Zoom from "@mui/material/Zoom";
 import { TransitionGroup } from "react-transition-group";
+import UserAvatar from "./UserAvatar.tsx";
 
 const UserList = ({ usersState }: { usersState: UserType[] }) => {
   return (
@@ -20,14 +20,7 @@ const UserList = ({ usersState }: { usersState: UserType[] }) => {
               <ListItem disablePadding>
                 <ListItemButton>
                   <ListItemIcon>
-                    <Avatar
-                      sx={{
-                        bgcolor: user.color,
-                        color: "primary.contrastText",
-                      }}
-                    >
-                      {user.name[0]}
-                    </Avatar>
+                    <UserAvatar user={user} />
                   </ListItemIcon>
                   <ListItemText
                     primary={
@@ -37,7 +30,7 @@ const UserList = ({ usersState }: { usersState: UserType[] }) => {
                     }
                     secondary={
                       <Typography variant="body2" fontSize={12}>
-                        {user.id}
+                        {/* {user.id} */} W/L: (6/9) Streak: 5🔥
                       </Typography>
                     }
                   />
