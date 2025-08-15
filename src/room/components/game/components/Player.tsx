@@ -1,12 +1,14 @@
-import { Avatar } from "@mui/material";
 import Box from "@mui/material/Box";
 import Typography from "@mui/material/Typography";
 import type { UserType } from "../../../../types";
+import ChairAltIcon from "@mui/icons-material/ChairAlt";
+import UserAvatar from "../../../../components/UserAvatar";
 const Player = ({ player }: { player: UserType | undefined }) => {
   const playerStyles = {
     height: "100%",
     p: 5,
     width: "100%",
+    minWidth: "200px",
     display: "flex",
     flexDirection: "column",
     alignItems: "center",
@@ -17,17 +19,13 @@ const Player = ({ player }: { player: UserType | undefined }) => {
   };
   return player ? (
     <Box sx={playerStyles}>
-      <Avatar sx={{ bgcolor: player.color }} alt={player.name}>
-        {player.name[0]}
-      </Avatar>
+      <UserAvatar user={player} />
       <Typography>{player.name}</Typography>
     </Box>
   ) : (
     <Box sx={playerStyles}>
-      <Avatar sx={{ bgcolor: "info.main" }} alt="Name">
-        N
-      </Avatar>
-      <Typography>Waiting...</Typography>
+      <ChairAltIcon fontSize="large" />
+      <Typography>Open</Typography>
     </Box>
   );
 };

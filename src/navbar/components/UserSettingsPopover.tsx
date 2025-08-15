@@ -133,7 +133,7 @@ const UserSettingsPopover = ({
             color="success"
             sx={{ mt: "auto" }}
           >
-            Save
+            Apply
           </Button>
         </Box>
       </Popover>
