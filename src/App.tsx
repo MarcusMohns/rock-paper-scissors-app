@@ -17,7 +17,7 @@ import Room from "./room/Room.tsx";
 import Fade from "@mui/material/Fade";
 
 export default function App() {
-  const [isConnected, setIsConnected] = useState(socket.connected);
+  const [isConnected, setIsConnected] = useState<boolean>(socket.connected);
   const [user, setUser] = useState<UserType>(defaultUser);
   const [inRoom, setInRoom] = useState<string>("lobby");
   const [inMenu, setInMenu] = useState(true);
@@ -66,13 +66,6 @@ export default function App() {
 
     socket.on("connect", onConnect);
     socket.on("disconnect", onDisconnect);
-    // socket.on("reconnect_failed", () => {
-    //   setIsConnected(false) ;
-    // }); Set Connected state to true false or pending
-
-    //     socket.io.on("reconnect_failed", () => {
-    //   // ...
-    // });
 
     return () => {
       socket.off("connect", onConnect);
@@ -112,7 +105,7 @@ export default function App() {
         theme={user.themePreference === "light" ? lightTheme : darkTheme}
       >
         <CssBaseline />
-        <InfoBar isConnected={isConnected} />
+        {!isConnected && <InfoBar />}
         <Navbar user={user} handleSetUser={handleSetUser} />
         <Container
           component="main"
