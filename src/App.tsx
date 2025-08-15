@@ -8,7 +8,7 @@ import { socket } from "./socketio/socket";
 import Lobby from "./lobby/Lobby";
 import MainMenu from "./MainMenu.tsx";
 import { UserContext } from "./Context";
-import type { UserType } from "./types";
+import type { UserType, RoomResponseType } from "./types";
 import Navbar from "./navbar/Navbar.tsx";
 import Footer from "./Footer.tsx";
 import { Container, Box } from "@mui/material";
@@ -29,17 +29,9 @@ export default function App() {
     });
   }, []);
 
-  const createRoom = useCallback((roomName: string) => {
-    if (!roomName) return;
-    // Add better error handling
-    socket.emit("createRoom", roomName, (response: string) => {
-      setInRoom(response);
-    });
-  }, []);
-
   const joinRoom = useCallback((roomName: string) => {
-    socket.emit("joinRoom", roomName, (response: string) => {
-      setInRoom(response);
+    socket.emit("joinRoom", roomName, (response: RoomResponseType) => {
+      setInRoom(response.roomName);
     });
   }, []);
 
@@ -47,6 +39,10 @@ export default function App() {
     joinRoom("lobby");
     setInMenu(false);
   }, [joinRoom]);
+
+  const handleSetInRoom = useCallback((roomName: string) => {
+    setInRoom(roomName);
+  }, []);
 
   const handleOpenMenu = useCallback(() => {
     setInMenu(true);
@@ -91,8 +87,7 @@ export default function App() {
     <Fade in timeout={500}>
       <Box sx={{ width: "100%" }}>
         <Lobby
-          createRoom={createRoom}
-          joinRoom={joinRoom}
+          handleSetInRoom={handleSetInRoom}
           handleOpenMenu={handleOpenMenu}
         />
       </Box>

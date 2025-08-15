@@ -14,18 +14,44 @@ import { useState } from "react";
 import AddCircleRoundedIcon from "@mui/icons-material/AddCircleRounded";
 import Zoom from "@mui/material/Zoom";
 import { TransitionGroup } from "react-transition-group";
+import { useCallback } from "react";
+import { socket } from "../../socketio/socket";
+import type { RoomResponseType } from "../../types";
 
-const LobbyRoomList = ({ joinRoom, createRoom, rooms }: RoomsType) => {
+const LobbyRoomList = ({ handleSetInRoom, rooms }: RoomsType) => {
   const [dialogOpen, setDialogOpen] = useState(false);
   const [dialogInput, setDialogInput] = useState({
     roomName: "",
   });
+  const [error, setError] = useState("");
+
+  const createRoom = useCallback(
+    (roomName: string) => {
+      if (!roomName) return;
+      // Add better error handling
+      socket.emit("createRoom", roomName, (response: RoomResponseType) => {
+        if (response.status === "ok") {
+          handleSetInRoom(response.roomName);
+        } else {
+          setError(response.status);
+        }
+      });
+    },
+    [handleSetInRoom]
+  );
 
   const handleClickOpen = () => {
     setDialogOpen(true);
   };
   const handleClose = () => {
     setDialogOpen(false);
+  };
+
+  const handleOnChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+    setDialogInput({ ...dialogInput, roomName: event.target.value });
+    if (error === "Room already exists") {
+      setError("");
+    }
   };
 
   return (
@@ -91,12 +117,17 @@ const LobbyRoomList = ({ joinRoom, createRoom, rooms }: RoomsType) => {
                 autoComplete="off"
                 error={!dialogInput.roomName}
                 helperText={!dialogInput.roomName ? "Room name required" : ""}
-                onChange={(e) => {
-                  setDialogInput({ ...dialogInput, roomName: e.target.value });
-                }}
+                onChange={handleOnChange}
               />
             </DialogContentText>
           </DialogContent>
+          <Typography
+            variant="subtitle2"
+            color="error"
+            sx={{ textAlign: "center" }}
+          >
+            {error}
+          </Typography>
           <DialogActions>
             <Button onClick={handleClose} variant="outlined" color="info">
               Close
@@ -125,7 +156,11 @@ const LobbyRoomList = ({ joinRoom, createRoom, rooms }: RoomsType) => {
             // add animation when rendered
             <Zoom>
               <Box sx={{ height: "100%" }}>
-                <LobbyRoom key={room.name} joinRoom={joinRoom} room={room} />
+                <LobbyRoom
+                  key={room.name}
+                  handleSetInRoom={handleSetInRoom}
+                  room={room}
+                />
               </Box>
             </Zoom>
           ))}

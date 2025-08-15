@@ -7,12 +7,11 @@ import type { UserType, RoomType } from "../types";
 import { Button } from "@mui/material";
 import ArrowCircleLeftRoundedIcon from "@mui/icons-material/ArrowCircleLeftRounded";
 type LobbyProps = {
-  joinRoom: (roomName: string) => void;
-  createRoom: (roomName: string) => void;
+  handleSetInRoom: (roomName: string) => void;
   handleOpenMenu: () => void;
 };
 
-const Lobby = ({ joinRoom, createRoom, handleOpenMenu }: LobbyProps) => {
+const Lobby = ({ handleSetInRoom, handleOpenMenu }: LobbyProps) => {
   const [rooms, setRooms] = useState<RoomType[]>([]);
   const [usersInLobby, setUsersInLobby] = useState<UserType[]>([]);
 
@@ -96,11 +95,7 @@ const Lobby = ({ joinRoom, createRoom, handleOpenMenu }: LobbyProps) => {
           backgroundPosition: "center",
         }}
       >
-        <LobbyRoomList
-          rooms={rooms}
-          joinRoom={joinRoom}
-          createRoom={createRoom}
-        />
+        <LobbyRoomList rooms={rooms} handleSetInRoom={handleSetInRoom} />
         <LobbyChat usersInLobby={usersInLobby} />
       </Box>
     </Box>

@@ -23,8 +23,12 @@ export type MessageType = {
   date: string;
 };
 
+export type RoomResponseType = {
+  roomName: string;
+  status: string;
+};
+
 export type RoomsType = {
-  joinRoom: (roomName: string) => void;
-  createRoom: (roomName: string) => void;
+  handleSetInRoom: (roomName: string) => void;
   rooms: RoomType[];
 };

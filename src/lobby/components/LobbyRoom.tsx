@@ -7,14 +7,32 @@ import Avatar from "@mui/material/Avatar";
 import PlayCircleFilledIcon from "@mui/icons-material/PlayCircleFilled";
 import { TransitionGroup } from "react-transition-group";
 import Grow from "@mui/material/Grow";
+import { useCallback, useState } from "react";
+import { socket } from "../../socketio/socket";
+import type { RoomResponseType } from "../../types";
 
 const LobbyRoom = ({
   room,
-  joinRoom,
+  handleSetInRoom,
 }: {
-  joinRoom: (roomName: string) => void;
+  handleSetInRoom: (roomName: string) => void;
   room: RoomType;
 }) => {
+  const [error, setError] = useState("");
+
+  const joinRoom = useCallback(
+    (roomName: string) => {
+      socket.emit("joinRoom", roomName, (response: RoomResponseType) => {
+        if (response.status === "ok") {
+          handleSetInRoom(roomName);
+        } else {
+          setError(response.status);
+        }
+      });
+    },
+    [handleSetInRoom]
+  );
+
   return (
     <Box
       key={room.name}
@@ -79,6 +97,12 @@ const LobbyRoom = ({
       >
         Join
       </Button>
+      {error && (
+        <Typography color="error" variant="subtitle2">
+          {error}
+        </Typography>
+        // TODO MAKE THIS NICER
+      )}
     </Box>
   );
 };
