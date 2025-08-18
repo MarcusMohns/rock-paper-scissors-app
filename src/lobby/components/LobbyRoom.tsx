@@ -1,4 +1,4 @@
-import type { RoomType } from "../../types";
+import type { RoomType, ErrorType } from "../../types";
 import Button from "@mui/material/Button";
 import Box from "@mui/material/Box";
 import Typography from "@mui/material/Typography";
@@ -10,6 +10,7 @@ import Grow from "@mui/material/Grow";
 import { useCallback, useState } from "react";
 import { socket } from "../../socketio/socket";
 import type { RoomResponseType } from "../../types";
+import Collapse from "@mui/material/Collapse";
 
 const LobbyRoom = ({
   room,
@@ -18,7 +19,22 @@ const LobbyRoom = ({
   handleSetInRoom: (roomName: string) => void;
   room: RoomType;
 }) => {
-  const [error, setError] = useState("");
+  const [error, setError] = useState<ErrorType>({
+    status: false,
+    message: "",
+  });
+
+  const handleError = useCallback(
+    (message: string) => {
+      // Set Error to true for 2 seconds (time for user to read error message)
+      if (!error.status) {
+        // If error is not already displayed
+        setError({ status: true, message });
+        setTimeout(() => setError({ status: false, message }), 2000);
+      }
+    },
+    [error]
+  );
 
   const joinRoom = useCallback(
     (roomName: string) => {
@@ -26,11 +42,11 @@ const LobbyRoom = ({
         if (response.status === "ok") {
           handleSetInRoom(roomName);
         } else {
-          setError(response.status);
+          handleError(response.status);
         }
       });
     },
-    [handleSetInRoom]
+    [handleSetInRoom, handleError]
   );
 
   return (
@@ -86,6 +102,7 @@ const LobbyRoom = ({
           ))}
         </TransitionGroup>
       </Box>
+
       <Button
         onClick={() => joinRoom(room.name)}
         color="secondary"
@@ -97,12 +114,11 @@ const LobbyRoom = ({
       >
         Join
       </Button>
-      {error && (
+      <Collapse in={error.status}>
         <Typography color="error" variant="subtitle2">
-          {error}
+          {error.message}
         </Typography>
-        // TODO MAKE THIS NICER
-      )}
+      </Collapse>
     </Box>
   );
 };

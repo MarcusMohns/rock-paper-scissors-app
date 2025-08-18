@@ -32,3 +32,8 @@ export type RoomsType = {
   handleSetInRoom: (roomName: string) => void;
   rooms: RoomType[];
 };
+
+export type ErrorType = {
+  status: boolean;
+  message: string;
+};

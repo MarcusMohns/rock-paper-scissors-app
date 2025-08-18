@@ -13,31 +13,46 @@ import TextField from "@mui/material/TextField";
 import { useState } from "react";
 import AddCircleRoundedIcon from "@mui/icons-material/AddCircleRounded";
 import Zoom from "@mui/material/Zoom";
+import Collapse from "@mui/material/Collapse";
 import { TransitionGroup } from "react-transition-group";
 import { useCallback } from "react";
 import { socket } from "../../socketio/socket";
-import type { RoomResponseType } from "../../types";
+import type { RoomResponseType, ErrorType } from "../../types";
 
 const LobbyRoomList = ({ handleSetInRoom, rooms }: RoomsType) => {
   const [dialogOpen, setDialogOpen] = useState(false);
   const [dialogInput, setDialogInput] = useState({
     roomName: "",
   });
-  const [error, setError] = useState("");
+  const [error, setError] = useState<ErrorType>({
+    status: false,
+    message: "",
+  });
+
+  const handleError = useCallback(
+    (message: string) => {
+      // Set Error to true for 2 seconds (time for user to read error message)
+      if (!error.status) {
+        // If error is not already displayed
+        setError({ status: true, message });
+        setTimeout(() => setError({ status: false, message }), 2000);
+      }
+    },
+    [error]
+  );
 
   const createRoom = useCallback(
     (roomName: string) => {
       if (!roomName) return;
-      // Add better error handling
       socket.emit("createRoom", roomName, (response: RoomResponseType) => {
         if (response.status === "ok") {
           handleSetInRoom(response.roomName);
         } else {
-          setError(response.status);
+          handleError(response.status);
         }
       });
     },
-    [handleSetInRoom]
+    [handleSetInRoom, handleError]
   );
 
   const handleClickOpen = () => {
@@ -49,8 +64,8 @@ const LobbyRoomList = ({ handleSetInRoom, rooms }: RoomsType) => {
 
   const handleOnChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     setDialogInput({ ...dialogInput, roomName: event.target.value });
-    if (error === "Room already exists") {
-      setError("");
+    if (error.message === "Room already exists") {
+      setError({ ...error, status: false });
     }
   };
 
@@ -121,13 +136,15 @@ const LobbyRoomList = ({ handleSetInRoom, rooms }: RoomsType) => {
               />
             </DialogContentText>
           </DialogContent>
-          <Typography
-            variant="subtitle2"
-            color="error"
-            sx={{ textAlign: "center" }}
-          >
-            {error}
-          </Typography>
+          <Collapse in={error.status}>
+            <Typography
+              variant="subtitle2"
+              color="error"
+              sx={{ textAlign: "center" }}
+            >
+              {error.message}
+            </Typography>
+          </Collapse>
           <DialogActions>
             <Button onClick={handleClose} variant="outlined" color="info">
               Close
