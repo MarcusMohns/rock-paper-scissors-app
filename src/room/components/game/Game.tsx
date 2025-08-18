@@ -19,7 +19,7 @@ const Game = ({ usersInRoom }: { usersInRoom: UserType[] }) => {
     >
       <Stack
         direction="row"
-        spacing={10}
+        spacing={{ xs: 3, md: 10 }}
         sx={{
           display: "flex",
           alignItems: "center",

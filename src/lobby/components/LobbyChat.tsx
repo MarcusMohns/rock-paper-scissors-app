@@ -25,8 +25,8 @@ const LobbyChat = ({ usersInLobby }: { usersInLobby: UserType[] }) => {
       className="chat"
       sx={{
         display: "flex",
-        flexDirection: "row",
-        width: { md: "50%" },
+        flexDirection: { xs: "column", lg: "row" },
+        width: { xs: "100%", lg: "40%" },
         height: "100%",
         p: 2,
         borderRadius: 2,

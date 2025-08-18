@@ -9,9 +9,11 @@ const Chat = ({ chat }: { chat: MessageType[] }) => {
   return (
     <List
       sx={{
-        minHeight: { xs: "50vh", sm: "30vh" },
+        height: "50vh",
+        display: "flex",
+        flexDirection: "column",
+        flexGrow: 1,
         overflow: "auto",
-        maxHeight: "50vh",
         mb: 3,
       }}
     >

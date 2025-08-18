@@ -16,6 +16,7 @@ const ChatRoom = ({
         display: "flex",
         flexDirection: "column",
         flexGrow: 1,
+        height: "100%",
       }}
     >
       <Chat chat={chat} />

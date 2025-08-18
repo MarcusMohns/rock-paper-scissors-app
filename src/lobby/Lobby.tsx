@@ -83,7 +83,7 @@ const Lobby = ({ handleSetInRoom, handleOpenMenu }: LobbyProps) => {
       <Box
         sx={{
           display: "flex",
-          flexDirection: { xs: "column", md: "row" },
+          flexDirection: { xs: "column", lg: "row" },
           width: "100%",
           justifyContent: "center",
           p: { xs: 0 },

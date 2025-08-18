@@ -5,10 +5,11 @@ import ChairAltIcon from "@mui/icons-material/ChairAlt";
 import UserAvatar from "../../../../components/UserAvatar";
 const Player = ({ player }: { player: UserType | undefined }) => {
   const playerStyles = {
-    height: "100%",
     p: 5,
-    width: "100%",
-    minWidth: "200px",
+    width: { xs: "125px", lg: "200px" },
+    height: { xs: "125px", lg: "200px" },
+    minWidth: "125px",
+    minHeight: "125px",
     display: "flex",
     flexDirection: "column",
     alignItems: "center",

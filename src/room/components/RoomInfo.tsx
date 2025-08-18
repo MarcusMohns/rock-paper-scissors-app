@@ -17,7 +17,7 @@ const RoomInfo = ({
         alignItems: "center",
         borderRadius: 1,
         mt: 1,
-        backgroundColor: "background.paper",
+        backgroundColor: "background.default",
         width: "max-content",
       }}
     >

@@ -9,6 +9,7 @@ const Footer = () => {
         height: "100px",
         width: "100%",
         backgroundColor: "background.default",
+        textAlign: { xs: "center", md: "start" },
         p: 15,
       }}
     >

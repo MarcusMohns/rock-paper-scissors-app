@@ -73,7 +73,7 @@ const LobbyRoomList = ({ handleSetInRoom, rooms }: RoomsType) => {
     <Box
       className="rooms"
       sx={{
-        width: { xs: "100%", md: "50%", lg: "30%" },
+        width: { xs: "100%", lg: "40%" },
         height: "100%",
         minHeight: "70vh",
         p: 2,
