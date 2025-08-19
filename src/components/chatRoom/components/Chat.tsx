@@ -3,11 +3,19 @@ import List from "@mui/material/List";
 import { TransitionGroup } from "react-transition-group";
 import Grow from "@mui/material/Grow";
 import Box from "@mui/material/Box";
-
+import { useRef, useEffect } from "react";
 import Message from "./Message.tsx";
+
 const Chat = ({ chat }: { chat: MessageType[] }) => {
+  const listRef = useRef<HTMLUListElement>(null);
+  useEffect(() => {
+    if (listRef.current) {
+      listRef.current.scrollTop = listRef.current.scrollHeight;
+    }
+  }, [chat]);
   return (
     <List
+      ref={listRef}
       sx={{
         height: "50vh",
         display: "flex",
