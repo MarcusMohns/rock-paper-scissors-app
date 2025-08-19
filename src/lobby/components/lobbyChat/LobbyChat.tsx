@@ -1,12 +1,12 @@
 import { useState, useEffect } from "react";
-import { socket } from "../../socketio/socket.ts";
-import type { MessageType } from "../../types.ts";
-import ChatRoom from "../../components/chatRoom/ChatRoom.tsx";
+import { socket } from "../../../socketio/socket.ts";
+import type { MessageType } from "../../../types.ts";
+import ChatRoom from "../../../components/chatRoom/ChatRoom.tsx";
 import Box from "@mui/material/Box";
 import { Typography } from "@mui/material";
 import Stack from "@mui/material/Stack";
 import LobbyUserList from "./LobbyUserList.tsx";
-import type { UserType } from "../../types";
+import type { UserType } from "../../../types";
 const LobbyChat = ({ usersInLobby }: { usersInLobby: UserType[] }) => {
   const [lobbyChat, setLobbyChat] = useState<MessageType[]>([]);
 

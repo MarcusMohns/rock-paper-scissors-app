@@ -1,4 +1,4 @@
-import type { RoomType, ErrorType } from "../../types";
+import type { RoomType, ErrorType } from "../../../types";
 import Button from "@mui/material/Button";
 import Box from "@mui/material/Box";
 import Typography from "@mui/material/Typography";
@@ -8,8 +8,8 @@ import PlayCircleFilledIcon from "@mui/icons-material/PlayCircleFilled";
 import { TransitionGroup } from "react-transition-group";
 import Grow from "@mui/material/Grow";
 import { useCallback, useEffect, useState, useRef } from "react";
-import { socket } from "../../socketio/socket";
-import type { RoomResponseType } from "../../types";
+import { socket } from "../../../socketio/socket";
+import type { RoomResponseType } from "../../../types";
 import Collapse from "@mui/material/Collapse";
 
 const LobbyRoom = ({

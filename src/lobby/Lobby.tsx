@@ -1,6 +1,6 @@
-import LobbyChat from "./components/LobbyChat";
+import LobbyChat from "./components/lobbyChat/LobbyChat";
 import Box from "@mui/material/Box";
-import LobbyRoomList from "./components/LobbyRoomList";
+import LobbyRoomList from "./components/lobbyRoomList/LobbyRoomList";
 import { socket } from "../socketio/socket";
 import { useState, useEffect, useCallback } from "react";
 import type { UserType, RoomType } from "../types";

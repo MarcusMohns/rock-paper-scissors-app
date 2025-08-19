@@ -1,6 +1,6 @@
-import UserList from "../../components/UserList";
+import UserList from "../../../components/UserList";
 import Box from "@mui/material/Box";
-import type { UserType } from "../../types";
+import type { UserType } from "../../../types";
 import Typography from "@mui/material/Typography";
 
 const LobbyUserList = ({ usersInLobby }: { usersInLobby: UserType[] }) => {

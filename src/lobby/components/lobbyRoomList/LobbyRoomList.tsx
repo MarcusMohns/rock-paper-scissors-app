@@ -1,0 +1,58 @@
+import type { RoomsType } from "../../../types";
+import Box from "@mui/material/Box";
+import Typography from "@mui/material/Typography";
+import Stack from "@mui/material/Stack";
+import LobbyRoom from "./LobbyRoom";
+import Zoom from "@mui/material/Zoom";
+import { TransitionGroup } from "react-transition-group";
+import CreateRoomBtnDialog from "./CreateRoomBtnDialog";
+
+const LobbyRoomList = ({ handleSetInRoom, rooms }: RoomsType) => {
+  return (
+    <Box
+      className="rooms"
+      sx={{
+        width: { xs: "100%", lg: "40%" },
+        height: "100%",
+        minHeight: "70vh",
+        p: 2,
+        borderRadius: 2,
+        display: "flex",
+        flexDirection: "column",
+        backgroundColor: "background.paper",
+        gap: 2,
+        boxShadow: 1,
+      }}
+    >
+      <Stack sx={{ display: "flex", flexDirection: "row", gap: 2 }}>
+        <Typography variant="h5" sx={{ fontWeight: 700 }}>
+          Rooms
+        </Typography>
+        <CreateRoomBtnDialog handleSetInRoom={handleSetInRoom} />
+      </Stack>
+      <Box
+        sx={{
+          gap: 1,
+          display: "flex",
+          flexDirection: "column",
+        }}
+      >
+        <TransitionGroup>
+          {rooms.map((room) => (
+            <Zoom>
+              <Box sx={{ height: "100%" }}>
+                <LobbyRoom
+                  key={room.name}
+                  handleSetInRoom={handleSetInRoom}
+                  room={room}
+                />
+              </Box>
+            </Zoom>
+          ))}
+        </TransitionGroup>
+      </Box>
+    </Box>
+  );
+};
+
+export default LobbyRoomList;
