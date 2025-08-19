@@ -4,6 +4,12 @@ import io from "socket.io-client";
 const URL: string | undefined =
   process.env.NODE_ENV === "production"
     ? window.location.origin
-    : "http://localhost:3000";
+    : "http://localhost:3000/";
+
+const GAMES_URL: string | undefined =
+  process.env.NODE_ENV === "production"
+    ? window.location.origin
+    : "http://localhost:3000/games";
 
 export const socket = io(URL);
+export const gamesSocket = io(GAMES_URL);

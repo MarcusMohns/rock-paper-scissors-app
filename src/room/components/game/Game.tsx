@@ -2,8 +2,29 @@ import Box from "@mui/material/Box";
 import Stack from "@mui/material/Stack";
 import type { UserType } from "../../../types";
 import Player from "./components/Player";
+import { gamesSocket } from "../../../socketio/socket";
+import { useEffect } from "react";
 
 const Game = ({ usersInRoom }: { usersInRoom: UserType[] }) => {
+  // TODO
+  useEffect(() => {
+    const onConnect = () => {
+      console.log("connected!");
+    };
+
+    const onDisconnect = () => {
+      console.log("disconnected!");
+    };
+
+    gamesSocket.on("connect", onConnect);
+    gamesSocket.on("disconnect", onDisconnect);
+
+    return () => {
+      gamesSocket.off("connect", onConnect);
+      gamesSocket.off("disconnect", onDisconnect);
+    };
+  }, []);
+
   return (
     <Box
       sx={{

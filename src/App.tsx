@@ -73,7 +73,7 @@ export default function App() {
     // Sometimes socketIO doesn't emit the connect event to client (page reload, history navigation)
     if (socket.connected && !isConnected) {
       // Check if socket is actually connected and if isConnected is false,
-      // if it is none of the onConnect operations have been called so do it here
+      // if it is, none of the onConnect operations have been called so do it here
       setIsConnected(true);
       socket.emit("connected", user, (response: UserType) => {
         setUser(response);

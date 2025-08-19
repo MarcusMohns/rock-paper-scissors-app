@@ -14,7 +14,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import type { ErrorType, RoomResponseType } from "../../../types";
 import Collapse from "@mui/material/Collapse";
 import AddCircleRoundedIcon from "@mui/icons-material/AddCircleRounded";
-import { socket } from "../../../socketio/socket";
+import { socket, gamesSocket } from "../../../socketio/socket";
 
 const CreateRoomBtnDialog = ({
   handleSetInRoom,
@@ -49,12 +49,32 @@ const CreateRoomBtnDialog = ({
   const createRoom = useCallback(
     (roomName: string) => {
       if (!roomName) return;
-      socket.emit("createRoom", roomName, (response: RoomResponseType) => {
-        if (response.status === "ok") {
-          handleSetInRoom(response.roomName);
-        } else {
-          handleError(response.status);
-        }
+
+      const createGamePromise = new Promise<void>((resolve, reject) => {
+        // Make and resolve promise to createGame before creating the room to make sure there is never a scenario where there is a room but no game
+        gamesSocket.emit(
+          "createGame",
+          roomName,
+          (response: RoomResponseType) => {
+            if (response.status !== "ok") {
+              handleError(response.status);
+              throw new Error("Error creating room: " + response.status);
+              reject(response.status);
+            } else {
+              resolve();
+            }
+          }
+        );
+      });
+      createGamePromise.then(() => {
+        socket.emit("createRoom", roomName, (response: RoomResponseType) => {
+          if (response.status === "ok") {
+            handleSetInRoom(response.roomName);
+          } else {
+            handleError(response.status);
+            throw new Error("Error creating room: " + response.status);
+          }
+        });
       });
     },
     [handleSetInRoom, handleError]
