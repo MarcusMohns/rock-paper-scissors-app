@@ -7,7 +7,7 @@ import Avatar from "@mui/material/Avatar";
 import PlayCircleFilledIcon from "@mui/icons-material/PlayCircleFilled";
 import { TransitionGroup } from "react-transition-group";
 import Grow from "@mui/material/Grow";
-import { useCallback, useState } from "react";
+import { useCallback, useEffect, useState, useRef } from "react";
 import { socket } from "../../socketio/socket";
 import type { RoomResponseType } from "../../types";
 import Collapse from "@mui/material/Collapse";
@@ -23,6 +23,7 @@ const LobbyRoom = ({
     status: false,
     message: "",
   });
+  const timer = useRef<null | ReturnType<typeof setTimeout>>(null);
 
   const handleError = useCallback(
     (message: string) => {
@@ -30,7 +31,10 @@ const LobbyRoom = ({
       if (!error.status) {
         // If error is not already displayed
         setError({ status: true, message });
-        setTimeout(() => setError({ status: false, message }), 2000);
+        timer.current = setTimeout(
+          () => setError({ status: false, message }),
+          2000
+        );
       }
     },
     [error]
@@ -48,6 +52,12 @@ const LobbyRoom = ({
     },
     [handleSetInRoom, handleError]
   );
+
+  useEffect(() => {
+    return () => {
+      if (timer.current) clearTimeout(timer.current);
+    };
+  }, []);
 
   return (
     <Box

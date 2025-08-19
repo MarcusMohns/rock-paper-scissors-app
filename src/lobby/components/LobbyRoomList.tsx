@@ -15,7 +15,7 @@ import AddCircleRoundedIcon from "@mui/icons-material/AddCircleRounded";
 import Zoom from "@mui/material/Zoom";
 import Collapse from "@mui/material/Collapse";
 import { TransitionGroup } from "react-transition-group";
-import { useCallback } from "react";
+import { useCallback, useRef, useEffect } from "react";
 import { socket } from "../../socketio/socket";
 import type { RoomResponseType, ErrorType } from "../../types";
 
@@ -28,6 +28,7 @@ const LobbyRoomList = ({ handleSetInRoom, rooms }: RoomsType) => {
     status: false,
     message: "",
   });
+  const timer = useRef<null | ReturnType<typeof setTimeout>>(null);
 
   const handleError = useCallback(
     (message: string) => {
@@ -35,7 +36,10 @@ const LobbyRoomList = ({ handleSetInRoom, rooms }: RoomsType) => {
       if (!error.status) {
         // If error is not already displayed
         setError({ status: true, message });
-        setTimeout(() => setError({ status: false, message }), 2000);
+        timer.current = setTimeout(
+          () => setError({ status: false, message }),
+          2000
+        );
       }
     },
     [error]
@@ -68,6 +72,12 @@ const LobbyRoomList = ({ handleSetInRoom, rooms }: RoomsType) => {
       setError({ ...error, status: false });
     }
   };
+
+  useEffect(() => {
+    return () => {
+      if (timer.current) clearTimeout(timer.current);
+    };
+  }, []);
 
   return (
     <Box
@@ -170,7 +180,6 @@ const LobbyRoomList = ({ handleSetInRoom, rooms }: RoomsType) => {
       >
         <TransitionGroup>
           {rooms.map((room) => (
-            // add animation when rendered
             <Zoom>
               <Box sx={{ height: "100%" }}>
                 <LobbyRoom
