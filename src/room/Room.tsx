@@ -90,7 +90,7 @@ const Room = ({ roomName, joinRoom }: RoomType) => {
       >
         <Grow in>
           <Box sx={{ width: "100%" }}>
-            <Game usersInRoom={usersInRoom} />
+            <Game roomName={roomName} />
           </Box>
         </Grow>
         <Fade in>

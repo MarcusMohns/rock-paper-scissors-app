@@ -37,3 +37,13 @@ export type ErrorType = {
   status: boolean;
   message: string;
 };
+
+export type PlayersType = {
+  player1: UserType | null;
+  player2: UserType | null;
+};
+
+export type PlayersResponseType = {
+  players: PlayersType;
+  status: string;
+};

@@ -3,7 +3,14 @@ import Typography from "@mui/material/Typography";
 import type { UserType } from "../../../../types";
 import ChairAltIcon from "@mui/icons-material/ChairAlt";
 import UserAvatar from "../../../../components/UserAvatar";
-const Player = ({ player }: { player: UserType | undefined }) => {
+import Button from "@mui/material/Button";
+
+type PlayerProps = {
+  player: UserType | null;
+  createOrJoinGame: () => void;
+};
+
+const Player = ({ player, createOrJoinGame }: PlayerProps) => {
   const playerStyles = {
     p: 5,
     width: { xs: "125px", lg: "200px" },
@@ -27,6 +34,9 @@ const Player = ({ player }: { player: UserType | undefined }) => {
     <Box sx={playerStyles}>
       <ChairAltIcon fontSize="large" />
       <Typography>Open</Typography>
+      <Button variant="contained" color="primary" onClick={createOrJoinGame}>
+        Join
+      </Button>
     </Box>
   );
 };
