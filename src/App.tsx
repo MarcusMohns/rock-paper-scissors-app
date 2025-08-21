@@ -4,7 +4,7 @@ import { ThemeProvider } from "@mui/material/styles";
 import { darkTheme, lightTheme } from "./themes.ts";
 import InfoBar from "./InfoBar.tsx";
 import { useState, useEffect, useCallback } from "react";
-import { socket } from "./socketio/socket";
+import { gamesSocket, socket } from "./socketio/socket";
 import Lobby from "./lobby/Lobby";
 import MainMenu from "./MainMenu.tsx";
 import { UserContext } from "./Context";
@@ -33,6 +33,7 @@ export default function App() {
     socket.emit("joinRoom", roomName, (response: RoomResponseType) => {
       setInRoom(response.roomName);
     });
+    gamesSocket.emit("leaveAllGames", roomName);
   }, []);
 
   const joinLobby = useCallback(async () => {
