@@ -1,6 +1,5 @@
 import React from "react";
 import {
-  //   Box,
   Button,
   Dialog,
   DialogActions,
@@ -8,13 +7,12 @@ import {
   DialogContentText,
   DialogTitle,
   TextField,
-  Typography,
 } from "@mui/material";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useState } from "react";
 import type { ErrorType, RoomResponseType } from "../../../types";
-import Collapse from "@mui/material/Collapse";
 import AddCircleRoundedIcon from "@mui/icons-material/AddCircleRounded";
 import { socket } from "../../../socketio/socket";
+import TimedErrorMsg from "../../../components/TimedErrorMsg";
 
 const CreateRoomBtnDialog = ({
   handleSetInRoom,
@@ -29,22 +27,10 @@ const CreateRoomBtnDialog = ({
     status: false,
     message: "",
   });
-  const timer = useRef<null | ReturnType<typeof setTimeout>>(null);
 
-  const handleError = useCallback(
-    (message: string) => {
-      // Set Error to true for 2 seconds (time for user to read error message)
-      if (!error.status) {
-        // If error is not already displayed
-        setError({ status: true, message });
-        timer.current = setTimeout(
-          () => setError({ status: false, message }),
-          2000
-        );
-      }
-    },
-    [error]
-  );
+  const handleSetError = useCallback((error: ErrorType) => {
+    setError(error);
+  }, []);
 
   const createRoom = useCallback(
     (roomName: string) => {
@@ -53,11 +39,11 @@ const CreateRoomBtnDialog = ({
         if (response.status === "ok") {
           handleSetInRoom(response.roomName);
         } else {
-          handleError(response.status);
+          setError({ status: true, message: response.status });
         }
       });
     },
-    [handleSetInRoom, handleError]
+    [handleSetInRoom]
   );
 
   const handleClickOpen = () => {
@@ -74,11 +60,6 @@ const CreateRoomBtnDialog = ({
     }
   };
 
-  useEffect(() => {
-    return () => {
-      if (timer.current) clearTimeout(timer.current);
-    };
-  }, []);
   return (
     <>
       <Button
@@ -107,7 +88,8 @@ const CreateRoomBtnDialog = ({
           sx={{
             display: "flex",
             justifyContent: "center",
-            p: 10,
+            height: "200px",
+            width: "350px",
           }}
         >
           <DialogContentText id="alert-dialog-description" component="div">
@@ -126,17 +108,14 @@ const CreateRoomBtnDialog = ({
               helperText={!dialogInput.roomName ? "Room name required" : ""}
               onChange={handleOnChange}
             />
+            <TimedErrorMsg
+              message={error.message}
+              status={error.status}
+              timer={2000}
+              handleSetError={handleSetError}
+            />
           </DialogContentText>
         </DialogContent>
-        <Collapse in={error.status}>
-          <Typography
-            variant="subtitle2"
-            color="error"
-            sx={{ textAlign: "center" }}
-          >
-            {error.message}
-          </Typography>
-        </Collapse>
         <DialogActions>
           <Button onClick={handleClose} variant="outlined" color="info">
             Close

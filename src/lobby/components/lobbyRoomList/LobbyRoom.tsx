@@ -7,10 +7,11 @@ import Avatar from "@mui/material/Avatar";
 import PlayCircleFilledIcon from "@mui/icons-material/PlayCircleFilled";
 import { TransitionGroup } from "react-transition-group";
 import Grow from "@mui/material/Grow";
-import { useCallback, useEffect, useState, useRef } from "react";
+import { useCallback, useState } from "react";
 import { socket } from "../../../socketio/socket";
 import type { RoomResponseType } from "../../../types";
-import Collapse from "@mui/material/Collapse";
+import TimedErrorMsg from "../../../components/TimedErrorMsg";
+import Stack from "@mui/material/Stack";
 
 const LobbyRoom = ({
   room,
@@ -23,22 +24,10 @@ const LobbyRoom = ({
     status: false,
     message: "",
   });
-  const timer = useRef<null | ReturnType<typeof setTimeout>>(null);
 
-  const handleError = useCallback(
-    (message: string) => {
-      // Set Error to true for 2 seconds (time for user to read error message)
-      if (!error.status) {
-        // If error is not already displayed
-        setError({ status: true, message });
-        timer.current = setTimeout(
-          () => setError({ status: false, message }),
-          2000
-        );
-      }
-    },
-    [error]
-  );
+  const handleSetError = useCallback((error: ErrorType) => {
+    setError(error);
+  }, []);
 
   const joinRoom = useCallback(
     (roomName: string) => {
@@ -46,18 +35,12 @@ const LobbyRoom = ({
         if (response.status === "ok") {
           handleSetInRoom(roomName);
         } else {
-          handleError(response.status);
+          setError({ status: true, message: response.status });
         }
       });
     },
-    [handleSetInRoom, handleError]
+    [handleSetInRoom]
   );
-
-  useEffect(() => {
-    return () => {
-      if (timer.current) clearTimeout(timer.current);
-    };
-  }, []);
 
   return (
     <Box
@@ -82,9 +65,7 @@ const LobbyRoom = ({
           borderRadius: 2,
         }}
       >
-        <Typography variant="subtitle1">
-          Players: {room.users.length}/2
-        </Typography>
+        <Typography variant="subtitle2">Max users: 10</Typography>
         <TransitionGroup>
           {room.users.map((user) => (
             <Grow>
@@ -112,23 +93,31 @@ const LobbyRoom = ({
           ))}
         </TransitionGroup>
       </Box>
-
-      <Button
-        onClick={() => joinRoom(room.name)}
-        color="secondary"
-        variant="contained"
+      <Stack
+        direction={"row"}
         sx={{
+          width: "100%",
+          height: "max-content",
+          alignItems: "center",
           mt: 2,
         }}
-        endIcon={<PlayCircleFilledIcon />}
+        gap={2}
       >
-        Join
-      </Button>
-      <Collapse in={error.status}>
-        <Typography color="error" variant="subtitle2">
-          {error.message}
-        </Typography>
-      </Collapse>
+        <Button
+          onClick={() => joinRoom(room.name)}
+          color="secondary"
+          variant="contained"
+          endIcon={<PlayCircleFilledIcon />}
+        >
+          Join
+        </Button>
+        <TimedErrorMsg
+          message={error.message}
+          status={error.status}
+          timer={2000}
+          handleSetError={handleSetError}
+        />
+      </Stack>
     </Box>
   );
 };
