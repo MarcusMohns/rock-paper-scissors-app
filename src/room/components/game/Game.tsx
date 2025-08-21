@@ -6,6 +6,7 @@ import { gamesSocket, socket } from "../../../socketio/socket";
 import { useEffect, useState, useCallback, useContext } from "react";
 import { UserContext } from "../../../Context";
 import ActionButtons from "./components/ActionButtons";
+import JoinOrLeaveButton from "./components/JoinOrLeaveGameButton";
 type GameProps = {
   roomName: string;
 };
@@ -13,7 +14,6 @@ type GameProps = {
 const Game = ({ roomName }: GameProps) => {
   const user = useContext(UserContext);
 
-  // const [gameState, setGameState] = useState(null);
   const [players, setPlayers] = useState<PlayersType>({
     player1: null,
     player2: null,
@@ -84,11 +84,12 @@ const Game = ({ roomName }: GameProps) => {
       >
         <Players players={players} />
       </Stack>
-      <ActionButtons
+      <JoinOrLeaveButton
         createOrJoinGame={createOrJoinGame}
         user={user}
         players={players}
       />
+      <ActionButtons />
     </Box>
   );
 };
