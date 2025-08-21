@@ -4,10 +4,9 @@ import type { PlayersType } from "../../../../types";
 
 interface PlayersProps {
   players: PlayersType;
-  createOrJoinGame: () => void;
 }
 
-const Players = ({ players, createOrJoinGame }: PlayersProps) => {
+const Players = ({ players }: PlayersProps) => {
   return (
     <Stack
       direction="row"
@@ -18,9 +17,9 @@ const Players = ({ players, createOrJoinGame }: PlayersProps) => {
         justifyContent: "center",
       }}
     >
-      <Player player={players.player1} createOrJoinGame={createOrJoinGame} />
+      <Player player={players.player1} />
       <img src="images/crossed-swords.svg" alt="VS" width="100" height="100" />
-      <Player player={players.player2} createOrJoinGame={createOrJoinGame} />
+      <Player player={players.player2} />
     </Stack>
   );
 };

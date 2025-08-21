@@ -1,11 +1,11 @@
 import Box from "@mui/material/Box";
 import Stack from "@mui/material/Stack";
-import type { PlayersResponseType, PlayersType } from "../../../types";
+import type { PlayersType } from "../../../types";
 import Players from "./components/Players";
-import { gamesSocket } from "../../../socketio/socket";
+import { gamesSocket, socket } from "../../../socketio/socket";
 import { useEffect, useState, useCallback, useContext } from "react";
 import { UserContext } from "../../../Context";
-
+import ActionButtons from "./components/ActionButtons";
 type GameProps = {
   roomName: string;
 };
@@ -23,12 +23,12 @@ const Game = ({ roomName }: GameProps) => {
     gamesSocket.emit(
       "createOrJoinGame",
       roomName,
-      (response: PlayersResponseType) => {
+      (response: { status: string }) => {
         if (response.status === "ok") {
-          setPlayers(response.players);
+          // Game created or joined successfully
+          console.log("Game created or joined successfully");
         } else {
-          // handleError(response.status);
-          console.error(response.status, "repsonse sbad");
+          console.error("Failed to create or join game:", response.status);
         }
       }
     );
@@ -45,18 +45,18 @@ const Game = ({ roomName }: GameProps) => {
   }, [roomName]);
 
   useEffect(() => {
+    // Connect to the game socket & fetch players when the component mounts
     gamesSocket.emit("connected", user);
-  }, [user]);
+    updatePlayers();
+  }, [user, updatePlayers]);
 
   useEffect(() => {
-    console.log("uh oh");
-    updatePlayers();
     // Updates state whenever a user joins/leaves or changes their profile 'live'
-    gamesSocket.on("gameJoined", updatePlayers);
-    gamesSocket.on("gameLeft", updatePlayers);
+    socket.on("gameJoined", updatePlayers);
+    socket.on("gameLeft", updatePlayers);
     return () => {
-      gamesSocket.off("gameJoined", updatePlayers);
-      gamesSocket.off("gameLeft", updatePlayers);
+      socket.off("gameJoined", updatePlayers);
+      socket.off("gameLeft", updatePlayers);
     };
   }, [updatePlayers]);
 
@@ -82,8 +82,13 @@ const Game = ({ roomName }: GameProps) => {
           justifyContent: "center",
         }}
       >
-        <Players players={players} createOrJoinGame={createOrJoinGame} />
+        <Players players={players} />
       </Stack>
+      <ActionButtons
+        createOrJoinGame={createOrJoinGame}
+        user={user}
+        players={players}
+      />
     </Box>
   );
 };
