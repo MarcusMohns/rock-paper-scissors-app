@@ -21,13 +21,21 @@ const RoomInfo = ({
         width: "max-content",
       }}
     >
-      <ListItem>
-        <Typography variant="subtitle2"> Room name: {roomName}</Typography>
+      <ListItem sx={{ gap: 1 }}>
+        <Typography variant="body1"> Room name: {roomName}</Typography>
       </ListItem>
       <ListItem>
-        <Typography variant="subtitle2">Players:</Typography>
-        <Typography variant="subtitle2"> {usersInRoom.length}/2 </Typography>
+        <Typography variant="subtitle2">Max users: 10</Typography>
       </ListItem>
+      <ListItem>
+        <Typography variant="subtitle2">Users:</Typography>
+        {usersInRoom.map((user, idx) => (
+          <Typography variant="subtitle2" sx={{ ml: 0.5 }} key={user.name}>
+            {usersInRoom.length === idx + 1 ? user.name : user.name + ", "}
+          </Typography>
+        ))}
+      </ListItem>
+      <ListItem></ListItem>
     </List>
   );
 };

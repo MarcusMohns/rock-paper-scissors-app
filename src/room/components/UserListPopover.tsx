@@ -38,7 +38,7 @@ const UserListPopover = ({ usersInRoom }: { usersInRoom: UserType[] }) => {
             m: 1,
           }}
         >
-          <SupervisedUserCircleIcon />
+          <SupervisedUserCircleIcon /> ({usersInRoom.length})
         </Button>
         <Popover
           id={id}

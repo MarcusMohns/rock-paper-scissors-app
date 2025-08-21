@@ -32,7 +32,6 @@ const LobbyRoomList = ({ handleSetInRoom, rooms }: RoomsType) => {
       </Stack>
       <Box
         sx={{
-          gap: 1,
           display: "flex",
           flexDirection: "column",
         }}
@@ -40,7 +39,7 @@ const LobbyRoomList = ({ handleSetInRoom, rooms }: RoomsType) => {
         <TransitionGroup>
           {rooms.map((room) => (
             <Zoom>
-              <Box sx={{ height: "100%" }}>
+              <Box sx={{ height: "100%", mb: 1 }} key={room.name}>
                 <LobbyRoom
                   key={room.name}
                   handleSetInRoom={handleSetInRoom}
