@@ -5,8 +5,10 @@ import Players from "./components/Players";
 import { gamesSocket, socket } from "../../../socketio/socket";
 import { useEffect, useState, useCallback, useContext } from "react";
 import { UserContext } from "../../../Context";
-import ActionButtons from "./components/ActionButtons";
 import JoinOrLeaveButton from "./components/JoinOrLeaveGameButton";
+import RockPaperScissorToggles from "./components/RockPaperScissorToggles";
+import CombatText from "./components/CombatText";
+
 type GameProps = {
   roomName: string;
 };
@@ -18,21 +20,7 @@ const Game = ({ roomName }: GameProps) => {
     player1: null,
     player2: null,
   });
-
-  const createOrJoinGame = useCallback(() => {
-    gamesSocket.emit(
-      "createOrJoinGame",
-      roomName,
-      (response: { status: string }) => {
-        if (response.status === "ok") {
-          // Game created or joined successfully
-          console.log("Game created or joined successfully");
-        } else {
-          console.error("Failed to create or join game:", response.status);
-        }
-      }
-    );
-  }, [roomName]);
+  // const [gameState, setGameState] = useState();
 
   const updatePlayers = useCallback(() => {
     gamesSocket.emit(
@@ -69,8 +57,7 @@ const Game = ({ roomName }: GameProps) => {
         justifyContent: "center",
         width: "100%",
         height: "100%",
-        minHeight: "50vh",
-        grow: 1,
+        minHeight: "70vh",
       }}
     >
       <Stack
@@ -84,12 +71,10 @@ const Game = ({ roomName }: GameProps) => {
       >
         <Players players={players} />
       </Stack>
-      <JoinOrLeaveButton
-        createOrJoinGame={createOrJoinGame}
-        user={user}
-        players={players}
-      />
-      <ActionButtons />
+      <JoinOrLeaveButton roomName={roomName} user={user} players={players} />
+      <CombatText />
+      {/* only show RockPaperScissorToggles if in game  */}
+      <RockPaperScissorToggles />
     </Box>
   );
 };
