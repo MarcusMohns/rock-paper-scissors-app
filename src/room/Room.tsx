@@ -79,9 +79,8 @@ const Room = ({ roomName, joinRoom }: RoomType) => {
         }}
         startIcon={<ArrowCircleLeftRoundedIcon />}
       >
-        Leave Game
+        Leave Room
       </Button>
-      <RoomInfo usersInRoom={usersInRoom} roomName={roomName} />
       <Box
         sx={{
           display: "flex",
@@ -89,7 +88,15 @@ const Room = ({ roomName, joinRoom }: RoomType) => {
         }}
       >
         <Grow in>
-          <Box sx={{ width: "100%" }}>
+          <Box
+            sx={{
+              height: "100%",
+              width: "100%",
+              display: "flex",
+              flexDirection: { xs: "column", xl: "row" },
+            }}
+          >
+            <RoomInfo usersInRoom={usersInRoom} roomName={roomName} />
             <Game roomName={roomName} />
           </Box>
         </Grow>

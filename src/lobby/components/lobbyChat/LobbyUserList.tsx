@@ -9,17 +9,18 @@ const LobbyUserList = ({ usersInLobby }: { usersInLobby: UserType[] }) => {
       sx={{
         display: "flex",
         flexDirection: "column",
-        minHeight: { xs: "50vh", lg: "70vh" }, //"70vh",
+        minHeight: { xs: "0", lg: "70vh" },
         minWidth: { xs: "30%", lg: "30%" },
         maxWidth: { xs: "100%", lg: "30%" },
+        borderRadius: { xs: 0, lg: 2 },
         px: { xs: 0, lg: 2 },
-        borderRadius: 2,
         ml: { xs: 0, lg: 2 },
         mt: { xs: 2, lg: 0 },
+        borderTop: { xs: "1px solid", lg: "none" },
         backgroundColor: { xs: "background.paper", lg: "primary.main" },
       }}
     >
-      <Typography variant="h6" sx={{ fontWeight: 700 }}>
+      <Typography variant="h6" sx={{ fontWeight: 700, mt: { xs: 2, lg: 1 } }}>
         Users
       </Typography>
       <UserList usersState={usersInLobby} />

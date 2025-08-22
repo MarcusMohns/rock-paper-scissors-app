@@ -1,4 +1,3 @@
-import Stack from "@mui/material/Stack";
 import Button from "@mui/material/Button";
 import Box from "@mui/material/Box";
 import type { UserType, PlayersType } from "../../../../types";
@@ -19,32 +18,28 @@ const JoinOrLeaveButton = ({ createOrJoinGame, user, players }: props) => {
 
   if (!isPlaying)
     return (
-      <Box>
-        <Stack direction={"row"} spacing={2}>
-          <Button
-            variant="contained"
-            color="primary"
-            onClick={createOrJoinGame}
-            size="large"
-          >
-            Join Game
-          </Button>
-        </Stack>
+      <Box sx={{ mt: 2 }}>
+        <Button
+          variant="contained"
+          color="primary"
+          onClick={createOrJoinGame}
+          size="large"
+        >
+          Join Game
+        </Button>
       </Box>
     );
 
   return (
-    <Box>
-      <Stack direction={"row"} spacing={2}>
-        <Button
-          variant="contained"
-          color="primary"
-          onClick={leaveGame}
-          size="large"
-        >
-          Leave Game
-        </Button>
-      </Stack>
+    <Box sx={{ mt: 2 }}>
+      <Button
+        variant="contained"
+        color="primary"
+        onClick={leaveGame}
+        size="large"
+      >
+        Leave Game
+      </Button>
     </Box>
   );
 };

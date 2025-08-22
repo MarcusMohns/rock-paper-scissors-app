@@ -14,20 +14,29 @@ const RoomInfo = ({
       sx={{
         display: "flex",
         flexDirection: "column",
-        alignItems: "center",
+        alignItems: "flex-start",
+        justifyContent: "flex-start",
         borderRadius: 1,
         mt: 1,
         backgroundColor: "background.default",
-        width: "max-content",
+        width: { xs: "max-content", xl: "min-content" },
       }}
     >
-      <ListItem sx={{ gap: 1 }}>
+      <ListItem sx={{ width: "max-content" }}>
         <Typography variant="body1"> Room name: {roomName}</Typography>
       </ListItem>
-      <ListItem>
+      <ListItem sx={{ width: "max-content" }}>
         <Typography variant="subtitle2">Max users: 10</Typography>
       </ListItem>
-      <ListItem>
+      <ListItem
+        sx={{
+          justifyContent: "flex-start",
+          display: "flex",
+          flexDirection: "row",
+          alignItems: "center",
+          flexWrap: "wrap",
+        }}
+      >
         <Typography variant="subtitle2">Users:</Typography>
         {usersInRoom.map((user, idx) => (
           <Typography variant="subtitle2" sx={{ ml: 0.5 }} key={user.name}>
