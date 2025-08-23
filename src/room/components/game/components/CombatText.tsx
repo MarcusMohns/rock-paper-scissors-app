@@ -1,5 +1,7 @@
+import Typography from "@mui/material/Typography";
+
 const CombatText = () => {
-  return <div>Player chose rock Player 2 chose paper</div>;
+  return <Typography variant="caption">Game not started</Typography>;
 };
 
 export default CombatText;

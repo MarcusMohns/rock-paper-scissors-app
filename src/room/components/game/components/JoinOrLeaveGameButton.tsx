@@ -46,7 +46,7 @@ const JoinOrLeaveButton = ({ user, players, roomName }: props) => {
 
   if (!isPlaying)
     return (
-      <Box sx={{ mt: 2, textAlign: "center" }}>
+      <Box sx={{ my: 5, textAlign: "end", width: "80%" }}>
         <Button
           variant="contained"
           color="primary"
@@ -65,7 +65,7 @@ const JoinOrLeaveButton = ({ user, players, roomName }: props) => {
     );
 
   return (
-    <Box sx={{ mt: 2 }}>
+    <Box sx={{ my: 5, textAlign: "end", width: "80%" }}>
       <Button
         variant="contained"
         color="primary"
