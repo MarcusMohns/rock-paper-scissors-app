@@ -7,7 +7,7 @@ import Box from "@mui/material/Box";
 
 type RockPaperScissor = "rock" | "paper" | "scissor" | null;
 
-const RockPaperScissorToggles = () => {
+const RockPaperScissorToggles = ({ display }: { display: boolean }) => {
   const [selected, setSelected] = useState<RockPaperScissor>(null);
 
   const handleRockPaperOrScissor = (
@@ -16,6 +16,42 @@ const RockPaperScissorToggles = () => {
   ) => {
     setSelected(rockPaperOrScissor);
   };
+
+  const StyledCheckIcon = () => (
+    <Zoom in>
+      <CheckIcon
+        sx={{
+          color: "success.main",
+          position: "absolute",
+          bottom: 0,
+          right: 0,
+        }}
+        fontSize="large"
+      />
+    </Zoom>
+  );
+
+  const StyledToggleButton = (value: string) => (
+    <ToggleButton
+      value={value}
+      aria-label={value}
+      size="large"
+      sx={{
+        flexDirection: "column",
+      }}
+    >
+      <Typography variant="subtitle2">Rock</Typography>
+      <Box
+        sx={{
+          position: "relative",
+          px: 1,
+        }}
+      >
+        <img src={`/images/${value}.png`} alt={value} />
+      </Box>
+      {selected === value && <StyledCheckIcon />}
+    </ToggleButton>
+  );
 
   return (
     <ToggleButtonGroup
@@ -28,98 +64,17 @@ const RockPaperScissorToggles = () => {
         justifyContent: "center",
         m: 2,
         mt: "auto",
-        p: 2,
       }}
     >
-      <ToggleButton
-        value="rock"
-        aria-label="rock"
-        size="large"
-        sx={{
-          flexDirection: "column",
-        }}
-      >
-        <Typography variant="subtitle2">Rock</Typography>
-        <Box
-          sx={{
-            position: "relative",
-            px: 1,
-          }}
-        >
-          <img src="/images/rock.png" alt="Rock" />
-        </Box>
-        {selected === "rock" && (
-          <Zoom in>
-            <CheckIcon
-              sx={{
-                color: "success.main",
-                position: "absolute",
-                bottom: 0,
-                right: 0,
-              }}
-              fontSize="large"
-            />
-          </Zoom>
-        )}
-      </ToggleButton>
-      <ToggleButton
-        value="paper"
-        aria-label="paper"
-        size="large"
-        sx={{ flexDirection: "column" }}
-      >
-        <Typography variant="subtitle2">Paper</Typography>
-        <Box
-          sx={{
-            position: "relative",
-            px: 1,
-          }}
-        >
-          <img src="/images/paper.png" alt="Paper" />
-        </Box>
-        {selected === "paper" && (
-          <Zoom in>
-            <CheckIcon
-              sx={{
-                color: "success.main",
-                position: "absolute",
-                bottom: 0,
-                right: 0,
-              }}
-              fontSize="large"
-            />
-          </Zoom>
-        )}
-      </ToggleButton>
-      <ToggleButton
-        value="scissor"
-        aria-label="scissors"
-        size="large"
-        sx={{ flexDirection: "column" }}
-      >
-        <Typography variant="subtitle2">Scissor</Typography>
-        <Box
-          sx={{
-            position: "relative",
-            px: 1,
-          }}
-        >
-          <img src="/images/scissor.png" alt="Scissor" />
-        </Box>
-        {selected === "scissor" && (
-          <Zoom in>
-            <CheckIcon
-              sx={{
-                color: "success.main",
-                position: "absolute",
-                bottom: 0,
-                right: 0,
-              }}
-              fontSize="large"
-            />
-          </Zoom>
-        )}
-      </ToggleButton>
+      <Zoom in={display} timeout={300}>
+        {StyledToggleButton("rock")}
+      </Zoom>
+      <Zoom in={display} timeout={500}>
+        {StyledToggleButton("paper")}
+      </Zoom>
+      <Zoom in={display} timeout={700}>
+        {StyledToggleButton("scissor")}
+      </Zoom>
     </ToggleButtonGroup>
   );
 };
