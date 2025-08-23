@@ -8,6 +8,7 @@ import { UserContext } from "../../../Context";
 import JoinOrLeaveButton from "./components/JoinOrLeaveGameButton";
 import RockPaperScissorToggles from "./components/RockPaperScissorToggles";
 import CombatText from "./components/CombatText";
+import initialGameState from "./store";
 
 type GameProps = {
   roomName: string;
@@ -16,18 +17,17 @@ type GameProps = {
 const Game = ({ roomName }: GameProps) => {
   const user = useContext(UserContext);
 
-  const [players, setPlayers] = useState<PlayersType>({
-    player1: null,
-    player2: null,
-  });
-  // const [gameState, setGameState] = useState();
+  const [gameState, setGameState] = useState(initialGameState(3));
+  const isPlaying =
+    user.id === gameState.players.player1?.id ||
+    user.id === gameState.players.player2?.id;
 
   const updatePlayers = useCallback(() => {
     gamesSocket.emit(
       "fetchPlayersInGame",
       roomName,
       (response: PlayersType) => {
-        setPlayers(response);
+        setGameState((prev) => ({ ...prev, players: response }));
       }
     );
   }, [roomName]);
@@ -60,6 +60,11 @@ const Game = ({ roomName }: GameProps) => {
         minHeight: "70vh",
       }}
     >
+      <JoinOrLeaveButton
+        roomName={roomName}
+        user={user}
+        players={gameState.players}
+      />
       <Stack
         direction="row"
         spacing={{ xs: 3, md: 10 }}
@@ -69,12 +74,10 @@ const Game = ({ roomName }: GameProps) => {
           justifyContent: "center",
         }}
       >
-        <Players players={players} />
+        <Players players={gameState.players} />
       </Stack>
-      <JoinOrLeaveButton roomName={roomName} user={user} players={players} />
       <CombatText />
-      {/* only show RockPaperScissorToggles if in game  */}
-      <RockPaperScissorToggles />
+      <RockPaperScissorToggles display={isPlaying} />
     </Box>
   );
 };
