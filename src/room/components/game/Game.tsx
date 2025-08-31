@@ -34,7 +34,6 @@ const Game = ({ roomName }: GameProps) => {
   }, [roomName]);
 
   const startCountdown = () => {
-    console.log("t4ya");
     setTimeout(() => console.log("Hey! Game Started!"), 1000);
   };
 
