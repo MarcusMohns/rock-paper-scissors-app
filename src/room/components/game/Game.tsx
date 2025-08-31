@@ -9,6 +9,7 @@ import JoinOrLeaveButton from "./components/JoinOrLeaveGameButton";
 import RockPaperScissorToggles from "./components/RockPaperScissorToggles";
 import CombatText from "./components/CombatText";
 import initialGameState from "./store";
+import StartGameButton from "./components/StartGameButton";
 
 type GameProps = {
   roomName: string;
@@ -32,6 +33,11 @@ const Game = ({ roomName }: GameProps) => {
     );
   }, [roomName]);
 
+  const startCountdown = () => {
+    console.log("t4ya");
+    setTimeout(() => console.log("Hey! Game Started!"), 1000);
+  };
+
   useEffect(() => {
     // Connect to the game socket & fetch players when the component mounts
     gamesSocket.emit("connected", user);
@@ -42,9 +48,13 @@ const Game = ({ roomName }: GameProps) => {
     // Updates state whenever a user joins/leaves or changes their profile 'live'
     socket.on("gameJoined", updatePlayers);
     socket.on("gameLeft", updatePlayers);
+
+    socket.on("startCountdown", startCountdown);
     return () => {
       socket.off("gameJoined", updatePlayers);
       socket.off("gameLeft", updatePlayers);
+
+      socket.off("startCountdown", startCountdown);
     };
   }, [updatePlayers]);
 
@@ -77,7 +87,10 @@ const Game = ({ roomName }: GameProps) => {
         <Players players={gameState.players} />
       </Stack>
       <CombatText />
-      <RockPaperScissorToggles display={isPlaying} />
+      <RockPaperScissorToggles
+        display={isPlaying && gameState.state.status === "playing"}
+      />
+      <StartGameButton roomName={roomName} />
     </Box>
   );
 };

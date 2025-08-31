@@ -28,6 +28,10 @@ export type RoomResponseType = {
   status: string;
 };
 
+export type ResponseType = {
+  status: string;
+};
+
 export type RoomsType = {
   handleSetInRoom: (roomName: string) => void;
   rooms: RoomType[];
