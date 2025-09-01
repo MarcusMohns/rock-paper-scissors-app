@@ -9,7 +9,7 @@ import JoinOrLeaveButton from "./components/JoinOrLeaveGameButton";
 import RockPaperScissorToggles from "./components/RockPaperScissorToggles";
 import CombatText from "./components/CombatText";
 import initialGameState from "./store";
-import StartGameButton from "./components/StartGameButton";
+import StartGameButton from "./components/startGameButton/StartGameButton";
 
 type GameProps = {
   roomName: string;
@@ -33,9 +33,24 @@ const Game = ({ roomName }: GameProps) => {
     );
   }, [roomName]);
 
-  const startCountdown = () => {
-    setTimeout(() => console.log("Hey! Game Started!"), 1000);
+  const handleStartGame = () => {
+    setGameState((prev) => ({
+      ...prev,
+      state: { ...prev.state, status: "playing" },
+    }));
   };
+
+  // const handleResetGame = () => {
+  //   setGameState(initialGameState(3));
+  // };
+
+  const handleGameLeft = useCallback(() => {
+    updatePlayers();
+  }, [updatePlayers]);
+
+  const handleGameJoined = useCallback(() => {
+    updatePlayers();
+  }, [updatePlayers]);
 
   useEffect(() => {
     // Connect to the game socket & fetch players when the component mounts
@@ -45,17 +60,14 @@ const Game = ({ roomName }: GameProps) => {
 
   useEffect(() => {
     // Updates state whenever a user joins/leaves or changes their profile 'live'
-    socket.on("gameJoined", updatePlayers);
-    socket.on("gameLeft", updatePlayers);
+    socket.on("gameJoined", handleGameJoined);
+    socket.on("gameLeft", handleGameLeft);
 
-    socket.on("startCountdown", startCountdown);
     return () => {
-      socket.off("gameJoined", updatePlayers);
-      socket.off("gameLeft", updatePlayers);
-
-      socket.off("startCountdown", startCountdown);
+      socket.off("gameJoined", handleGameJoined);
+      socket.off("gameLeft", handleGameLeft);
     };
-  }, [updatePlayers]);
+  }, [handleGameJoined, handleGameLeft]);
 
   return (
     <Box
@@ -86,10 +98,15 @@ const Game = ({ roomName }: GameProps) => {
         <Players players={gameState.players} />
       </Stack>
       <CombatText />
+      {gameState.state.status === "waiting" && isPlaying && (
+        <StartGameButton
+          roomName={roomName}
+          handleStartGame={handleStartGame}
+        />
+      )}
       <RockPaperScissorToggles
         display={isPlaying && gameState.state.status === "playing"}
       />
-      <StartGameButton roomName={roomName} />
     </Box>
   );
 };

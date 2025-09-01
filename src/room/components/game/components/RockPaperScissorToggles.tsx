@@ -40,7 +40,7 @@ const RockPaperScissorToggles = ({ display }: { display: boolean }) => {
         flexDirection: "column",
       }}
     >
-      <Typography variant="subtitle2">Rock</Typography>
+      <Typography variant="subtitle2">{value}</Typography>
       <Box
         sx={{
           position: "relative",
