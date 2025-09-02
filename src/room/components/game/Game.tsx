@@ -1,6 +1,6 @@
 import Box from "@mui/material/Box";
 import Stack from "@mui/material/Stack";
-import type { PlayersType } from "../../../types";
+import type { PlayersType, GameStateResponseType } from "../../../types";
 import Players from "./components/Players";
 import { gamesSocket, socket } from "../../../socketio/socket";
 import { useEffect, useState, useCallback, useContext } from "react";
@@ -13,6 +13,7 @@ import StartGameButton from "./components/startGameButton/StartGameButton";
 
 type GameProps = {
   roomName: string;
+  // TODO RENAME roomName to gameName
 };
 
 const Game = ({ roomName }: GameProps) => {
@@ -34,11 +35,23 @@ const Game = ({ roomName }: GameProps) => {
   }, [roomName]);
 
   const handleStartGame = () => {
-    setGameState((prev) => ({
-      ...prev,
-      state: { ...prev.state, status: "playing" },
-    }));
+    gamesSocket.emit(
+      "startGame",
+      roomName,
+      (response: GameStateResponseType) => {
+        if (response.status === "ok") {
+          setGameState(response.gameState);
+        } else {
+          console.error(response.status);
+          // Better error handling
+        }
+      }
+    );
   };
+
+  // const handleEndGame = () => {
+  //   setGameState(initialGameState(3));
+  // };
 
   // const handleResetGame = () => {
   //   setGameState(initialGameState(3));
@@ -98,14 +111,14 @@ const Game = ({ roomName }: GameProps) => {
         <Players players={gameState.players} />
       </Stack>
       <CombatText />
-      {gameState.state.status === "waiting" && isPlaying && (
+      {gameState.status === "waiting" && isPlaying && (
         <StartGameButton
           roomName={roomName}
           handleStartGame={handleStartGame}
         />
       )}
       <RockPaperScissorToggles
-        display={isPlaying && gameState.state.status === "playing"}
+        display={isPlaying && gameState.status === "playing"}
       />
     </Box>
   );
