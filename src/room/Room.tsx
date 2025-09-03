@@ -97,7 +97,8 @@ const Room = ({ roomName, joinRoom }: RoomType) => {
             }}
           >
             <RoomInfo usersInRoom={usersInRoom} roomName={roomName} />
-            <Game roomName={roomName} />
+            <Game gameName={roomName} />
+            {/* The room we use to host the game is referred to as 'game', 'games', 'gameName' etc and named the same as the room name  */}
           </Box>
         </Grow>
         <Fade in>

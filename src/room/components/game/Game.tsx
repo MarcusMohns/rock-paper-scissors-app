@@ -5,18 +5,17 @@ import Players from "./components/Players";
 import { gamesSocket, socket } from "../../../socketio/socket";
 import { useEffect, useState, useCallback, useContext } from "react";
 import { UserContext } from "../../../Context";
-import JoinOrLeaveButton from "./components/JoinOrLeaveGameButton";
+import JoinOrLeaveButton from "./components/joinOrLeaveGameButton/JoinOrLeaveGameButton";
 import RockPaperScissorToggles from "./components/RockPaperScissorToggles";
 import CombatText from "./components/CombatText";
 import initialGameState from "./store";
 import StartGameButton from "./components/startGameButton/StartGameButton";
 
 type GameProps = {
-  roomName: string;
-  // TODO RENAME roomName to gameName
+  gameName: string;
 };
 
-const Game = ({ roomName }: GameProps) => {
+const Game = ({ gameName }: GameProps) => {
   const user = useContext(UserContext);
 
   const [gameState, setGameState] = useState(initialGameState(3));
@@ -27,23 +26,23 @@ const Game = ({ roomName }: GameProps) => {
   const updatePlayers = useCallback(() => {
     gamesSocket.emit(
       "fetchPlayersInGame",
-      roomName,
+      gameName,
       (response: PlayersType) => {
         setGameState((prev) => ({ ...prev, players: response }));
       }
     );
-  }, [roomName]);
+  }, [gameName]);
 
   const handleStartGame = () => {
     gamesSocket.emit(
       "startGame",
-      roomName,
+      gameName,
       (response: GameStateResponseType) => {
         if (response.status === "ok") {
           setGameState(response.gameState);
         } else {
           console.error(response.status);
-          // Better error handling
+          // TODO Better error handling
         }
       }
     );
@@ -53,9 +52,15 @@ const Game = ({ roomName }: GameProps) => {
   //   setGameState(initialGameState(3));
   // };
 
-  // const handleResetGame = () => {
-  //   setGameState(initialGameState(3));
-  // };
+  const handleResetGameState = () => {
+    // TODO This has to reset for the other player as well, now it just resets on the users end for testing
+    const initialState = initialGameState(3);
+    setGameState((prev) => ({
+      ...initialState,
+      name: prev.name,
+      players: prev.players,
+    }));
+  };
 
   const handleGameLeft = useCallback(() => {
     updatePlayers();
@@ -72,7 +77,7 @@ const Game = ({ roomName }: GameProps) => {
   }, [user, updatePlayers]);
 
   useEffect(() => {
-    // Updates state whenever a user joins/leaves or changes their profile 'live'
+    // Updates state whenever a user joins/leaves
     socket.on("gameJoined", handleGameJoined);
     socket.on("gameLeft", handleGameLeft);
 
@@ -95,9 +100,11 @@ const Game = ({ roomName }: GameProps) => {
       }}
     >
       <JoinOrLeaveButton
-        roomName={roomName}
+        inGame={isPlaying && gameState.status === "playing"}
+        gameName={gameName}
         user={user}
         players={gameState.players}
+        handleResetGameState={handleResetGameState}
       />
       <Stack
         direction="row"
@@ -113,7 +120,7 @@ const Game = ({ roomName }: GameProps) => {
       <CombatText />
       {gameState.status === "waiting" && isPlaying && (
         <StartGameButton
-          roomName={roomName}
+          gameName={gameName}
           handleStartGame={handleStartGame}
         />
       )}
