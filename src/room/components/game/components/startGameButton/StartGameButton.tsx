@@ -2,36 +2,34 @@ import Button from "@mui/material/Button";
 import TimedErrorMsg from "../../../../../components/TimedErrorMsg";
 import { useCallback, useState, useEffect } from "react";
 import type { ErrorType, ResponseType } from "../../../../../types";
-import { gamesSocket } from "../../../../../socketio/socket";
+import { gamesSocket, socket } from "../../../../../socketio/socket";
 import Box from "@mui/material/Box";
-import StartGameCountdown from "./StartGameCountdown";
-import { socket } from "../../../../../socketio/socket";
+import StartGameCountdown from "./components/StartGameCountdown";
 
 type StartGameButtonProps = {
-  roomName: string;
+  gameName: string;
   handleStartGame: () => void;
 };
 const StartGameButton = ({
-  roomName,
+  gameName,
   handleStartGame,
 }: StartGameButtonProps) => {
   const [error, setError] = useState<ErrorType>({
     status: false,
     message: "",
   });
-  const [countDownActive, setCountDownActive] = useState(false);
+  const [countdownActive, setCountdownActive] = useState(false);
 
   const handleSetError = useCallback((error: ErrorType) => {
     setError(error);
   }, []);
 
-  const handleSetCountDownActive = useCallback((active: boolean) => {
-    setCountDownActive(active);
+  const handleSetCountdownActive = useCallback((active: boolean) => {
+    setCountdownActive(active);
   }, []);
 
   const startGameCountdown = useCallback(
     (roomName: string) => {
-      if (!roomName) return;
       gamesSocket.emit(
         "startGameCountdown",
         roomName,
@@ -46,25 +44,26 @@ const StartGameButton = ({
   );
 
   useEffect(() => {
-    socket.on("startCountdown", () => handleSetCountDownActive(true));
+    socket.on("startCountdown", () => handleSetCountdownActive(true));
     return () => {
-      socket.off("startCountdown", () => handleSetCountDownActive(true));
+      socket.off("startCountdown", () => handleSetCountdownActive(true));
     };
-  }, [handleSetCountDownActive]);
+  }, [handleSetCountdownActive]);
 
   return (
     <Box>
-      {countDownActive ? (
+      {countdownActive ? (
         <StartGameCountdown
-          handleSetCountDownActive={handleSetCountDownActive}
+          handleSetCountdownActive={handleSetCountdownActive}
           handleStartGame={handleStartGame}
+          gameName={gameName}
         />
       ) : (
         <Box>
           <Button
             variant="contained"
             color="success"
-            onClick={() => startGameCountdown(roomName)}
+            onClick={() => startGameCountdown(gameName)}
           >
             Start Game
           </Button>

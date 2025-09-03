@@ -3,21 +3,29 @@ import { useState, useEffect, useCallback } from "react";
 import CircularProgress from "@mui/material/CircularProgress";
 import Box from "@mui/material/Box";
 import { Typography } from "@mui/material";
+import { socket, gamesSocket } from "../../../../../../socketio/socket";
 
 type StartGameButtonProps = {
-  handleSetCountDownActive: (active: boolean) => void;
+  handleSetCountdownActive: (active: boolean) => void;
   handleStartGame: () => void;
+  gameName: string;
 };
 const StartGameCountdown = ({
-  handleSetCountDownActive,
+  handleSetCountdownActive,
   handleStartGame,
+  gameName,
 }: StartGameButtonProps) => {
   const [progress, setProgress] = useState<number>(100);
 
   const startGame = useCallback(() => {
-    handleSetCountDownActive(false);
+    handleSetCountdownActive(false);
     handleStartGame();
-  }, [handleSetCountDownActive, handleStartGame]);
+  }, [handleSetCountdownActive, handleStartGame]);
+
+  const cancelCountdown = useCallback(() => {
+    gamesSocket.emit("cancelGameCountdown", gameName);
+    handleSetCountdownActive(false);
+  }, [handleSetCountdownActive, gameName]);
 
   useEffect(() => {
     const timerId = setTimeout(() => startGame(), 5000);
@@ -33,6 +41,14 @@ const StartGameCountdown = ({
       clearTimeout(timerId);
     };
   }, [startGame]);
+
+  useEffect(() => {
+    socket.on("cancelCountdown", () => handleSetCountdownActive(false));
+
+    return () => {
+      socket.off("cancelCountdown", () => handleSetCountdownActive(false));
+    };
+  }, [handleSetCountdownActive]);
 
   return (
     <Box>
@@ -57,11 +73,7 @@ const StartGameCountdown = ({
           <Typography variant="h4">{progress / 20}</Typography>
         </Box>
       </Box>
-      <Button
-        variant="contained"
-        color="error"
-        onClick={() => handleSetCountDownActive(false)}
-      >
+      <Button variant="contained" color="error" onClick={cancelCountdown}>
         Cancel
       </Button>
     </Box>
