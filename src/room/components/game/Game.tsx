@@ -84,7 +84,6 @@ const Game = ({ gameName }: GameProps) => {
 
   const handleSetGame = useCallback((game: GameType) => {
     setGame(game);
-    console.log(game);
   }, []);
 
   const handleGameLeft = useCallback(() => {
