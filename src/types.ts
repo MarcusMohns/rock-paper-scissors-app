@@ -54,16 +54,18 @@ export type PlayersResponseType = {
 
 export type GameStateResponseType = {
   status: string;
-  gameState: {
+  game: {
     name: string;
     players: {
       player1: UserType | null;
       player2: UserType | null;
     };
-    winner: "player1" | "player2" | "draw" | null;
-    status: "waiting" | "playing" | "finished";
-    rounds: RoundType[];
-    combatLog: [];
+    state: {
+      winner: "player1" | "player2" | "draw" | null;
+      status: "waiting" | "playing" | "finished";
+      rounds: RoundType[];
+      combatLog: [];
+    };
   };
 };
 
@@ -73,6 +75,10 @@ export type GameType = {
     player1: UserType | null;
     player2: UserType | null;
   };
+  state: GameStateType;
+};
+
+export type GameStateType = {
   winner: "player1" | "player2" | "draw" | null;
   status: "waiting" | "playing" | "finished";
   rounds: RoundType[];

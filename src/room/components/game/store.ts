@@ -1,12 +1,27 @@
-import type { GameType } from "../../../types";
+import type { GameType, GameStateType } from "../../../types";
 
-export const initialGameState = (rounds: number): GameType => {
+export const initialGame = (rounds: number): GameType => {
   return {
     name: "",
     players: {
       player1: null,
       player2: null,
     },
+    state: {
+      winner: null,
+      status: "waiting",
+      rounds: Array.from({ length: rounds }, () => ({
+        player1Choice: null,
+        player2Choice: null,
+        winner: null, // 'player1', 'player2', 'draw'
+      })),
+      combatLog: [],
+    },
+  };
+};
+
+export const initialGameState = (rounds: number): GameStateType => {
+  return {
     winner: null,
     status: "waiting",
     rounds: Array.from({ length: rounds }, () => ({
@@ -17,4 +32,5 @@ export const initialGameState = (rounds: number): GameType => {
     combatLog: [],
   };
 };
-export default initialGameState;
+
+export default initialGame;

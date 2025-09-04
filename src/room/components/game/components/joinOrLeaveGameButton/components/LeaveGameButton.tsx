@@ -10,15 +10,15 @@ import { Typography } from "@mui/material";
 interface props {
   gameName: string;
   inGame: boolean;
-  handleResetGameState: () => void;
+  handleResetGame: () => void;
 }
 
-const LeaveGameButton = ({ gameName, inGame, handleResetGameState }: props) => {
+const LeaveGameButton = ({ gameName, inGame, handleResetGame }: props) => {
   const [dialogOpen, setDialogOpen] = useState(false);
 
   const leaveGame = (gameName: string) => {
     gamesSocket.emit("leaveAllGames", gameName);
-    handleResetGameState();
+    handleResetGame();
   };
 
   const handleClickOpenDialog = () => {

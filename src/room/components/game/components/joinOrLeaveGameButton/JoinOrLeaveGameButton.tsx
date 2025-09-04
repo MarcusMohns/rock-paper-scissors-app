@@ -6,7 +6,7 @@ interface props {
   players: PlayersType;
   gameName: string;
   inGame: boolean;
-  handleResetGameState: () => void;
+  handleResetGame: () => void;
 }
 
 const JoinOrLeaveButton = ({
@@ -14,7 +14,7 @@ const JoinOrLeaveButton = ({
   players,
   gameName,
   inGame,
-  handleResetGameState,
+  handleResetGame,
 }: props) => {
   const isPlaying =
     players.player1?.id === user.id || players.player2?.id === user.id;
@@ -25,7 +25,7 @@ const JoinOrLeaveButton = ({
       <LeaveGameButton
         gameName={gameName}
         inGame={inGame}
-        handleResetGameState={handleResetGameState}
+        handleResetGame={handleResetGame}
       />
     );
 };
