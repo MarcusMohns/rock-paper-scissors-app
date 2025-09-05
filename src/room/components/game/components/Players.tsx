@@ -1,12 +1,21 @@
 import Stack from "@mui/material/Stack";
 import Player from "./Player";
-import type { PlayersType } from "../../../../types";
+import type { PlayersType, UserType } from "../../../../types";
 
 interface PlayersProps {
   players: PlayersType;
+  winner: UserType | "draw" | null;
 }
 
-const Players = ({ players }: PlayersProps) => {
+const Players = ({ players, winner }: PlayersProps) => {
+  const player1Won =
+    winner === "draw" || winner === null || players.player1 === null
+      ? false
+      : players.player1.id === winner.id;
+  const player2Won =
+    winner === "draw" || winner === null || players.player2 === null
+      ? false
+      : players.player2.id === winner.id;
   return (
     <Stack
       direction="row"
@@ -17,9 +26,9 @@ const Players = ({ players }: PlayersProps) => {
         justifyContent: "center",
       }}
     >
-      <Player player={players.player1} />
+      <Player player={players.player1} winner={player1Won} />
       <img src="images/crossed-swords.svg" alt="VS" width="100" height="100" />
-      <Player player={players.player2} />
+      <Player player={players.player2} winner={player2Won} />
     </Stack>
   );
 };
