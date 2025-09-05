@@ -10,7 +10,7 @@ import { gamesSocket, socket } from "../../../socketio/socket";
 import { useEffect, useState, useCallback, useContext } from "react";
 import { UserContext } from "../../../Context";
 import JoinOrLeaveButton from "./components/joinOrLeaveGameButton/JoinOrLeaveGameButton";
-import CombatText from "./components/CombatText";
+import CombatLog from "./components/CombatLog";
 import initialGame from "./store";
 import StartGameButton from "./components/startGameButton/StartGameButton";
 import Controls from "./components/controls/Controls";
@@ -44,8 +44,9 @@ const Game = ({ gameName }: GameProps) => {
 
   const handleGameLeft = useCallback(() => {
     updatePlayers();
-    handleResetGame(gameName);
-  }, [updatePlayers, gameName]);
+    // This needs to concede the game as well for the person who left.
+    // handleResetGame(gameName);
+  }, [updatePlayers]);
 
   const handleGameJoined = useCallback(() => {
     updatePlayers();
@@ -87,15 +88,6 @@ const Game = ({ gameName }: GameProps) => {
         minHeight: "70vh",
       }}
     >
-      {/* // Make this prettier */}
-      {game.state.winner ? (
-        game.state.winner === "draw" ? (
-          <div>Draw</div>
-        ) : (
-          <div>{game.state.winner.name} WON!</div>
-        )
-      ) : null}
-
       <JoinOrLeaveButton
         inGame={isPlaying && game.state.status === "playing"}
         gameName={gameName}
@@ -111,9 +103,9 @@ const Game = ({ gameName }: GameProps) => {
           justifyContent: "center",
         }}
       >
-        <Players players={game.players} />
+        <Players players={game.players} winner={game.state.winner} />
       </Stack>
-      <CombatText />
+      <CombatLog log={game.state.combatLog} />
       {game.state.status === "waiting" && isPlaying && (
         <StartGameButton
           gameName={gameName}
