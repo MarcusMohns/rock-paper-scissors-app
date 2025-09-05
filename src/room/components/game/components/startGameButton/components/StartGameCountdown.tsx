@@ -7,7 +7,7 @@ import { socket, gamesSocket } from "../../../../../../socketio/socket";
 
 type StartGameButtonProps = {
   handleSetCountdownActive: (active: boolean) => void;
-  handleStartGame: () => void;
+  handleStartGame: (gameName: string) => void;
   gameName: string;
 };
 const StartGameCountdown = ({
@@ -19,8 +19,8 @@ const StartGameCountdown = ({
 
   const startGame = useCallback(() => {
     handleSetCountdownActive(false);
-    handleStartGame();
-  }, [handleSetCountdownActive, handleStartGame]);
+    handleStartGame(gameName);
+  }, [handleSetCountdownActive, handleStartGame, gameName]);
 
   const cancelCountdown = useCallback(() => {
     gamesSocket.emit("cancelGameCountdown", gameName);

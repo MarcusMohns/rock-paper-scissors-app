@@ -2,7 +2,7 @@ import Box from "@mui/material/Box";
 import Stack from "@mui/material/Stack";
 import type {
   PlayersType,
-  GameStateResponseType,
+  // GameStateResponseType,
   GameType,
 } from "../../../types";
 import Players from "./components/Players";
@@ -10,10 +10,11 @@ import { gamesSocket, socket } from "../../../socketio/socket";
 import { useEffect, useState, useCallback, useContext } from "react";
 import { UserContext } from "../../../Context";
 import JoinOrLeaveButton from "./components/joinOrLeaveGameButton/JoinOrLeaveGameButton";
-import RockPaperScissorToggles from "./components/RockPaperScissorToggles";
 import CombatText from "./components/CombatText";
 import initialGame from "./store";
 import StartGameButton from "./components/startGameButton/StartGameButton";
+import Controls from "./components/controls/Controls";
+import { handleStartGame, handleResetGame } from "./gameSocketHandlers";
 
 type GameProps = {
   gameName: string;
@@ -37,62 +38,19 @@ const Game = ({ gameName }: GameProps) => {
     );
   }, [gameName]);
 
-  const handleStartGame = () => {
-    gamesSocket.emit(
-      "startGame",
-      gameName,
-      (response: GameStateResponseType) => {
-        if (response.status === "ok") {
-          setGame(response.game);
-        } else {
-          console.error(response.status);
-          // TODO Better error handling
-        }
-      }
-    );
-  };
-
-  const handleResetGame = () => {
-    gamesSocket.emit(
-      "resetGame",
-      gameName,
-      (response: GameStateResponseType) => {
-        if (response.status === "ok") {
-          // console.log("Game reset!");
-        } else {
-          // Resetting the game didn't work and 'gameReset' event wasn't emitted
-          console.error(response);
-        }
-      }
-    );
-  };
-
-  // const loseGame = () => {
-  //   const
-  //   gamesSocket.emit(
-  //     "loseGame",
-  //     gameName,
-  //     (response: GameStateResponseType) => {
-  //       if (response.status === "ok") {
-  //         // console.log("Game reset!");
-  //       } else {
-  //         console.error(response);
-  //       }
-  //     }
-  //   );
-  // };
-
   const handleSetGame = useCallback((game: GameType) => {
     setGame(game);
   }, []);
 
   const handleGameLeft = useCallback(() => {
     updatePlayers();
-  }, [updatePlayers]);
+    handleResetGame(gameName);
+  }, [updatePlayers, gameName]);
 
   const handleGameJoined = useCallback(() => {
     updatePlayers();
-  }, [updatePlayers]);
+    handleResetGame(gameName);
+  }, [updatePlayers, gameName]);
 
   useEffect(() => {
     // Connect to the game socket & fetch players when the component mounts
@@ -106,12 +64,14 @@ const Game = ({ gameName }: GameProps) => {
     socket.on("gameLeft", handleGameLeft);
     socket.on("gameReset", handleSetGame);
     socket.on("gameStarted", handleSetGame);
+    socket.on("gameLost", handleSetGame);
 
     return () => {
       socket.off("gameJoined", handleGameJoined);
       socket.off("gameLeft", handleGameLeft);
       socket.off("gameReset", handleSetGame);
       socket.off("gameStarted", handleSetGame);
+      socket.off("gameLost", handleSetGame);
     };
   }, [handleGameJoined, handleGameLeft, handleSetGame]);
 
@@ -127,12 +87,20 @@ const Game = ({ gameName }: GameProps) => {
         minHeight: "70vh",
       }}
     >
+      {/* // Make this prettier */}
+      {game.state.winner ? (
+        game.state.winner === "draw" ? (
+          <div>Draw</div>
+        ) : (
+          <div>{game.state.winner.name} WON!</div>
+        )
+      ) : null}
+
       <JoinOrLeaveButton
         inGame={isPlaying && game.state.status === "playing"}
         gameName={gameName}
         user={user}
         players={game.players}
-        handleResetGame={handleResetGame}
       />
       <Stack
         direction="row"
@@ -152,8 +120,9 @@ const Game = ({ gameName }: GameProps) => {
           handleStartGame={handleStartGame}
         />
       )}
-      <RockPaperScissorToggles
+      <Controls
         display={isPlaying && game.state.status === "playing"}
+        gameName={gameName}
       />
     </Box>
   );

@@ -7,7 +7,7 @@ import Box from "@mui/material/Box";
 
 type RockPaperScissor = "rock" | "paper" | "scissor" | null;
 
-const RockPaperScissorToggles = ({ display }: { display: boolean }) => {
+const RockPaperScissorToggle = ({ display }: { display: boolean }) => {
   const [selected, setSelected] = useState<RockPaperScissor>(null);
 
   const handleRockPaperOrScissor = (
@@ -79,4 +79,4 @@ const RockPaperScissorToggles = ({ display }: { display: boolean }) => {
   );
 };
 
-export default RockPaperScissorToggles;
+export default RockPaperScissorToggle;

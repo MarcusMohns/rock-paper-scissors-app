@@ -8,7 +8,7 @@ import StartGameCountdown from "./components/StartGameCountdown";
 
 type StartGameButtonProps = {
   gameName: string;
-  handleStartGame: () => void;
+  handleStartGame: (gameName: string) => void;
 };
 const StartGameButton = ({
   gameName,
