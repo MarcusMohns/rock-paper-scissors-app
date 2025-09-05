@@ -1,5 +1,6 @@
 import type { GameType, GameStateType } from "../../../types";
 
+// Initial States
 export const initialGame = (rounds: number): GameType => {
   return {
     name: "",
