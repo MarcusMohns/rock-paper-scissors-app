@@ -61,7 +61,7 @@ export type GameStateResponseType = {
       player2: UserType | null;
     };
     state: {
-      winner: "player1" | "player2" | "draw" | null;
+      winner: UserType | "draw" | null;
       status: "waiting" | "playing" | "finished";
       rounds: RoundType[];
       combatLog: [];
@@ -78,8 +78,13 @@ export type GameType = {
   state: GameStateType;
 };
 
+export type SetSocketDataResponse = {
+  status: string;
+  game: GameType | null;
+};
+
 export type GameStateType = {
-  winner: "player1" | "player2" | "draw" | null;
+  winner: UserType | "draw" | null;
   status: "waiting" | "playing" | "finished";
   rounds: RoundType[];
   combatLog: [];
@@ -88,5 +93,5 @@ export type GameStateType = {
 export type RoundType = {
   player1Choice: "rock" | "paper" | "scissors" | null;
   player2Choice: "rock" | "paper" | "scissors" | null;
-  winner: "player1" | "player2" | "draw" | null;
+  winner: UserType | "draw" | null;
 };
