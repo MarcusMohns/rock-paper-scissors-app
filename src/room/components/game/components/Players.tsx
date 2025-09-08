@@ -27,7 +27,7 @@ const Players = ({ players, winner }: PlayersProps) => {
       }}
     >
       <Player player={players.player1} winner={player1Won} />
-      <img src="images/crossed-swords.svg" alt="VS" width="100" height="100" />
+      <img src="images/crossed-swords.svg" alt="VS" width="50" height="50" />
       <Player player={players.player2} winner={player2Won} />
     </Stack>
   );

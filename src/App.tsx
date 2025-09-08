@@ -106,7 +106,12 @@ export default function App() {
         <Container
           component="main"
           maxWidth={false}
-          sx={{ mt: 5, backgroundColor: "background.default" }}
+          sx={{
+            mt: 5,
+            backgroundColor: "background.default",
+            minHeight: "100vh",
+            overflow: "hidden",
+          }}
         >
           {inMenu ? (
             <MainMenu joinLobby={joinLobby} isConnected={isConnected} />

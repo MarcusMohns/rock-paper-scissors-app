@@ -5,7 +5,7 @@ import CheckIcon from "@mui/icons-material/Check";
 import { Typography, Zoom } from "@mui/material";
 import Box from "@mui/material/Box";
 
-type RockPaperScissor = "rock" | "paper" | "scissor" | null;
+type RockPaperScissor = "rock" | "paper" | "scissors" | null;
 
 const RockPaperScissorToggle = ({ display }: { display: boolean }) => {
   const [selected, setSelected] = useState<RockPaperScissor>(null);
@@ -23,8 +23,8 @@ const RockPaperScissorToggle = ({ display }: { display: boolean }) => {
         sx={{
           color: "success.main",
           position: "absolute",
-          bottom: 0,
-          right: 0,
+          bottom: 5,
+          right: 5,
         }}
         fontSize="large"
       />
@@ -38,16 +38,16 @@ const RockPaperScissorToggle = ({ display }: { display: boolean }) => {
       size="large"
       sx={{
         flexDirection: "column",
+        px: 4,
       }}
     >
       <Typography variant="subtitle2">{value}</Typography>
       <Box
         sx={{
           position: "relative",
-          px: 1,
         }}
       >
-        <img src={`/images/${value}.png`} alt={value} />
+        <img src={`/images/${value}.png`} alt={value} width={75} height={75} />
       </Box>
       {selected === value && <StyledCheckIcon />}
     </ToggleButton>
@@ -58,12 +58,10 @@ const RockPaperScissorToggle = ({ display }: { display: boolean }) => {
       value={selected}
       exclusive
       onChange={handleRockPaperOrScissor}
-      aria-label="rock paper scissor"
+      aria-label="rock paper scissors"
       sx={{
         display: "flex",
         justifyContent: "center",
-        m: 2,
-        mt: "auto",
       }}
     >
       <Zoom in={display} timeout={300}>
@@ -73,7 +71,7 @@ const RockPaperScissorToggle = ({ display }: { display: boolean }) => {
         {StyledToggleButton("paper")}
       </Zoom>
       <Zoom in={display} timeout={700}>
-        {StyledToggleButton("scissor")}
+        {StyledToggleButton("scissors")}
       </Zoom>
     </ToggleButtonGroup>
   );

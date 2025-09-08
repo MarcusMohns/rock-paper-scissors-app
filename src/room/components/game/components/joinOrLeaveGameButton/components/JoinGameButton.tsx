@@ -35,10 +35,10 @@ const JoinGameButton = ({ gameName }: props) => {
   }, []);
 
   return (
-    <Box sx={{ my: 5, textAlign: "end", width: "80%" }}>
+    <Box sx={{ textAlign: "end", width: "80%" }}>
       <Button
         variant="contained"
-        color="primary"
+        color={error.status ? "error" : "primary"}
         onClick={createOrJoinGame}
         size="large"
       >
