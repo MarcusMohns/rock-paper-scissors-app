@@ -3,7 +3,7 @@ import { useState, useEffect, useCallback } from "react";
 import CircularProgress from "@mui/material/CircularProgress";
 import Box from "@mui/material/Box";
 import { Typography } from "@mui/material";
-import { socket, gamesSocket } from "../../../../../../socketio/socket";
+import { socket, gamesSocket } from "../../../../../../../../socketio/socket";
 import Zoom from "@mui/material/Zoom";
 
 type StartGameButtonProps = {
@@ -53,8 +53,20 @@ const StartGameCountdown = ({
 
   return (
     <Zoom in={true}>
-      <Box>
-        <Box sx={{ position: "relative" }}>
+      <Box
+        sx={{
+          display: "flex",
+          flexDirection: "column",
+          gap: 2,
+        }}
+      >
+        <Box
+          sx={{
+            position: "relative",
+            display: "flex",
+            flexDirection: "column",
+          }}
+        >
           <CircularProgress
             variant="determinate"
             color={
@@ -74,9 +86,11 @@ const StartGameCountdown = ({
             <Typography variant="h4">{progress / 20}</Typography>
           </Box>
         </Box>
-        <Button variant="contained" color="error" onClick={cancelCountdown}>
-          Cancel
-        </Button>
+        <Zoom in={true} timeout={500}>
+          <Button variant="contained" color="error" onClick={cancelCountdown}>
+            Cancel
+          </Button>
+        </Zoom>
       </Box>
     </Zoom>
   );

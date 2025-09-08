@@ -3,38 +3,50 @@ import Zoom from "@mui/material/Zoom";
 import { UserContext } from "../../../../../../Context";
 import { useContext } from "react";
 import Stack from "@mui/material/Stack";
-import { handleLoseGame } from "../../../gameSocketHandlers";
+import { handleLoseGame, handleResetGame } from "../../../gameSocketHandlers";
+import type { StatusType } from "../../../../../../types";
+import EmojiFlagsIcon from "@mui/icons-material/EmojiFlags";
+import RestartAltIcon from "@mui/icons-material/RestartAlt";
+import Box from "@mui/material/Box";
 
 type ActionButtonsProps = {
-  display: boolean;
+  gameStatus: StatusType;
   gameName: string;
+  inGame: boolean;
 };
 
-const ActionButtons = ({ display, gameName }: ActionButtonsProps) => {
+const ActionButtons = ({
+  gameStatus,
+  gameName,
+  inGame,
+}: ActionButtonsProps) => {
   const user = useContext(UserContext);
 
   return (
-    <Stack direction="row" spacing={2}>
-      <Zoom in={display} timeout={300}>
-        <Button
-          onClick={() => handleLoseGame(gameName, user)}
-          variant="contained"
-          color="secondary"
-        >
-          Give up
-        </Button>
+    <Box>
+      <Zoom in={true} timeout={500}>
+        <Stack direction="row" gap={2}>
+          <Button
+            onClick={() => handleLoseGame(gameName, user)}
+            variant="contained"
+            color="error"
+            startIcon={<EmojiFlagsIcon />}
+            disabled={gameStatus !== "playing" || inGame === false}
+          >
+            Give up
+          </Button>
+          <Button
+            onClick={() => handleResetGame(gameName)}
+            variant="contained"
+            color="secondary"
+            startIcon={<RestartAltIcon />}
+            disabled={gameStatus !== "finished" || inGame === false}
+          >
+            Reset
+          </Button>
+        </Stack>
       </Zoom>
-      <Zoom in={display} timeout={500}>
-        <Button variant="contained" color="secondary">
-          Paper
-        </Button>
-      </Zoom>
-      <Zoom in={display} timeout={700}>
-        <Button variant="contained" color="secondary">
-          Scissor
-        </Button>
-      </Zoom>
-    </Stack>
+    </Box>
   );
 };
 

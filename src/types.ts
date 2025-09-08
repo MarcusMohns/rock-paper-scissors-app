@@ -62,12 +62,13 @@ export type GameStateResponseType = {
     };
     state: {
       winner: UserType | "draw" | null;
-      status: "waiting" | "playing" | "finished";
+      status: StatusType;
       rounds: RoundType[];
       combatLog: [];
     };
   };
 };
+export type StatusType = "waiting" | "playing" | "finished";
 
 export type GameType = {
   name: string;
@@ -85,7 +86,7 @@ export type SetSocketDataResponse = {
 
 export type GameStateType = {
   winner: UserType | "draw" | null;
-  status: "waiting" | "playing" | "finished";
+  status: StatusType;
   rounds: RoundType[];
   combatLog: [];
 };

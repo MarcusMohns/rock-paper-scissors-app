@@ -12,7 +12,6 @@ import { UserContext } from "../../../Context";
 import JoinOrLeaveButton from "./components/joinOrLeaveGameButton/JoinOrLeaveGameButton";
 import CombatLog from "./components/CombatLog";
 import initialGame from "./store";
-import StartGameButton from "./components/startGameButton/StartGameButton";
 import Controls from "./components/controls/Controls";
 import { handleStartGame, handleResetGame } from "./gameSocketHandlers";
 
@@ -90,7 +89,7 @@ const Game = ({ gameName }: GameProps) => {
         justifyContent: "center",
         width: "100%",
         height: "100%",
-        minHeight: "70vh",
+        gap: 2,
       }}
     >
       <JoinOrLeaveButton
@@ -100,7 +99,6 @@ const Game = ({ gameName }: GameProps) => {
       />
       <Stack
         direction="row"
-        spacing={{ xs: 3, md: 10 }}
         sx={{
           display: "flex",
           alignItems: "center",
@@ -110,14 +108,11 @@ const Game = ({ gameName }: GameProps) => {
         <Players players={game.players} winner={game.state.winner} />
       </Stack>
       <CombatLog log={game.state.combatLog} />
-      <StartGameButton
-        display={inGame && game.state.status === "waiting"}
+      <Controls
         gameName={gameName}
         handleStartGame={handleStartGame}
-      />
-      <Controls
-        display={inGame && game.state.status === "playing"}
-        gameName={gameName}
+        inGame={inGame}
+        gameStatus={game.state.status}
       />
     </Box>
   );
