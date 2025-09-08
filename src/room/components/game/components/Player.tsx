@@ -47,14 +47,33 @@ const Player = ({ player, winner }: PlayerProps) => {
           </Box>
         </Box>
       </Zoom>
-
-      <UserAvatar user={player} />
-      <Typography>{player.name}</Typography>
+      <Zoom in={true}>
+        <Box
+          sx={{
+            display: "flex",
+            flexDirection: "column",
+            alignItems: "center",
+          }}
+        >
+          <UserAvatar user={player} />
+          <Typography>{player.name}</Typography>
+        </Box>
+      </Zoom>
     </Box>
   ) : (
     <Box sx={playerStyles}>
-      <ChairAltIcon fontSize="large" />
-      <Typography>Open</Typography>
+      <Zoom in={true}>
+        <Box
+          sx={{
+            display: "flex",
+            flexDirection: "column",
+            alignItems: "center",
+          }}
+        >
+          <ChairAltIcon fontSize="large" />
+          <Typography>Open</Typography>
+        </Box>
+      </Zoom>
     </Box>
   );
 };

@@ -5,12 +5,15 @@ import type { ErrorType, ResponseType } from "../../../../../types";
 import { gamesSocket, socket } from "../../../../../socketio/socket";
 import Box from "@mui/material/Box";
 import StartGameCountdown from "./components/StartGameCountdown";
+import Zoom from "@mui/material/Zoom";
 
 type StartGameButtonProps = {
+  display: boolean;
   gameName: string;
   handleStartGame: (gameName: string) => void;
 };
 const StartGameButton = ({
+  display,
   gameName,
   handleStartGame,
 }: StartGameButtonProps) => {
@@ -51,31 +54,33 @@ const StartGameButton = ({
   }, [handleSetCountdownActive]);
 
   return (
-    <Box>
-      {countdownActive ? (
-        <StartGameCountdown
-          handleSetCountdownActive={handleSetCountdownActive}
-          handleStartGame={handleStartGame}
-          gameName={gameName}
-        />
-      ) : (
-        <Box>
-          <Button
-            variant="contained"
-            color="success"
-            onClick={() => startGameCountdown(gameName)}
-          >
-            Start Game
-          </Button>
-          <TimedErrorMsg
-            message={error.message}
-            status={error.status}
-            timer={2000}
-            handleSetError={handleSetError}
+    <Zoom in={display}>
+      <Box>
+        {countdownActive ? (
+          <StartGameCountdown
+            handleSetCountdownActive={handleSetCountdownActive}
+            handleStartGame={handleStartGame}
+            gameName={gameName}
           />
-        </Box>
-      )}
-    </Box>
+        ) : (
+          <Box>
+            <Button
+              variant="contained"
+              color="success"
+              onClick={() => startGameCountdown(gameName)}
+            >
+              Start Game
+            </Button>
+            <TimedErrorMsg
+              message={error.message}
+              status={error.status}
+              timer={2000}
+              handleSetError={handleSetError}
+            />
+          </Box>
+        )}
+      </Box>
+    </Zoom>
   );
 };
 

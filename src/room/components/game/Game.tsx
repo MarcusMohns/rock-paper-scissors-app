@@ -22,11 +22,16 @@ type GameProps = {
 
 const Game = ({ gameName }: GameProps) => {
   const user = useContext(UserContext);
-
   const [game, setGame] = useState(initialGame(3));
-  const isPlaying =
-    user.id === game.players.player1?.id ||
-    user.id === game.players.player2?.id;
+
+  const inGame =
+    // check if user is in the game
+    (game.players.player1
+      ? game.players.player1 && game.players.player1.id === user.id
+      : false) ||
+    (game.players.player2
+      ? game.players.player2 && game.players.player2.id === user.id
+      : false);
 
   const updatePlayers = useCallback(() => {
     gamesSocket.emit(
@@ -89,10 +94,9 @@ const Game = ({ gameName }: GameProps) => {
       }}
     >
       <JoinOrLeaveButton
-        inGame={isPlaying && game.state.status === "playing"}
         gameName={gameName}
-        user={user}
-        players={game.players}
+        inGame={inGame}
+        gameStatus={game.state.status}
       />
       <Stack
         direction="row"
@@ -106,14 +110,13 @@ const Game = ({ gameName }: GameProps) => {
         <Players players={game.players} winner={game.state.winner} />
       </Stack>
       <CombatLog log={game.state.combatLog} />
-      {game.state.status === "waiting" && isPlaying && (
-        <StartGameButton
-          gameName={gameName}
-          handleStartGame={handleStartGame}
-        />
-      )}
+      <StartGameButton
+        display={inGame && game.state.status === "waiting"}
+        gameName={gameName}
+        handleStartGame={handleStartGame}
+      />
       <Controls
-        display={isPlaying && game.state.status === "playing"}
+        display={inGame && game.state.status === "playing"}
         gameName={gameName}
       />
     </Box>

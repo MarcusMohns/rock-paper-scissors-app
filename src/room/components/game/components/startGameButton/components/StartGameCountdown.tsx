@@ -4,6 +4,7 @@ import CircularProgress from "@mui/material/CircularProgress";
 import Box from "@mui/material/Box";
 import { Typography } from "@mui/material";
 import { socket, gamesSocket } from "../../../../../../socketio/socket";
+import Zoom from "@mui/material/Zoom";
 
 type StartGameButtonProps = {
   handleSetCountdownActive: (active: boolean) => void;
@@ -51,32 +52,33 @@ const StartGameCountdown = ({
   }, [handleSetCountdownActive]);
 
   return (
-    <Box>
-      <Typography variant="overline">Game starting</Typography>
-      <Box sx={{ position: "relative" }}>
-        <CircularProgress
-          variant="determinate"
-          color={
-            progress >= 80 ? "error" : progress >= 40 ? "warning" : "success"
-          }
-          value={progress}
-          size={100}
-        />
-        <Box
-          sx={{
-            position: "absolute",
-            top: "50%",
-            left: "50%",
-            transform: "translate(-50%, -50%)",
-          }}
-        >
-          <Typography variant="h4">{progress / 20}</Typography>
+    <Zoom in={true}>
+      <Box>
+        <Box sx={{ position: "relative" }}>
+          <CircularProgress
+            variant="determinate"
+            color={
+              progress >= 80 ? "error" : progress >= 40 ? "warning" : "success"
+            }
+            value={progress}
+            size={100}
+          />
+          <Box
+            sx={{
+              position: "absolute",
+              top: "50%",
+              left: "50%",
+              transform: "translate(-50%, -50%)",
+            }}
+          >
+            <Typography variant="h4">{progress / 20}</Typography>
+          </Box>
         </Box>
+        <Button variant="contained" color="error" onClick={cancelCountdown}>
+          Cancel
+        </Button>
       </Box>
-      <Button variant="contained" color="error" onClick={cancelCountdown}>
-        Cancel
-      </Button>
-    </Box>
+    </Zoom>
   );
 };
 

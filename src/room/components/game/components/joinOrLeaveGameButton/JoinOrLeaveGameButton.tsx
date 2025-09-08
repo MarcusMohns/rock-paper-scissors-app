@@ -1,19 +1,21 @@
-import type { UserType, PlayersType } from "../../../../../types";
 import JoinGameButton from "./components/JoinGameButton";
 import LeaveGameButton from "./components/LeaveGameButton";
 interface props {
-  user: UserType;
-  players: PlayersType;
   gameName: string;
   inGame: boolean;
+  gameStatus: "waiting" | "playing" | "finished";
 }
 
-const JoinOrLeaveButton = ({ user, players, gameName, inGame }: props) => {
-  const isPlaying =
-    players.player1?.id === user.id || players.player2?.id === user.id;
-
-  if (!isPlaying) return <JoinGameButton gameName={gameName} />;
-  else return <LeaveGameButton gameName={gameName} inGame={inGame} />;
+const JoinOrLeaveButton = ({ gameName, inGame, gameStatus }: props) => {
+  if (!inGame) return <JoinGameButton gameName={gameName} />;
+  else
+    return (
+      <LeaveGameButton
+        gameName={gameName}
+        inGame={inGame}
+        gameStatus={gameStatus}
+      />
+    );
 };
 
 export default JoinOrLeaveButton;
