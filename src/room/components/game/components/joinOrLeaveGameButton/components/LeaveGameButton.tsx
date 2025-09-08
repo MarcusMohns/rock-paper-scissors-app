@@ -12,13 +12,18 @@ import { handleLoseGame } from "../../../gameSocketHandlers";
 type LeaveGameProps = {
   gameName: string;
   inGame: boolean;
+  gameStatus: "waiting" | "playing" | "finished";
 };
 
-const LeaveGameButton = ({ gameName, inGame }: LeaveGameProps) => {
+const LeaveGameButton = ({ gameName, inGame, gameStatus }: LeaveGameProps) => {
   const user = useContext(UserContext);
   const [dialogOpen, setDialogOpen] = useState(false);
 
   const leaveGame = (gameName: string) => {
+    gamesSocket.emit("leaveAllGames", gameName);
+  };
+
+  const leaveAndLoseGame = (gameName: string) => {
     gamesSocket.emit("leaveAllGames", gameName);
     handleLoseGame(gameName, user);
   };
@@ -41,7 +46,7 @@ const LeaveGameButton = ({ gameName, inGame }: LeaveGameProps) => {
             <Button
               variant="contained"
               color="success"
-              onClick={() => leaveGame(gameName)}
+              onClick={() => leaveAndLoseGame(gameName)}
               size="large"
             >
               Yes
@@ -61,7 +66,11 @@ const LeaveGameButton = ({ gameName, inGame }: LeaveGameProps) => {
       <Button
         variant="contained"
         color="primary"
-        onClick={inGame ? handleClickOpenDialog : () => leaveGame(gameName)}
+        onClick={
+          inGame && gameStatus === "playing"
+            ? handleClickOpenDialog
+            : () => leaveGame(gameName)
+        }
         size="large"
       >
         Leave Game
