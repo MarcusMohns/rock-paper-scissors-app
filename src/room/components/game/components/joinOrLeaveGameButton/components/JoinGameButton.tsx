@@ -1,9 +1,11 @@
 import Button from "@mui/material/Button";
 import Box from "@mui/material/Box";
+import Stack from "@mui/material/Stack";
 import { gamesSocket } from "../../../../../../socketio/socket";
 import TimedErrorMsg from "../../../../../../components/TimedErrorMsg";
 import { useState, useCallback } from "react";
 import type { ErrorType } from "../../../../../../types";
+
 interface props {
   gameName: string;
 }
@@ -35,21 +37,31 @@ const JoinGameButton = ({ gameName }: props) => {
   }, []);
 
   return (
-    <Box sx={{ textAlign: "end", width: "80%" }}>
-      <Button
-        variant="contained"
-        color={error.status ? "error" : "primary"}
-        onClick={createOrJoinGame}
-        size="large"
-      >
-        Join Game
-      </Button>
-      <TimedErrorMsg
-        handleSetError={handleSetError}
-        message={error.message}
-        status={error.status}
-        timer={3000}
-      />
+    <Box
+      sx={{
+        display: "flex",
+        flexDirection: "column",
+        alignItems: "flex-end",
+        width: "80%",
+        height: "70px",
+      }}
+    >
+      <Stack sx={{ display: "flex", alignItems: "center" }}>
+        <Button
+          variant="contained"
+          color="primary"
+          onClick={createOrJoinGame}
+          size="large"
+        >
+          Join Game
+        </Button>
+        <TimedErrorMsg
+          handleSetError={handleSetError}
+          message={error.message}
+          status={error.status}
+          timer={3000}
+        />
+      </Stack>
     </Box>
   );
 };

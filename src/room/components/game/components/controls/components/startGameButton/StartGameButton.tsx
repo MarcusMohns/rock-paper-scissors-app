@@ -10,13 +10,8 @@ import Zoom from "@mui/material/Zoom";
 type StartGameButtonProps = {
   display: boolean;
   gameName: string;
-  handleStartGame: (gameName: string) => void;
 };
-const StartGameButton = ({
-  display,
-  gameName,
-  handleStartGame,
-}: StartGameButtonProps) => {
+const StartGameButton = ({ display, gameName }: StartGameButtonProps) => {
   const [error, setError] = useState<ErrorType>({
     status: false,
     message: "",
@@ -59,7 +54,6 @@ const StartGameButton = ({
         {countdownActive ? (
           <StartGameCountdown
             handleSetCountdownActive={handleSetCountdownActive}
-            handleStartGame={handleStartGame}
             gameName={gameName}
           />
         ) : (

@@ -1,10 +1,6 @@
 import Box from "@mui/material/Box";
 import Stack from "@mui/material/Stack";
-import type {
-  PlayersType,
-  // GameStateResponseType,
-  GameType,
-} from "../../../types";
+import type { GameType, PlayersResponseType } from "../../../types";
 import Players from "./components/Players";
 import { gamesSocket, socket } from "../../../socketio/socket";
 import { useEffect, useState, useCallback, useContext } from "react";
@@ -13,7 +9,7 @@ import JoinOrLeaveButton from "./components/joinOrLeaveGameButton/JoinOrLeaveGam
 import CombatLog from "./components/CombatLog";
 import initialGame from "./store";
 import Controls from "./components/controls/Controls";
-import { handleStartGame, handleResetGame } from "./gameSocketHandlers";
+import { handleResetGame } from "./gameSocketHandlers";
 
 type GameProps = {
   gameName: string;
@@ -34,10 +30,17 @@ const Game = ({ gameName }: GameProps) => {
 
   const updatePlayers = useCallback(() => {
     gamesSocket.emit(
-      "fetchPlayersInGame",
+      "fetchPlayers",
       gameName,
-      (response: PlayersType) => {
-        setGame((prev) => ({ ...prev, players: response }));
+      (response: PlayersResponseType) => {
+        if (response.status === "ok") {
+          setGame((prevGame) => ({
+            ...prevGame,
+            players: response.players,
+          }));
+        } else {
+          console.error(response.status);
+        }
       }
     );
   }, [gameName]);
@@ -47,15 +50,12 @@ const Game = ({ gameName }: GameProps) => {
   }, []);
 
   const handleGameLeft = useCallback(() => {
-    updatePlayers();
-    // This needs to concede the game as well for the person who left.
-    // handleResetGame(gameName);
-  }, [updatePlayers]);
+    handleResetGame(gameName);
+  }, [gameName]);
 
   const handleGameJoined = useCallback(() => {
-    updatePlayers();
     handleResetGame(gameName);
-  }, [updatePlayers, gameName]);
+  }, [gameName]);
 
   useEffect(() => {
     // Connect to the game socket & fetch players when the component mounts
@@ -110,7 +110,6 @@ const Game = ({ gameName }: GameProps) => {
       <CombatLog log={game.state.combatLog} />
       <Controls
         gameName={gameName}
-        handleStartGame={handleStartGame}
         inGame={inGame}
         gameStatus={game.state.status}
       />

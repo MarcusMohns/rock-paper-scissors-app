@@ -5,23 +5,22 @@ import Box from "@mui/material/Box";
 import { Typography } from "@mui/material";
 import { socket, gamesSocket } from "../../../../../../../../socketio/socket";
 import Zoom from "@mui/material/Zoom";
+import { handleStartGame } from "../../../../../gameSocketHandlers";
 
 type StartGameButtonProps = {
   handleSetCountdownActive: (active: boolean) => void;
-  handleStartGame: (gameName: string) => void;
   gameName: string;
 };
 const StartGameCountdown = ({
   handleSetCountdownActive,
-  handleStartGame,
   gameName,
 }: StartGameButtonProps) => {
   const [progress, setProgress] = useState<number>(100);
 
   const startGame = useCallback(() => {
-    handleSetCountdownActive(false);
     handleStartGame(gameName);
-  }, [handleSetCountdownActive, handleStartGame, gameName]);
+    handleSetCountdownActive(false);
+  }, [handleSetCountdownActive, gameName]);
 
   const cancelCountdown = useCallback(() => {
     gamesSocket.emit("cancelGameCountdown", gameName);
