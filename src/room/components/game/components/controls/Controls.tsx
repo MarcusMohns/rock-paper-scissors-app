@@ -1,4 +1,3 @@
-import RockPaperScissorToggle from "./components/RockPaperScissorToggle";
 import ActionButtons from "./components/ActionButtons";
 import StartGameButton from "./components/startGameButton/StartGameButton";
 import Stack from "@mui/material/Stack";
@@ -25,7 +24,6 @@ const Controls = ({ gameName, inGame, gameStatus }: ControlsProps) => {
         display={inGame && gameStatus === "waiting"}
         gameName={gameName}
       />
-      <RockPaperScissorToggle display={inGame && gameStatus === "playing"} />
       <ActionButtons
         gameStatus={gameStatus}
         gameName={gameName}

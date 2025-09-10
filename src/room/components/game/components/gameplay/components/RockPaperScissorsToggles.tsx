@@ -1,20 +1,26 @@
 import ToggleButton from "@mui/material/ToggleButton";
 import ToggleButtonGroup from "@mui/material/ToggleButtonGroup";
-import { useState } from "react";
 import CheckIcon from "@mui/icons-material/Check";
 import { Typography, Zoom } from "@mui/material";
 import Box from "@mui/material/Box";
+import type { RockPaperScissor } from "../../../../../../types";
 
-type RockPaperScissor = "rock" | "paper" | "scissors" | null;
+type RockPaperScissorsToggleProps = {
+  handleSetSelected: (value: RockPaperScissor) => void;
+  selected: RockPaperScissor;
+  display: boolean;
+};
 
-const RockPaperScissorToggle = ({ display }: { display: boolean }) => {
-  const [selected, setSelected] = useState<RockPaperScissor>(null);
-
+const RockPaperScissorsToggle = ({
+  handleSetSelected,
+  selected,
+  display,
+}: RockPaperScissorsToggleProps) => {
   const handleRockPaperOrScissor = (
     event: React.MouseEvent<HTMLElement>,
     rockPaperOrScissor: RockPaperScissor
   ) => {
-    setSelected(rockPaperOrScissor);
+    handleSetSelected(rockPaperOrScissor);
   };
 
   const StyledCheckIcon = () => (
@@ -77,4 +83,4 @@ const RockPaperScissorToggle = ({ display }: { display: boolean }) => {
   );
 };
 
-export default RockPaperScissorToggle;
+export default RockPaperScissorsToggle;

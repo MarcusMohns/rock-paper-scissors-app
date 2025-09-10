@@ -10,6 +10,7 @@ import CombatLog from "./components/CombatLog";
 import initialGame from "./store";
 import Controls from "./components/controls/Controls";
 import { handleResetGame } from "./gameSocketHandlers";
+import Gameplay from "./components/gameplay/Gameplay";
 
 type GameProps = {
   gameName: string;
@@ -107,7 +108,14 @@ const Game = ({ gameName }: GameProps) => {
       >
         <Players players={game.players} winner={game.state.winner} />
       </Stack>
+      {/*TODO move combatlog into gameplay */}
       <CombatLog log={game.state.combatLog} />
+      <Gameplay
+        gameName={gameName}
+        inGame={inGame}
+        gameStatus={game.state.status}
+        display={inGame && game.state.status === "playing"}
+      />
       <Controls
         gameName={gameName}
         inGame={inGame}

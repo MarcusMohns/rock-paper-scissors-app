@@ -37,7 +37,15 @@ const LeaveGameButton = ({ gameName, inGame, gameStatus }: LeaveGameProps) => {
   };
 
   return (
-    <Box sx={{ textAlign: "end", width: "80%" }}>
+    <Box
+      sx={{
+        display: "flex",
+        flexDirection: "column",
+        alignItems: "flex-end",
+        width: "80%",
+        height: "70px",
+      }}
+    >
       <Dialog onClose={handleCloseDialog} open={dialogOpen}>
         <DialogTitle>Are you sure you want to leave the game?</DialogTitle>
         <DialogContent>

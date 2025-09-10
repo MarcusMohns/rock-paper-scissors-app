@@ -96,3 +96,5 @@ export type RoundType = {
   player2Choice: "rock" | "paper" | "scissors" | null;
   winner: UserType | "draw" | null;
 };
+
+export type RockPaperScissor = "rock" | "paper" | "scissors" | null;

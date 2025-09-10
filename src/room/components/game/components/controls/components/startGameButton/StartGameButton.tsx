@@ -50,7 +50,7 @@ const StartGameButton = ({ display, gameName }: StartGameButtonProps) => {
 
   return (
     <Zoom in={display}>
-      <Box sx={{ display: "flex", justifyContent: "center" }}>
+      <Box sx={{ display: "flex", justifyContent: "center", height: "70px" }}>
         {countdownActive ? (
           <StartGameCountdown
             handleSetCountdownActive={handleSetCountdownActive}
