@@ -87,14 +87,15 @@ export type SetSocketDataResponse = {
 export type GameStateType = {
   winner: UserType | "draw" | null;
   status: StatusType;
+  round: number;
   rounds: RoundType[];
   combatLog: [];
 };
 
 export type RoundType = {
-  player1Choice: "rock" | "paper" | "scissors" | null;
-  player2Choice: "rock" | "paper" | "scissors" | null;
+  player1Choice: RockPaperScissor;
+  player2Choice: RockPaperScissor;
   winner: UserType | "draw" | null;
 };
 
-export type RockPaperScissor = "rock" | "paper" | "scissors" | null;
+export type RockPaperScissor = "rock" | "paper" | "scissors" | "none" | null;
