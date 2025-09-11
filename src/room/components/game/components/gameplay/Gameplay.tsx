@@ -1,21 +1,23 @@
 import Box from "@mui/material/Box";
 import PlayerDecision from "./components/PlayerDecision";
 import RockPaperScissorsToggle from "./components/RockPaperScissorsToggles";
-import { useCallback, useState } from "react";
-import type { RockPaperScissor } from "../../../../../types";
+import { useCallback, useState, useContext, useEffect } from "react";
+import type { RockPaperScissor, GameStateType } from "../../../../../types";
 import Countdown from "./components/Countdown";
 import { Stack } from "@mui/material";
+import { gameSocket, socket } from "../../../../../socketio/socket";
+import { UserContext } from "../../../../../Context";
+import CombatLog from "./components/CombatLog";
 type GameplayProps = {
   gameName: string;
   inGame: boolean;
-  gameStatus: string;
-  display: boolean;
+  initialGameState: GameStateType;
 };
-
-const Gameplay = ({ gameName, inGame, gameStatus, display }: GameplayProps) => {
-  const [selected, setSelected] = useState<RockPaperScissor>(null);
-
+const Gameplay = ({ gameName, inGame, initialGameState }: GameplayProps) => {
+  const user = useContext(UserContext);
+  const [selected, setSelected] = useState<RockPaperScissor>("none");
   const [showCountdown, setShowCountdown] = useState<boolean>(true);
+  const [gameState, setGameState] = useState(initialGameState);
 
   const handleSetSelected = useCallback((value: RockPaperScissor) => {
     setSelected(value);
@@ -23,9 +25,21 @@ const Gameplay = ({ gameName, inGame, gameStatus, display }: GameplayProps) => {
 
   const handleEndRound = useCallback(() => {
     setShowCountdown(false);
-    console.log("end round", selected);
-    // Emit and register the results and start the next round
+    gameSocket.emit("endRound", gameName, selected, user, (response) => {
+      if (response.status === "ok") {
+        // Emit and register the results and start the next round
+        console.log("round ended! :)");
+      }
+    });
   }, [selected]);
+
+  useEffect(() => {
+    socket.on("roundEnded", handleEndRound);
+
+    return () => {
+      socket.off("roundEnded", handleEndRound);
+    };
+  }, [handleEndRound]);
 
   return (
     <Box
@@ -36,7 +50,8 @@ const Gameplay = ({ gameName, inGame, gameStatus, display }: GameplayProps) => {
       }}
       gap={5}
     >
-      {showCountdown && gameStatus === "playing" && (
+      <CombatLog log={gameState.combatLog} />
+      {showCountdown && gameState.status === "playing" && (
         <Countdown handleEndRound={handleEndRound} />
       )}
       <Stack direction="row">
@@ -45,7 +60,7 @@ const Gameplay = ({ gameName, inGame, gameStatus, display }: GameplayProps) => {
         <PlayerDecision />
       </Stack>
       <RockPaperScissorsToggle
-        display={display}
+        display={inGame && gameState.status === "playing"}
         selected={selected}
         handleSetSelected={handleSetSelected}
       />

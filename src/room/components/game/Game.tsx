@@ -6,7 +6,6 @@ import { gamesSocket, socket } from "../../../socketio/socket";
 import { useEffect, useState, useCallback, useContext } from "react";
 import { UserContext } from "../../../Context";
 import JoinOrLeaveButton from "./components/joinOrLeaveGameButton/JoinOrLeaveGameButton";
-import CombatLog from "./components/CombatLog";
 import initialGame from "./store";
 import Controls from "./components/controls/Controls";
 import { handleResetGame } from "./gameSocketHandlers";
@@ -108,13 +107,10 @@ const Game = ({ gameName }: GameProps) => {
       >
         <Players players={game.players} winner={game.state.winner} />
       </Stack>
-      {/*TODO move combatlog into gameplay */}
-      <CombatLog log={game.state.combatLog} />
       <Gameplay
         gameName={gameName}
         inGame={inGame}
-        gameStatus={game.state.status}
-        display={inGame && game.state.status === "playing"}
+        initialGameState={game.state}
       />
       <Controls
         gameName={gameName}
