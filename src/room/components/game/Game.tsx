@@ -107,11 +107,13 @@ const Game = ({ gameName }: GameProps) => {
       >
         <Players players={game.players} winner={game.state.winner} />
       </Stack>
-      <Gameplay
-        gameName={gameName}
-        inGame={inGame}
-        initialGameState={game.state}
-      />
+      {game.state.status === "playing" && (
+        <Gameplay
+          gameName={gameName}
+          inGame={inGame}
+          initialGameState={game.state}
+        />
+      )}
       <Controls
         gameName={gameName}
         inGame={inGame}

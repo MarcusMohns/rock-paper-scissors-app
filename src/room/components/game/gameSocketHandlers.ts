@@ -35,3 +35,24 @@ export const handleResetGame = (gameName: string) => {
     }
   });
 };
+
+export const handleRegisterMove = (
+  gameName: string,
+  selected: string | null,
+  user: UserType
+) => {
+  gamesSocket.emit(
+    "registerMove",
+    gameName,
+    selected,
+    user,
+    (response: SetSocketDataResponse) => {
+      if (response.status === "ok") {
+        console.log("Move registered! :)");
+      } else {
+        console.log("move was not registered ");
+        console.error(response.status);
+      }
+    }
+  );
+};

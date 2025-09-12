@@ -5,9 +5,10 @@ import { useCallback, useState, useContext, useEffect } from "react";
 import type { RockPaperScissor, GameStateType } from "../../../../../types";
 import Countdown from "./components/Countdown";
 import { Stack } from "@mui/material";
-import { gameSocket, socket } from "../../../../../socketio/socket";
+import { socket } from "../../../../../socketio/socket";
 import { UserContext } from "../../../../../Context";
 import CombatLog from "./components/CombatLog";
+import { handleRegisterMove } from "../../gameSocketHandlers";
 type GameplayProps = {
   gameName: string;
   inGame: boolean;
@@ -23,23 +24,23 @@ const Gameplay = ({ gameName, inGame, initialGameState }: GameplayProps) => {
     setSelected(value);
   }, []);
 
+  const handleSetGameState = useCallback((gameState: GameStateType) => {
+    console.log(gameState, "gamestate");
+    setGameState(gameState);
+  }, []);
+
   const handleEndRound = useCallback(() => {
     setShowCountdown(false);
-    gameSocket.emit("endRound", gameName, selected, user, (response) => {
-      if (response.status === "ok") {
-        // Emit and register the results and start the next round
-        console.log("round ended! :)");
-      }
-    });
-  }, [selected]);
+    handleRegisterMove(gameName, selected, user);
+  }, [gameName, selected, user]);
 
   useEffect(() => {
-    socket.on("roundEnded", handleEndRound);
+    socket.on("roundEnded", handleSetGameState);
 
     return () => {
-      socket.off("roundEnded", handleEndRound);
+      socket.off("roundEnded", handleSetGameState);
     };
-  }, [handleEndRound]);
+  }, [handleSetGameState]);
 
   return (
     <Box
@@ -51,16 +52,14 @@ const Gameplay = ({ gameName, inGame, initialGameState }: GameplayProps) => {
       gap={5}
     >
       <CombatLog log={gameState.combatLog} />
-      {showCountdown && gameState.status === "playing" && (
-        <Countdown handleEndRound={handleEndRound} />
-      )}
+      {showCountdown && <Countdown handleEndRound={handleEndRound} />}
       <Stack direction="row">
         <PlayerDecision />
         <Box>Result</Box>
         <PlayerDecision />
       </Stack>
       <RockPaperScissorsToggle
-        display={inGame && gameState.status === "playing"}
+        display={inGame}
         selected={selected}
         handleSetSelected={handleSetSelected}
       />
