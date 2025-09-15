@@ -87,7 +87,7 @@ export type SetSocketDataResponse = {
 export type GameStateType = {
   winner: UserType | "draw" | null;
   status: StatusType;
-  round: number;
+  roundNum: number;
   rounds: RoundType[];
   combatLog: [];
 };
