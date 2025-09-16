@@ -36,13 +36,13 @@ export const handleResetGame = (gameName: string) => {
   });
 };
 
-export const handleRegisterMove = (
+export const handleSubmitChoice = (
   gameName: string,
   selected: string | null,
   user: UserType
 ) => {
   gamesSocket.emit(
-    "registerMove",
+    "submitChoice",
     gameName,
     selected,
     user,

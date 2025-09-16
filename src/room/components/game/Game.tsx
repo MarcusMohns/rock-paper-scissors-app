@@ -112,6 +112,7 @@ const Game = ({ gameName }: GameProps) => {
           gameName={gameName}
           inGame={inGame}
           initialGameState={game.state}
+          players={game.players}
         />
       )}
       <Controls

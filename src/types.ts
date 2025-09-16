@@ -28,6 +28,10 @@ export type RoomResponseType = {
   status: string;
 };
 
+export type ChoiceSubmittedResponseType = {
+  status: "ok" | "error";
+  updatedRounds: RoundType[];
+};
 export type ResponseType = {
   status: string;
 };
@@ -52,7 +56,7 @@ export type PlayersResponseType = {
   status: string;
 };
 
-export type GameStateResponseType = {
+export type GameDataResponseType = {
   status: string;
   game: {
     name: string;
@@ -63,11 +67,18 @@ export type GameStateResponseType = {
     state: {
       winner: UserType | "draw" | null;
       status: StatusType;
+      roundNum: number;
       rounds: RoundType[];
-      combatLog: [];
+      combatLog: string[];
     };
   };
 };
+
+export type GameStateResponseType = {
+  status: string;
+  gameState: GameStateType | null;
+};
+
 export type StatusType = "waiting" | "playing" | "finished";
 
 export type GameType = {
@@ -89,7 +100,7 @@ export type GameStateType = {
   status: StatusType;
   roundNum: number;
   rounds: RoundType[];
-  combatLog: [];
+  combatLog: string[];
 };
 
 export type RoundType = {

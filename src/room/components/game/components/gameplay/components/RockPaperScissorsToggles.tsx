@@ -3,20 +3,17 @@ import ToggleButtonGroup from "@mui/material/ToggleButtonGroup";
 import CheckIcon from "@mui/icons-material/Check";
 import { Typography, Zoom } from "@mui/material";
 import Box from "@mui/material/Box";
-import type { RockPaperScissor, UserType } from "../../../../../../types";
-import { handleRegisterMove } from "../../../gameSocketHandlers";
+import type { RockPaperScissor } from "../../../../../../types";
 import { useState } from "react";
 
 type RockPaperScissorsToggleProps = {
   display: boolean;
-  gameName: string;
-  user: UserType;
+  handleSubmitChoice: (selected: string | null) => void;
 };
 
 const RockPaperScissorsToggle = ({
-  gameName,
   display,
-  user,
+  handleSubmitChoice,
 }: RockPaperScissorsToggleProps) => {
   const [selected, setSelected] = useState<RockPaperScissor>("none");
 
@@ -24,8 +21,8 @@ const RockPaperScissorsToggle = ({
     event: React.MouseEvent<HTMLElement>,
     rockPaperOrScissor: RockPaperScissor
   ) => {
-    handleRegisterMove(gameName, selected, user);
     setSelected(rockPaperOrScissor);
+    handleSubmitChoice(rockPaperOrScissor);
   };
 
   const StyledCheckIcon = () => (
