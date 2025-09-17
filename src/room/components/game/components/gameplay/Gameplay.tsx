@@ -34,12 +34,19 @@ const Gameplay = ({
     setGameState(gameState);
   }, []);
 
+  const handleGameOver = (state: GameStateType) => {
+    setShowCountdown(false);
+    console.log("GAME OVER!! =) hehe");
+    // setGameState((prevGameState) => ({ ...prevGameState, winner: "draw" }));
+    return;
+  };
+
   const handleUpdateChoices = useCallback((rounds: RoundType[]) => {
     setGameState((prevGameState) => ({ ...prevGameState, rounds: rounds }));
   }, []);
 
-  const hideCountdown = useCallback(() => {
-    setShowCountdown(false);
+  const handleSetShowCountdown = useCallback((bool: boolean) => {
+    setShowCountdown(bool);
   }, []);
 
   const handleEndRound = useCallback(() => {
@@ -47,10 +54,17 @@ const Gameplay = ({
       gameName,
       players,
       gameState,
-      hideCountdown,
+      handleSetShowCountdown,
       handleSetGameState,
+      handleGameOver,
     });
-  }, [gameName, players, gameState, hideCountdown, handleSetGameState]);
+  }, [
+    gameName,
+    players,
+    gameState,
+    handleSetShowCountdown,
+    handleSetGameState,
+  ]);
 
   const handleSubmitChoice = useCallback(
     (selected: string | null) => {
@@ -67,10 +81,8 @@ const Gameplay = ({
   );
 
   useEffect(() => {
-    gamesSocket.on("roundEnded", handleSetGameState);
     gamesSocket.on("choiceSubmitted", handleUpdateChoices);
     return () => {
-      gamesSocket.off("roundEnded", handleSetGameState);
       gamesSocket.off("choiceSubmitted", handleUpdateChoices);
     };
   }, [handleSetGameState, handleUpdateChoices]);

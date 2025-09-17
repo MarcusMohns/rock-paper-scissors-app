@@ -35,23 +35,25 @@ interface endRoundProps {
   gameName: string;
   players: PlayersType;
   gameState: GameStateType;
-  hideCountdown: () => void;
+  handleSetShowCountdown: (bool: boolean) => void;
   handleSetGameState: (gameState: GameStateType) => void;
+  handleGameOver: (state: GameStateType) => void;
 }
 
 export const endRound = ({
   gameName,
   players,
   gameState,
-  hideCountdown,
+  handleSetShowCountdown,
   handleSetGameState,
+  handleGameOver,
 }: endRoundProps) => {
-  hideCountdown();
+  handleSetShowCountdown(false);
   const round = gameState.rounds[gameState.roundNum - 1];
   const winner = getWinnerOfRound(round, players);
   if (!round || !winner || winner === "error") return "error";
-
   const updatedGameState = { ...gameState };
+
   // Update this round winner
   updatedGameState.rounds[gameState.roundNum - 1].winner = winner;
   // Update combat log
@@ -63,7 +65,12 @@ export const endRound = ({
     } - ${winner === "draw" ? "Draw" : `${winner.name} won!`}`,
   ];
   // Update round number
-  updatedGameState.roundNum = gameState.roundNum + 1;
+
+  if (gameState.roundNum === gameState.rounds.length) {
+    updatedGameState.status = "finished";
+  } else {
+    updatedGameState.roundNum = gameState.roundNum + 1;
+  }
 
   gamesSocket.emit(
     "endRound",
@@ -71,8 +78,12 @@ export const endRound = ({
     updatedGameState,
     (response: GameStateResponseType) => {
       if (response.status === "ok" && response.gameState) {
-        console.log(response);
         handleSetGameState(response.gameState);
+        if (response.gameState.status === "finished") {
+          handleGameOver(response.gameState);
+        } else {
+          handleSetShowCountdown(true);
+        }
       } else {
         // todo error handling
         console.log("errror ending round endRound");
