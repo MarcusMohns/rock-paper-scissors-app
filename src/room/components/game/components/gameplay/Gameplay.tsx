@@ -6,15 +6,13 @@ import type {
   GameStateType,
   RoundType,
   PlayersType,
-  ChoiceSubmittedResponseType,
-  GameStateResponseType,
 } from "../../../../../types";
 import Countdown from "./components/Countdown";
 import { Stack } from "@mui/material";
 import { gamesSocket } from "../../../../../socketio/socket";
 import { UserContext } from "../../../../../Context";
 import CombatLog from "./components/CombatLog";
-import { getWinnerOfRound } from "./gameLogic";
+import { endRound, submitChoice } from "./gameLogic";
 
 type GameplayProps = {
   gameName: string;
@@ -33,74 +31,40 @@ const Gameplay = ({
   const [gameState, setGameState] = useState(initialGameState);
 
   const handleSetGameState = useCallback((gameState: GameStateType) => {
-    console.log("Setting game state");
     setGameState(gameState);
   }, []);
-
-  const handleEndRound = useCallback(() => {
-    setShowCountdown(false);
-    const round = gameState.rounds[gameState.roundNum - 1];
-    const winner = getWinnerOfRound(round, players);
-    if (!round || !winner || winner === "error") return "error";
-
-    const updatedGameState = { ...gameState };
-    // Update this round winner
-    updatedGameState.rounds[gameState.roundNum - 1].winner = winner;
-    // Update combat log
-    updatedGameState.combatLog = [
-      ...gameState.combatLog,
-      // TODO Make cooler probably
-      `Round ${gameState.roundNum}: ${round.player1Choice} vs ${
-        round.player2Choice
-      } - ${winner === "draw" ? "Draw" : `${winner.name} won!`}`,
-    ];
-    // Update round number
-    updatedGameState.roundNum = gameState.roundNum + 1;
-
-    gamesSocket.emit(
-      "endRound",
-      gameName,
-      updatedGameState,
-      (response: GameStateResponseType) => {
-        if (response.status === "ok" && response.gameState) {
-          console.log(response);
-          setGameState(response.gameState);
-        } else {
-          // todo error handling
-          console.log("errror ending round endRound");
-        }
-      }
-    );
-  }, [gameName, players, gameState]);
-
-  const handleSubmitChoice = (selected: string | null) => {
-    const localRoundsState =
-      gameState.rounds[gameState.roundNum - 1].player1Choice ||
-      gameState.rounds[gameState.roundNum - 1].player2Choice
-        ? gameState.rounds
-        : null;
-    gamesSocket.emit(
-      "submitChoice",
-      gameName,
-      selected,
-      localRoundsState,
-      user,
-      (response: ChoiceSubmittedResponseType) => {
-        if (response.status === "ok") {
-          setGameState((prevGameState) => ({
-            ...prevGameState,
-            rounds: response.updatedRounds,
-          }));
-        } else {
-          console.error(response.status);
-        }
-      }
-    );
-  };
 
   const handleUpdateChoices = useCallback((rounds: RoundType[]) => {
     setGameState((prevGameState) => ({ ...prevGameState, rounds: rounds }));
   }, []);
+
+  const hideCountdown = useCallback(() => {
+    setShowCountdown(false);
+  }, []);
+
+  const handleEndRound = useCallback(() => {
+    endRound({
+      gameName,
+      players,
+      gameState,
+      hideCountdown,
+      handleSetGameState,
+    });
+  }, [gameName, players, gameState, hideCountdown, handleSetGameState]);
+
+  const handleSubmitChoice = useCallback(
+    (selected: string | null) => {
+      // TODO error handling if selected is null
+      submitChoice({
+        gameState,
+        gameName,
+        selected,
+        user,
+        handleSetGameState,
+      });
+    },
+    [gameState, gameName, user, handleSetGameState]
+  );
 
   useEffect(() => {
     gamesSocket.on("roundEnded", handleSetGameState);

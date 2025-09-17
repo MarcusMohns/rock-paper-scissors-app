@@ -1,4 +1,12 @@
-import type { RoundType, PlayersType } from "../../../../../types";
+import type {
+  RoundType,
+  PlayersType,
+  GameStateType,
+  GameStateResponseType,
+  ChoiceSubmittedResponseType,
+  UserType,
+} from "../../../../../types";
+import { gamesSocket } from "../../../../../socketio/socket";
 export const getWinnerOfRound = (round: RoundType, players: PlayersType) => {
   const player1Choice = round.player1Choice;
   const player2Choice = round.player2Choice;
@@ -20,4 +28,94 @@ export const getWinnerOfRound = (round: RoundType, players: PlayersType) => {
   } else {
     return players.player2;
   }
+};
+
+// End round
+interface endRoundProps {
+  gameName: string;
+  players: PlayersType;
+  gameState: GameStateType;
+  hideCountdown: () => void;
+  handleSetGameState: (gameState: GameStateType) => void;
+}
+
+export const endRound = ({
+  gameName,
+  players,
+  gameState,
+  hideCountdown,
+  handleSetGameState,
+}: endRoundProps) => {
+  hideCountdown();
+  const round = gameState.rounds[gameState.roundNum - 1];
+  const winner = getWinnerOfRound(round, players);
+  if (!round || !winner || winner === "error") return "error";
+
+  const updatedGameState = { ...gameState };
+  // Update this round winner
+  updatedGameState.rounds[gameState.roundNum - 1].winner = winner;
+  // Update combat log
+  updatedGameState.combatLog = [
+    ...gameState.combatLog,
+    // TODO Make cooler probably
+    `Round ${gameState.roundNum}: ${round.player1Choice} vs ${
+      round.player2Choice
+    } - ${winner === "draw" ? "Draw" : `${winner.name} won!`}`,
+  ];
+  // Update round number
+  updatedGameState.roundNum = gameState.roundNum + 1;
+
+  gamesSocket.emit(
+    "endRound",
+    gameName,
+    updatedGameState,
+    (response: GameStateResponseType) => {
+      if (response.status === "ok" && response.gameState) {
+        console.log(response);
+        handleSetGameState(response.gameState);
+      } else {
+        // todo error handling
+        console.log("errror ending round endRound");
+      }
+    }
+  );
+};
+
+interface submitChoiceProps {
+  gameState: GameStateType;
+  gameName: string;
+  selected: string | null;
+  user: UserType;
+  handleSetGameState: (gameState: GameStateType) => void;
+}
+
+export const submitChoice = ({
+  gameState,
+  gameName,
+  selected,
+  user,
+  handleSetGameState,
+}: submitChoiceProps) => {
+  const localRoundsState =
+    gameState.rounds[gameState.roundNum - 1].player1Choice ||
+    gameState.rounds[gameState.roundNum - 1].player2Choice
+      ? gameState.rounds
+      : null;
+  gamesSocket.emit(
+    "submitChoice",
+    gameName,
+    selected,
+    localRoundsState,
+    user,
+    (response: ChoiceSubmittedResponseType) => {
+      if (response.status === "ok") {
+        handleSetGameState({
+          ...gameState,
+          rounds: response.updatedRounds,
+        });
+      } else {
+        console.error(response.status);
+      }
+    }
+  );
 };
