@@ -2,6 +2,7 @@ import { Typography } from "@mui/material";
 import Box from "@mui/material/Box";
 import LinearProgress from "@mui/material/LinearProgress";
 import { useEffect, useState } from "react";
+import Zoom from "@mui/material/Zoom";
 
 const Countdown = ({ handleEndRound }: { handleEndRound: () => void }) => {
   const TIMEOUT_SECONDS = 5;
@@ -57,14 +58,16 @@ const Countdown = ({ handleEndRound }: { handleEndRound: () => void }) => {
   }, [handleEndRound]);
 
   return (
-    <Box sx={{ width: "100%" }}>
-      <Box sx={{ m: 2 }}>
-        <Typography variant="h4" key={word}>
-          {word}
-        </Typography>
+    <Zoom in>
+      <Box sx={{ width: "100%" }}>
+        <Box sx={{ m: 2 }}>
+          <Typography variant="h4" key={word}>
+            {word}
+          </Typography>
+        </Box>
+        <LinearProgress variant="determinate" value={progress} />
       </Box>
-      <LinearProgress variant="determinate" value={progress} />
-    </Box>
+    </Zoom>
   );
 };
 
