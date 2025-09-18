@@ -1,6 +1,11 @@
 import Box from "@mui/material/Box";
 import Stack from "@mui/material/Stack";
-import type { GameType, PlayersResponseType } from "../../../types";
+import type {
+  GameType,
+  PlayersResponseType,
+  UserType,
+  GameStateType,
+} from "../../../types";
 import Players from "./components/Players";
 import { gamesSocket, socket } from "../../../socketio/socket";
 import { useEffect, useState, useCallback, useContext } from "react";
@@ -18,15 +23,7 @@ type GameProps = {
 const Game = ({ gameName }: GameProps) => {
   const user = useContext(UserContext);
   const [game, setGame] = useState({ ...initialGame(3) });
-
-  const inGame =
-    // check if user is in the game
-    (game.players.player1
-      ? game.players.player1 && game.players.player1.id === user.id
-      : false) ||
-    (game.players.player2
-      ? game.players.player2 && game.players.player2.id === user.id
-      : false);
+  const [inGame, setInGame] = useState(false);
 
   const updatePlayers = useCallback(() => {
     gamesSocket.emit(
@@ -49,6 +46,16 @@ const Game = ({ gameName }: GameProps) => {
     setGame(game);
   }, []);
 
+  const handleUpdateGameState = useCallback(
+    (winner: UserType, gameState: GameStateType) => {
+      setGame((prevGame) => ({
+        ...prevGame,
+        state: { ...gameState, winner },
+      }));
+    },
+    []
+  );
+
   const handleGameLeft = useCallback(() => {
     handleResetGame(gameName);
   }, [gameName]);
@@ -62,6 +69,17 @@ const Game = ({ gameName }: GameProps) => {
     gamesSocket.emit("connected", user);
     updatePlayers();
   }, [user, updatePlayers]);
+
+  useEffect(() => {
+    setInGame(
+      (game.players.player1
+        ? game.players.player1 && game.players.player1.id === user.id
+        : false) ||
+        (game.players.player2
+          ? game.players.player2 && game.players.player2.id === user.id
+          : false)
+    );
+  }, [game, user]);
 
   useEffect(() => {
     // Updates state whenever a user joins/leaves
@@ -113,6 +131,7 @@ const Game = ({ gameName }: GameProps) => {
           inGame={inGame}
           initialGameState={game.state}
           players={game.players}
+          handleUpdateGameState={handleUpdateGameState}
         />
       )}
       <Controls
