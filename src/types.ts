@@ -107,7 +107,7 @@ export type GameStateType = {
 export type RoundType = {
   player1Choice: RockPaperScissor;
   player2Choice: RockPaperScissor;
-  winner: UserType | "draw" | null;
+  winner: UserType | null;
 };
 
-export type RockPaperScissor = "rock" | "paper" | "scissors" | "none" | null;
+export type RockPaperScissor = "rock" | "paper" | "scissors" | "none";
