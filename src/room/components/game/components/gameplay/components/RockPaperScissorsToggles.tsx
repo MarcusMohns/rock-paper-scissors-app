@@ -4,16 +4,18 @@ import CheckIcon from "@mui/icons-material/Check";
 import { Typography, Zoom } from "@mui/material";
 import Box from "@mui/material/Box";
 import type { RockPaperScissor } from "../../../../../../types";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 type RockPaperScissorsToggleProps = {
   display: boolean;
   handleSubmitChoice: (selected: string | null) => void;
+  combatLog: string[];
 };
 
 const RockPaperScissorsToggle = ({
   display,
   handleSubmitChoice,
+  combatLog,
 }: RockPaperScissorsToggleProps) => {
   const [selected, setSelected] = useState<RockPaperScissor>("none");
 
@@ -24,6 +26,11 @@ const RockPaperScissorsToggle = ({
     setSelected(rockPaperOrScissor);
     handleSubmitChoice(rockPaperOrScissor);
   };
+
+  useEffect(() => {
+    // Every time combat log gets reset (there is a new round), reset selected
+    setSelected("none");
+  }, [combatLog]);
 
   const StyledCheckIcon = () => (
     <Zoom in>
@@ -44,6 +51,7 @@ const RockPaperScissorsToggle = ({
       value={value}
       aria-label={value}
       size="large"
+      disabled={selected !== "none"}
       sx={{
         flexDirection: "column",
         px: 4,
