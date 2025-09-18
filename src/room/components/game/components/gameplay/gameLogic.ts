@@ -54,22 +54,28 @@ export const endRound = ({
   if (!round || !winner || winner === "error") return "error";
   const updatedGameState = { ...gameState };
 
-  // Update this round winner
-  updatedGameState.rounds[gameState.currRound - 1].winner = winner;
-  // Update combat log
-  updatedGameState.combatLog = [
-    ...gameState.combatLog,
-    // TODO Make cooler probably
-    `Round ${gameState.currRound}: ${round.player1Choice} vs ${
-      round.player2Choice
-    } - ${winner === "draw" ? "Draw" : `${winner.name} won!`}`,
-  ];
-  // Update round number
-
-  if (gameState.currRound === gameState.rounds.length) {
-    updatedGameState.status = "finished";
+  if (winner === "draw") {
+    // Uppdate combatlog only, do not progress to next round.
+    updatedGameState.combatLog = [
+      ...gameState.combatLog,
+      `Round ${gameState.currRound}: ${round.player1Choice} vs ${round.player2Choice} - Draw`,
+    ];
   } else {
-    updatedGameState.currRound = gameState.currRound + 1;
+    updatedGameState.rounds[gameState.currRound - 1].winner = winner;
+    updatedGameState.combatLog = [
+      ...gameState.combatLog,
+      // TODO Make cooler probably
+      `Round ${gameState.currRound}: ${round.player1Choice} vs ${
+        round.player2Choice
+      } - ${`${winner.name} won!`}`,
+    ];
+    if (gameState.currRound === gameState.rounds.length) {
+      // If last round, end game
+      updatedGameState.status = "finished";
+    } else {
+      // Otherwise progress to next round
+      updatedGameState.currRound = gameState.currRound + 1;
+    }
   }
 
   gamesSocket.emit(
