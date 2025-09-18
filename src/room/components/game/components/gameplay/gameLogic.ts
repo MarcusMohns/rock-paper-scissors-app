@@ -49,27 +49,27 @@ export const endRound = ({
   handleGameOver,
 }: endRoundProps) => {
   handleSetShowCountdown(false);
-  const round = gameState.rounds[gameState.roundNum - 1];
+  const round = gameState.rounds[gameState.currRound - 1];
   const winner = getWinnerOfRound(round, players);
   if (!round || !winner || winner === "error") return "error";
   const updatedGameState = { ...gameState };
 
   // Update this round winner
-  updatedGameState.rounds[gameState.roundNum - 1].winner = winner;
+  updatedGameState.rounds[gameState.currRound - 1].winner = winner;
   // Update combat log
   updatedGameState.combatLog = [
     ...gameState.combatLog,
     // TODO Make cooler probably
-    `Round ${gameState.roundNum}: ${round.player1Choice} vs ${
+    `Round ${gameState.currRound}: ${round.player1Choice} vs ${
       round.player2Choice
     } - ${winner === "draw" ? "Draw" : `${winner.name} won!`}`,
   ];
   // Update round number
 
-  if (gameState.roundNum === gameState.rounds.length) {
+  if (gameState.currRound === gameState.rounds.length) {
     updatedGameState.status = "finished";
   } else {
-    updatedGameState.roundNum = gameState.roundNum + 1;
+    updatedGameState.currRound = gameState.currRound + 1;
   }
 
   gamesSocket.emit(
@@ -108,8 +108,8 @@ export const submitChoice = ({
   handleSetGameState,
 }: submitChoiceProps) => {
   const localRoundsState =
-    gameState.rounds[gameState.roundNum - 1].player1Choice ||
-    gameState.rounds[gameState.roundNum - 1].player2Choice
+    gameState.rounds[gameState.currRound - 1].player1Choice ||
+    gameState.rounds[gameState.currRound - 1].player2Choice
       ? gameState.rounds
       : null;
   gamesSocket.emit(

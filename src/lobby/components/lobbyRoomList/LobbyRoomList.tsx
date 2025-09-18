@@ -1,4 +1,4 @@
-import type { RoomsType } from "../../../types";
+import type { RoomType } from "../../../types";
 import Box from "@mui/material/Box";
 import Typography from "@mui/material/Typography";
 import Stack from "@mui/material/Stack";
@@ -7,7 +7,12 @@ import Zoom from "@mui/material/Zoom";
 import { TransitionGroup } from "react-transition-group";
 import CreateRoomBtnDialog from "./CreateRoomBtnDialog";
 
-const LobbyRoomList = ({ handleSetInRoom, rooms }: RoomsType) => {
+type LobbyRoomListProps = {
+  handleSetInRoom: (room: string) => void;
+  rooms: RoomType[];
+};
+
+const LobbyRoomList = ({ handleSetInRoom, rooms }: LobbyRoomListProps) => {
   return (
     <Box
       className="rooms"

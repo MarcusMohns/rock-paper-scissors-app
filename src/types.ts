@@ -36,11 +36,6 @@ export type ResponseType = {
   status: string;
 };
 
-export type RoomsType = {
-  handleSetInRoom: (roomName: string) => void;
-  rooms: RoomType[];
-};
-
 export type ErrorType = {
   status: boolean;
   message: string;
@@ -67,7 +62,7 @@ export type GameDataResponseType = {
     state: {
       winner: UserType | "draw" | null;
       status: StatusType;
-      roundNum: number;
+      currRound: number;
       rounds: RoundType[];
       combatLog: string[];
     };
@@ -83,11 +78,17 @@ export type StatusType = "waiting" | "playing" | "finished";
 
 export type GameType = {
   name: string;
+  totalRounds: number;
   players: {
     player1: UserType | null;
     player2: UserType | null;
   };
   state: GameStateType;
+};
+
+export type GameOptionsType = {
+  // name: string;
+  totalRounds: number;
 };
 
 export type SetSocketDataResponse = {
@@ -98,7 +99,7 @@ export type SetSocketDataResponse = {
 export type GameStateType = {
   winner: UserType | "draw" | null;
   status: StatusType;
-  roundNum: number;
+  currRound: number;
   rounds: RoundType[];
   combatLog: string[];
 };
