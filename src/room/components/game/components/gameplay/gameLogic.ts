@@ -30,6 +30,34 @@ export const getWinnerOfRound = (round: RoundType, players: PlayersType) => {
   }
 };
 
+const getWinnerOfGame = (gameState: GameStateType, players: PlayersType) => {
+  console.log("hw?");
+  let player1Score = 0;
+  let player2Score = 0;
+  gameState.rounds.forEach((round) => {
+    if (!round.winner || !players || !players.player1 || !players.player2)
+      return;
+    if (round.winner.id === players.player1.id) {
+      player1Score += 1;
+    } else if (round.winner === players.player2) {
+      player2Score += 1;
+    }
+  });
+
+  console.log(player1Score, player2Score);
+
+  if (player1Score / gameState.rounds.length > 0.5) {
+    // If player1 has won more than 50% of the rounds
+    return players.player1;
+  } else if (player2Score / gameState.rounds.length > 0.5) {
+    return players.player2;
+  } else if (player1Score === player2Score) {
+    return "draw";
+  } else {
+    return null;
+  }
+};
+
 // End round
 interface endRoundProps {
   gameName: string;
@@ -69,8 +97,10 @@ export const endRound = ({
         round.player2Choice
       } - ${`${winner.name} won!`}`,
     ];
-    if (gameState.currRound === gameState.rounds.length) {
-      // If last round, end game
+    const gameWinner = getWinnerOfGame(updatedGameState, players);
+    if (gameState.currRound === gameState.rounds.length || gameWinner) {
+      // If last round, or game has a winner - end game
+      updatedGameState.winner = gameWinner;
       updatedGameState.status = "finished";
     } else {
       // Otherwise progress to next round
