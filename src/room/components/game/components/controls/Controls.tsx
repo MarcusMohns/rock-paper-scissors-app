@@ -2,6 +2,7 @@ import ActionButtons from "./components/ActionButtons";
 import StartGameButton from "./components/startGameButton/StartGameButton";
 import Stack from "@mui/material/Stack";
 import type { StatusType } from "../../../../../types";
+import { memo } from "react";
 
 type ControlsProps = {
   inGame: boolean;
@@ -33,4 +34,4 @@ const Controls = ({ gameName, inGame, gameStatus }: ControlsProps) => {
   );
 };
 
-export default Controls;
+export default memo(Controls);

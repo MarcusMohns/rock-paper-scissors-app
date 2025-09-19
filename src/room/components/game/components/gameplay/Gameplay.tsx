@@ -6,7 +6,6 @@ import type {
   GameStateType,
   RoundType,
   PlayersType,
-  UserType,
 } from "../../../../../types";
 import Countdown from "./components/Countdown";
 import { Stack } from "@mui/material";
@@ -20,41 +19,38 @@ type GameplayProps = {
   gameName: string;
   inGame: boolean;
   players: PlayersType;
-  initialGameState: GameStateType;
-  handleUpdateGameState: (winner: UserType, gameState: GameStateType) => void;
+  gameState: GameStateType;
+  handleSetGameState: (gameState: GameStateType) => void;
 };
 const Gameplay = ({
   gameName,
   inGame,
   players,
-  initialGameState,
-  handleUpdateGameState,
+  gameState,
+  handleSetGameState,
 }: GameplayProps) => {
   const user = useContext(UserContext);
   const [showCountdown, setShowCountdown] = useState<boolean>(true);
-  const [gameState, setGameState] = useState(initialGameState);
-  // TODO Remove this and just use the state in game
-
-  const handleSetGameState = useCallback((gameState: GameStateType) => {
-    setGameState(gameState);
-  }, []);
 
   const handleGameOver = useCallback(
     (state: GameStateType) => {
       setShowCountdown(false);
       const winner = getWinner(state.rounds, players);
       if (winner) {
-        handleUpdateGameState(winner, gameState);
+        handleSetGameState({ ...gameState, winner: winner });
       } else {
         console.log("error determining winner");
       }
     },
-    [players, gameState, handleUpdateGameState]
+    [players, gameState, handleSetGameState]
   );
 
-  const handleUpdateChoices = useCallback((rounds: RoundType[]) => {
-    setGameState((prevGameState) => ({ ...prevGameState, rounds: rounds }));
-  }, []);
+  const handleUpdateChoices = useCallback(
+    (rounds: RoundType[]) => {
+      handleSetGameState({ ...gameState, rounds: rounds });
+    },
+    [gameState, handleSetGameState]
+  );
 
   const handleSetShowCountdown = useCallback((bool: boolean) => {
     setShowCountdown(bool);

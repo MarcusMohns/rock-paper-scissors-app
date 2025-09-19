@@ -1,5 +1,6 @@
 import JoinGameButton from "./components/JoinGameButton";
 import LeaveGameButton from "./components/LeaveGameButton";
+import { memo } from "react";
 interface props {
   gameName: string;
   inGame: boolean;
@@ -18,4 +19,4 @@ const JoinOrLeaveButton = ({ gameName, inGame, gameStatus }: props) => {
     );
 };
 
-export default JoinOrLeaveButton;
+export default memo(JoinOrLeaveButton);

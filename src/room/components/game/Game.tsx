@@ -1,9 +1,7 @@
 import Box from "@mui/material/Box";
-import Stack from "@mui/material/Stack";
 import type {
   GameType,
   PlayersResponseType,
-  UserType,
   GameStateType,
 } from "../../../types";
 import Players from "./components/Players";
@@ -46,15 +44,12 @@ const Game = ({ gameName }: GameProps) => {
     setGame(game);
   }, []);
 
-  const handleUpdateGameState = useCallback(
-    (winner: UserType, gameState: GameStateType) => {
-      setGame((prevGame) => ({
-        ...prevGame,
-        state: { ...gameState, winner },
-      }));
-    },
-    []
-  );
+  const handleSetGameState = useCallback((gameState: GameStateType) => {
+    setGame((prevGame) => ({
+      ...prevGame,
+      state: gameState,
+    }));
+  }, []);
 
   const handleGameLeft = useCallback(() => {
     handleResetGame(gameName);
@@ -115,23 +110,14 @@ const Game = ({ gameName }: GameProps) => {
         inGame={inGame}
         gameStatus={game.state.status}
       />
-      <Stack
-        direction="row"
-        sx={{
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
-        }}
-      >
-        <Players players={game.players} winner={game.state.winner} />
-      </Stack>
+      <Players players={game.players} winner={game.state.winner} />
       {game.state.status === "playing" && (
         <Gameplay
           gameName={gameName}
           inGame={inGame}
-          initialGameState={game.state}
           players={game.players}
-          handleUpdateGameState={handleUpdateGameState}
+          gameState={game.state}
+          handleSetGameState={handleSetGameState}
         />
       )}
       <Controls

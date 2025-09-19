@@ -1,6 +1,7 @@
 import Stack from "@mui/material/Stack";
 import Player from "./Player";
 import type { PlayersType, UserType } from "../../../../types";
+import { memo } from "react";
 
 interface PlayersProps {
   players: PlayersType;
@@ -33,4 +34,4 @@ const Players = ({ players, winner }: PlayersProps) => {
   );
 };
 
-export default Players;
+export default memo(Players);
