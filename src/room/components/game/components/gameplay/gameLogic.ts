@@ -98,7 +98,11 @@ export const endRound = ({
       } - ${`${winner.name} won!`}`,
     ];
     const gameWinner = getWinnerOfGame(updatedGameState, players);
-    if (gameState.currRound === gameState.rounds.length || gameWinner) {
+    if (
+      gameState.currRound === gameState.rounds.length ||
+      gameWinner ||
+      gameWinner === "draw"
+    ) {
       // If last round, or game has a winner - end game
       updatedGameState.winner = gameWinner;
       updatedGameState.status = "finished";
