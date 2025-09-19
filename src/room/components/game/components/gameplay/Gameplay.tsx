@@ -11,9 +11,7 @@ import Countdown from "./components/Countdown";
 import { Stack } from "@mui/material";
 import { gamesSocket } from "../../../../../socketio/socket";
 import { UserContext } from "../../../../../Context";
-import CombatLog from "./components/CombatLog";
 import { endRound, submitChoice } from "./gameLogic";
-import { getWinner } from "../../store";
 
 type GameplayProps = {
   gameName: string;
@@ -35,14 +33,9 @@ const Gameplay = ({
   const handleGameOver = useCallback(
     (state: GameStateType) => {
       setShowCountdown(false);
-      const winner = getWinner(state.rounds, players);
-      if (winner) {
-        handleSetGameState({ ...gameState, winner: winner });
-      } else {
-        console.log("error determining winner");
-      }
+      handleSetGameState(state);
     },
-    [players, gameState, handleSetGameState]
+    [handleSetGameState]
   );
 
   const handleUpdateChoices = useCallback(
@@ -105,7 +98,6 @@ const Gameplay = ({
       }}
       gap={5}
     >
-      <CombatLog log={gameState.combatLog} />
       <Box
         sx={{
           minHeight: "50px",
