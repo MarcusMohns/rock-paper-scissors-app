@@ -41,7 +41,15 @@ const CombatLog = ({ log }: { log: string[] }) => {
       >
         <DialogTitle id="combat-log-dialog-title">
           <Box sx={{ display: "flex", justifyContent: "space-between" }}>
-            Combat Log
+            <Typography
+              variant="h6"
+              sx={{
+                display: "flex",
+                alignItems: "center",
+              }}
+            >
+              <SubjectIcon /> Combat Log
+            </Typography>
             <Button onClick={handleClose} color="info">
               x
             </Button>

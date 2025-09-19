@@ -9,6 +9,7 @@ import { useState, useContext } from "react";
 import { Typography } from "@mui/material";
 import { UserContext } from "../../../../../../Context";
 import { handleLoseGame } from "../../../gameSocketHandlers";
+import CloseIcon from "@mui/icons-material/Close";
 type LeaveGameProps = {
   gameName: string;
   inGame: boolean;
@@ -74,6 +75,7 @@ const LeaveGameButton = ({ gameName, inGame, gameStatus }: LeaveGameProps) => {
       <Button
         variant="contained"
         color="primary"
+        endIcon={<CloseIcon />}
         onClick={
           inGame && gameStatus === "playing"
             ? handleClickOpenDialog

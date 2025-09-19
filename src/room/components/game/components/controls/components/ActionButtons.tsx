@@ -40,7 +40,7 @@ const ActionButtons = ({
           <Button
             onClick={() => handleResetGame(gameName)}
             variant="contained"
-            color="secondary"
+            color="warning"
             startIcon={<RestartAltIcon />}
             disabled={gameStatus !== "finished" || inGame === false}
           >
