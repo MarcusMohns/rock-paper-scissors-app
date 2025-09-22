@@ -3,7 +3,6 @@ import Button from "@mui/material/Button";
 import Dialog from "@mui/material/Dialog";
 import DialogActions from "@mui/material/DialogActions";
 import DialogContent from "@mui/material/DialogContent";
-import DialogContentText from "@mui/material/DialogContentText";
 import DialogTitle from "@mui/material/DialogTitle";
 import { List, ListItem, Typography } from "@mui/material";
 import Box from "@mui/material/Box";
@@ -63,33 +62,32 @@ const CombatLog = ({ log }: { log: string[] }) => {
           </Box>
         </DialogTitle>
         <DialogContent>
-          <DialogContentText id="combat-log-dialog-description">
-            {log.length === 0 && (
-              <Typography variant="overline">No records found</Typography>
-            )}
-            <List
-              sx={{
-                width: "100%",
-              }}
-            >
-              {log.map((logItem, index) => (
-                <ListItem
-                  divider
-                  key={` ${logItem + index}`}
-                  sx={{
-                    display: "flex",
-                    width: "100%",
-                    borderRadius: 1,
-                    textAlign: "center",
-                    justidyContent: "center",
-                    bgcolor: "background.paper",
-                  }}
-                >
-                  - {logItem}
-                </ListItem>
-              ))}
-            </List>
-          </DialogContentText>
+          {log.length === 0 && (
+            <Typography variant="overline">No records found</Typography>
+          )}
+          <List
+            sx={{
+              width: "100%",
+            }}
+          >
+            {log.map((logItem, index) => (
+              <ListItem
+                component={"div"}
+                divider
+                key={` ${logItem + index}`}
+                sx={{
+                  display: "flex",
+                  width: "100%",
+                  borderRadius: 1,
+                  textAlign: "center",
+                  justifyContent: "center",
+                  bgcolor: "background.paper",
+                }}
+              >
+                - {logItem}
+              </ListItem>
+            ))}
+          </List>
         </DialogContent>
         <DialogActions>
           <Button onClick={handleClose} color="info" autoFocus>
