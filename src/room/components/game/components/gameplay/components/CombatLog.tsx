@@ -38,6 +38,13 @@ const CombatLog = ({ log }: { log: string[] }) => {
         onClose={handleClose}
         aria-labelledby="combat-log-dialog-title"
         aria-describedby="combat-log-dialog-description"
+        slotProps={{
+          paper: {
+            sx: {
+              bgcolor: "background.default",
+            },
+          },
+        }}
       >
         <DialogTitle id="combat-log-dialog-title">
           <Box sx={{ display: "flex", justifyContent: "space-between" }}>

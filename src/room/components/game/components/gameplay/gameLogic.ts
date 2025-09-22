@@ -122,6 +122,7 @@ export const endRound = ({
         if (response.gameState.status === "finished") {
           handleGameOver(response.gameState);
         } else {
+          // Set show round result = true for 3seconds then handleSetShowCountdown true....
           handleSetShowCountdown(true);
         }
       } else {

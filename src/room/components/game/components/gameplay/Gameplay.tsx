@@ -8,10 +8,10 @@ import type {
   PlayersType,
 } from "../../../../../types";
 import Countdown from "./components/Countdown";
-import { Stack } from "@mui/material";
 import { gamesSocket } from "../../../../../socketio/socket";
 import { UserContext } from "../../../../../Context";
 import { endRound, submitChoice } from "./gameLogic";
+import MoveDisplay from "./components/MoveDisplay";
 
 type GameplayProps = {
   gameName: string;
@@ -27,8 +27,10 @@ const Gameplay = ({
   gameState,
   handleSetGameState,
 }: GameplayProps) => {
+  console.log(gameState, "gameState");
   const user = useContext(UserContext);
   const [showCountdown, setShowCountdown] = useState<boolean>(true);
+  const [showRoundResult, setShowRoundResult] = useState<boolean>(false);
 
   const handleGameOver = useCallback(
     (state: GameStateType) => {
@@ -47,6 +49,10 @@ const Gameplay = ({
 
   const handleSetShowCountdown = useCallback((bool: boolean) => {
     setShowCountdown(bool);
+  }, []);
+
+  const handleShowRoundResult = useCallback((bool: boolean) => {
+    setShowRoundResult(bool);
   }, []);
 
   const handleEndRound = useCallback(() => {
@@ -104,12 +110,10 @@ const Gameplay = ({
         }}
       >
         {showCountdown && <Countdown handleEndRound={handleEndRound} />}
+        {showRoundResult && (
+          <MoveDisplay round={gameState.rounds[gameState.currRound - 1]} />
+        )}
       </Box>
-      <Stack direction="row">
-        <PlayerDecision />
-        <Box>Result</Box>
-        <PlayerDecision />
-      </Stack>
       <RockPaperScissorsToggle
         display={inGame}
         handleSubmitChoice={handleSubmitChoice}
