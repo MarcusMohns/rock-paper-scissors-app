@@ -31,7 +31,6 @@ export const getWinnerOfRound = (round: RoundType, players: PlayersType) => {
 };
 
 const getWinnerOfGame = (gameState: GameStateType, players: PlayersType) => {
-  console.log("hw?");
   let player1Score = 0;
   let player2Score = 0;
   gameState.rounds.forEach((round) => {
@@ -43,8 +42,6 @@ const getWinnerOfGame = (gameState: GameStateType, players: PlayersType) => {
       player2Score += 1;
     }
   });
-
-  console.log(player1Score, player2Score);
 
   if (player1Score / gameState.rounds.length > 0.5) {
     // If player1 has won more than 50% of the rounds
@@ -64,8 +61,9 @@ interface endRoundProps {
   players: PlayersType;
   gameState: GameStateType;
   handleSetShowCountdown: (bool: boolean) => void;
+  handleShowRoundResult: (bool: boolean) => void;
   handleSetGameState: (gameState: GameStateType) => void;
-  handleGameOver: (state: GameStateType) => void;
+  handleGameOver: () => void;
 }
 
 export const endRound = ({
@@ -73,6 +71,7 @@ export const endRound = ({
   players,
   gameState,
   handleSetShowCountdown,
+  handleShowRoundResult,
   handleSetGameState,
   handleGameOver,
 }: endRoundProps) => {
@@ -99,7 +98,7 @@ export const endRound = ({
     ];
     const gameWinner = getWinnerOfGame(updatedGameState, players);
     if (
-      gameState.currRound === gameState.rounds.length ||
+      gameState.currRound >= gameState.rounds.length ||
       gameWinner ||
       gameWinner === "draw"
     ) {
@@ -112,6 +111,16 @@ export const endRound = ({
     }
   }
 
+  // Only add to history if winner is not "error"
+  updatedGameState.history = [
+    ...gameState.history,
+    {
+      player1Choice: round.player1Choice,
+      player2Choice: round.player2Choice,
+      winner: winner,
+    },
+  ];
+
   gamesSocket.emit(
     "endRound",
     gameName,
@@ -119,11 +128,14 @@ export const endRound = ({
     (response: GameStateResponseType) => {
       if (response.status === "ok" && response.gameState) {
         handleSetGameState(response.gameState);
+        handleShowRoundResult(true);
         if (response.gameState.status === "finished") {
-          handleGameOver(response.gameState);
+          handleGameOver();
         } else {
-          // Set show round result = true for 3seconds then handleSetShowCountdown true....
-          handleSetShowCountdown(true);
+          setTimeout(() => {
+            handleShowRoundResult(false);
+            handleSetShowCountdown(true);
+          }, 3000);
         }
       } else {
         // todo error handling

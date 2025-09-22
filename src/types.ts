@@ -100,6 +100,7 @@ export type GameStateType = {
   winner: UserType | "draw" | null;
   status: StatusType;
   currRound: number;
+  history: RoundHistoryType[];
   rounds: RoundType[];
   combatLog: string[];
 };
@@ -108,6 +109,12 @@ export type RoundType = {
   player1Choice: RockPaperScissor;
   player2Choice: RockPaperScissor;
   winner: UserType | null;
+};
+
+export type RoundHistoryType = {
+  player1Choice: RockPaperScissor;
+  player2Choice: RockPaperScissor;
+  winner: UserType | "draw";
 };
 
 export type RockPaperScissor = "rock" | "paper" | "scissors" | "none";

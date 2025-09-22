@@ -1,5 +1,4 @@
 import Box from "@mui/material/Box";
-import PlayerDecision from "./components/PlayerDecision";
 import RockPaperScissorsToggle from "./components/RockPaperScissorsToggles";
 import { useCallback, useState, useContext, useEffect } from "react";
 import type {
@@ -27,18 +26,17 @@ const Gameplay = ({
   gameState,
   handleSetGameState,
 }: GameplayProps) => {
-  console.log(gameState, "gameState");
   const user = useContext(UserContext);
   const [showCountdown, setShowCountdown] = useState<boolean>(true);
   const [showRoundResult, setShowRoundResult] = useState<boolean>(false);
 
-  const handleGameOver = useCallback(
-    (state: GameStateType) => {
-      setShowCountdown(false);
-      handleSetGameState(state);
-    },
-    [handleSetGameState]
-  );
+  const handleShowRoundResult = useCallback((bool: boolean) => {
+    setShowRoundResult(bool);
+  }, []);
+
+  const handleGameOver = useCallback(() => {
+    setShowCountdown(false);
+  }, []);
 
   const handleUpdateChoices = useCallback(
     (rounds: RoundType[]) => {
@@ -51,10 +49,6 @@ const Gameplay = ({
     setShowCountdown(bool);
   }, []);
 
-  const handleShowRoundResult = useCallback((bool: boolean) => {
-    setShowRoundResult(bool);
-  }, []);
-
   const handleEndRound = useCallback(() => {
     // This is called at the end of countdown
     endRound({
@@ -62,6 +56,7 @@ const Gameplay = ({
       players,
       gameState,
       handleSetShowCountdown,
+      handleShowRoundResult,
       handleSetGameState,
       handleGameOver,
     });
@@ -70,6 +65,7 @@ const Gameplay = ({
     players,
     gameState,
     handleSetShowCountdown,
+    handleShowRoundResult,
     handleGameOver,
     handleSetGameState,
   ]);
@@ -109,10 +105,12 @@ const Gameplay = ({
           minHeight: "50px",
         }}
       >
-        {showCountdown && <Countdown handleEndRound={handleEndRound} />}
         {showRoundResult && (
-          <MoveDisplay round={gameState.rounds[gameState.currRound - 1]} />
+          <MoveDisplay
+            round={gameState.history[gameState.history.length - 1]}
+          />
         )}
+        {showCountdown && <Countdown handleEndRound={handleEndRound} />}
       </Box>
       <RockPaperScissorsToggle
         display={inGame}

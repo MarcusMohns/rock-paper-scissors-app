@@ -14,6 +14,7 @@ import Controls from "./components/controls/Controls";
 import { handleResetGame } from "./gameSocketHandlers";
 import Gameplay from "./components/gameplay/Gameplay";
 import CombatLog from "./components/gameplay/components/CombatLog";
+import MoveDisplay from "./components/gameplay/components/MoveDisplay";
 
 type GameProps = {
   gameName: string;
@@ -112,6 +113,11 @@ const Game = ({ gameName }: GameProps) => {
         gameStatus={game.state.status}
       />
       <Players players={game.players} winner={game.state.winner} />
+      {game.state.status === "finished" && (
+        <MoveDisplay
+          round={game.state.history[game.state.history.length - 1]}
+        />
+      )}
       {game.state.status === "playing" && (
         <Gameplay
           gameName={gameName}

@@ -13,6 +13,7 @@ export const initialGame = (rounds: number): GameType => {
       winner: null,
       status: "waiting",
       currRound: 0,
+      history: [],
       rounds: Array.from({ length: rounds }, () => ({
         player1Choice: "none",
         player2Choice: "none",
@@ -28,6 +29,7 @@ export const initialGameState = (rounds: number): GameStateType => {
     winner: null,
     status: "waiting",
     currRound: 0,
+    history: [],
     rounds: Array.from({ length: rounds }, () => ({
       player1Choice: "none",
       player2Choice: "none",

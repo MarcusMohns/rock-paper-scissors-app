@@ -1,13 +1,13 @@
 import Stack from "@mui/material/Stack";
 import Box from "@mui/material/Box";
-import type { RoundType } from "../../../../../../types";
+import type { RoundHistoryType } from "../../../../../../types";
 
 type MoveDisplayProps = {
-  round: RoundType;
+  round: RoundHistoryType;
 };
 
 const MoveDisplay = ({ round }: MoveDisplayProps) => {
-  console.log(round);
+  if (!round) return <Box>No moves yet</Box>;
   return (
     <Stack direction="row">
       <Box>{round.player1Choice}</Box>

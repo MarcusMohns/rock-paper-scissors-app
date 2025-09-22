@@ -72,7 +72,6 @@ const CombatLog = ({ log }: { log: string[] }) => {
           >
             {log.map((logItem, index) => (
               <ListItem
-                component={"div"}
                 divider
                 key={` ${logItem + index}`}
                 sx={{
