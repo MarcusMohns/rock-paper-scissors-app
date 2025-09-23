@@ -50,7 +50,7 @@ const JoinGameButton = ({ gameName }: props) => {
       <Stack sx={{ display: "flex", alignItems: "center" }}>
         <Button
           variant="contained"
-          color="primary"
+          color="success"
           onClick={createOrJoinGame}
           size="large"
           endIcon={<PlayArrowIcon />}

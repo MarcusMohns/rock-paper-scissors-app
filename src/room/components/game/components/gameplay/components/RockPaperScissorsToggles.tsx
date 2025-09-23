@@ -1,21 +1,23 @@
 import ToggleButton from "@mui/material/ToggleButton";
 import ToggleButtonGroup from "@mui/material/ToggleButtonGroup";
-import CheckIcon from "@mui/icons-material/Check";
 import { Typography, Zoom } from "@mui/material";
 import Box from "@mui/material/Box";
-import type { RockPaperScissor } from "../../../../../../types";
+import type {
+  RockPaperScissor,
+  RoundHistoryType,
+} from "../../../../../../types";
 import { useEffect, useState } from "react";
 
 type RockPaperScissorsToggleProps = {
   display: boolean;
   handleSubmitChoice: (selected: string | null) => void;
-  combatLog: string[];
+  history: RoundHistoryType[];
 };
 
 const RockPaperScissorsToggle = ({
   display,
   handleSubmitChoice,
-  combatLog,
+  history,
 }: RockPaperScissorsToggleProps) => {
   const [selected, setSelected] = useState<RockPaperScissor>("none");
 
@@ -28,23 +30,9 @@ const RockPaperScissorsToggle = ({
   };
 
   useEffect(() => {
-    // Every time combat log gets reset (there is a new round), reset selected
+    // Every time history changes (there is a new round), reset selected
     setSelected("none");
-  }, [combatLog]);
-
-  const StyledCheckIcon = () => (
-    <Zoom in>
-      <CheckIcon
-        sx={{
-          color: "success.main",
-          position: "absolute",
-          bottom: 5,
-          right: 5,
-        }}
-        fontSize="large"
-      />
-    </Zoom>
-  );
+  }, [history]);
 
   const StyledToggleButton = (value: string) => (
     <ToggleButton
@@ -58,14 +46,9 @@ const RockPaperScissorsToggle = ({
       }}
     >
       <Typography variant="subtitle2">{value}</Typography>
-      <Box
-        sx={{
-          position: "relative",
-        }}
-      >
+      <Box>
         <img src={`/images/${value}.png`} alt={value} width={75} height={75} />
       </Box>
-      {selected === value && <StyledCheckIcon />}
     </ToggleButton>
   );
 

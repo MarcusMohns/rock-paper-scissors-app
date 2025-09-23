@@ -14,7 +14,7 @@ import Controls from "./components/controls/Controls";
 import { handleResetGame } from "./gameSocketHandlers";
 import Gameplay from "./components/gameplay/Gameplay";
 import CombatLog from "./components/gameplay/components/CombatLog";
-import MoveDisplay from "./components/gameplay/components/MoveDisplay";
+import MoveDisplay from "./components/gameplay/components/moveDisplay/MoveDisplay";
 
 type GameProps = {
   gameName: string;

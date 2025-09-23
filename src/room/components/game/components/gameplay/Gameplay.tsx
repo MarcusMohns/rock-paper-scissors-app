@@ -10,7 +10,7 @@ import Countdown from "./components/Countdown";
 import { gamesSocket } from "../../../../../socketio/socket";
 import { UserContext } from "../../../../../Context";
 import { endRound, submitChoice } from "./gameLogic";
-import MoveDisplay from "./components/MoveDisplay";
+import MoveDisplay from "./components/moveDisplay/MoveDisplay";
 
 type GameplayProps = {
   gameName: string;
@@ -115,7 +115,7 @@ const Gameplay = ({
       <RockPaperScissorsToggle
         display={inGame}
         handleSubmitChoice={handleSubmitChoice}
-        combatLog={gameState.combatLog}
+        history={gameState.history}
       />
     </Box>
   );

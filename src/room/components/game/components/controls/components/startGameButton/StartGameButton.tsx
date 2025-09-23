@@ -57,7 +57,14 @@ const StartGameButton = ({ display, gameName }: StartGameButtonProps) => {
             gameName={gameName}
           />
         ) : (
-          <Box>
+          <Box
+            sx={{
+              display: "flex",
+              flexDirection: "column",
+              alignItems: "center",
+              gap: 1,
+            }}
+          >
             <Button
               variant="contained"
               color="success"

@@ -39,7 +39,6 @@ const getWinnerOfGame = (gameState: GameStateType, players: PlayersType) => {
   let player2Score = 0;
   gameState.rounds.forEach((round) => {
     if (!round.winner || !players || !players.player1 || !players.player2) {
-      console.log("error in getWinnerOfGame count", round, players);
       return;
     }
     if (round.winner.id === players.player1.id) {
