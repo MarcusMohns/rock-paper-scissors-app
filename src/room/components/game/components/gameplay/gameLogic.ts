@@ -31,25 +31,29 @@ export const getWinnerOfRound = (round: RoundType, players: PlayersType) => {
 };
 
 const getWinnerOfGame = (gameState: GameStateType, players: PlayersType) => {
+  if (gameState.currRound / gameState.rounds.length < 0.5) {
+    // If not enough rounds have been played yet,  no winner
+    return null;
+  }
   let player1Score = 0;
   let player2Score = 0;
   gameState.rounds.forEach((round) => {
-    if (!round.winner || !players || !players.player1 || !players.player2)
+    if (!round.winner || !players || !players.player1 || !players.player2) {
+      console.log("error in getWinnerOfGame count", round, players);
       return;
+    }
     if (round.winner.id === players.player1.id) {
       player1Score += 1;
-    } else if (round.winner === players.player2) {
+    } else if (round.winner.id === players.player2.id) {
       player2Score += 1;
     }
   });
 
-  if (player1Score / gameState.rounds.length > 0.5) {
-    // If player1 has won more than 50% of the rounds
+  // Determine if there's a winner
+  if (player1Score > gameState.rounds.length / 2) {
     return players.player1;
-  } else if (player2Score / gameState.rounds.length > 0.5) {
+  } else if (player2Score > gameState.rounds.length / 2) {
     return players.player2;
-  } else if (player1Score === player2Score) {
-    return "draw";
   } else {
     return null;
   }
@@ -77,31 +81,27 @@ export const endRound = ({
 }: endRoundProps) => {
   handleSetShowCountdown(false);
   const round = gameState.rounds[gameState.currRound - 1];
-  const winner = getWinnerOfRound(round, players);
-  if (!round || !winner || winner === "error") return "error";
+  const roundWinner = getWinnerOfRound(round, players);
+  if (!round || !roundWinner || roundWinner === "error") return "error";
   const updatedGameState = { ...gameState };
 
-  if (winner === "draw") {
+  if (roundWinner === "draw") {
     // Uppdate combatlog only, do not progress to next round.
     updatedGameState.combatLog = [
       ...gameState.combatLog,
       `Round ${gameState.currRound}: ${round.player1Choice} vs ${round.player2Choice} - Draw`,
     ];
   } else {
-    updatedGameState.rounds[gameState.currRound - 1].winner = winner;
+    updatedGameState.rounds[gameState.currRound - 1].winner = roundWinner;
     updatedGameState.combatLog = [
       ...gameState.combatLog,
       // TODO Make cooler probably
       `Round ${gameState.currRound}: ${round.player1Choice} vs ${
         round.player2Choice
-      } - ${`${winner.name} won!`}`,
+      } - ${`${roundWinner.name} won!`}`,
     ];
     const gameWinner = getWinnerOfGame(updatedGameState, players);
-    if (
-      gameState.currRound >= gameState.rounds.length ||
-      gameWinner ||
-      gameWinner === "draw"
-    ) {
+    if (gameState.currRound === gameState.rounds.length || gameWinner) {
       // If last round, or game has a winner - end game
       updatedGameState.winner = gameWinner;
       updatedGameState.status = "finished";
@@ -110,16 +110,15 @@ export const endRound = ({
       updatedGameState.currRound = gameState.currRound + 1;
     }
   }
-
-  // Only add to history if winner is not "error"
   updatedGameState.history = [
     ...gameState.history,
     {
       player1Choice: round.player1Choice,
       player2Choice: round.player2Choice,
-      winner: winner,
+      winner: roundWinner,
     },
   ];
+  // Only add to history if winner is not "error"
 
   gamesSocket.emit(
     "endRound",
@@ -129,6 +128,7 @@ export const endRound = ({
       if (response.status === "ok" && response.gameState) {
         handleSetGameState(response.gameState);
         handleShowRoundResult(true);
+        console.log(response.gameState);
         if (response.gameState.status === "finished") {
           handleGameOver();
         } else {
