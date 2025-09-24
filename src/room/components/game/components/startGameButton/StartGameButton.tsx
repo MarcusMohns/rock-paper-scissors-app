@@ -1,11 +1,12 @@
 import Button from "@mui/material/Button";
-import TimedErrorMsg from "../../../../../../../components/TimedErrorMsg";
+import TimedErrorMsg from "../../../../../components/TimedErrorMsg";
 import { useCallback, useState, useEffect } from "react";
-import type { ErrorType, ResponseType } from "../../../../../../../types";
-import { gamesSocket, socket } from "../../../../../../../socketio/socket";
+import type { ErrorType, ResponseType } from "../../../../../types";
+import { gamesSocket, socket } from "../../../../../socketio/socket";
 import Box from "@mui/material/Box";
 import StartGameCountdown from "./components/StartGameCountdown";
 import Zoom from "@mui/material/Zoom";
+import PlayArrowIcon from "@mui/icons-material/PlayArrow";
 
 type StartGameButtonProps = {
   display: boolean;
@@ -41,16 +42,27 @@ const StartGameButton = ({ display, gameName }: StartGameButtonProps) => {
     [handleSetError]
   );
 
-  useEffect(() => {
-    socket.on("startCountdown", () => handleSetCountdownActive(true));
-    return () => {
-      socket.off("startCountdown", () => handleSetCountdownActive(true));
-    };
+  const startCountdownHandler = useCallback(() => {
+    handleSetCountdownActive(true);
   }, [handleSetCountdownActive]);
+
+  useEffect(() => {
+    socket.on("startCountdown", startCountdownHandler);
+    return () => {
+      socket.off("startCountdown", startCountdownHandler);
+    };
+  }, [startCountdownHandler]);
 
   return (
     <Zoom in={display}>
-      <Box sx={{ display: "flex", justifyContent: "center", height: "70px" }}>
+      <Box
+        sx={{
+          display: "flex",
+          justifyContent: "center",
+          minHeight: "20%",
+          mb: 15,
+        }}
+      >
         {countdownActive ? (
           <StartGameCountdown
             handleSetCountdownActive={handleSetCountdownActive}
@@ -61,14 +73,15 @@ const StartGameButton = ({ display, gameName }: StartGameButtonProps) => {
             sx={{
               display: "flex",
               flexDirection: "column",
-              alignItems: "center",
               gap: 1,
+              justifyContent: "flex-end",
             }}
           >
             <Button
               variant="contained"
               color="success"
               onClick={() => startGameCountdown(gameName)}
+              endIcon={<PlayArrowIcon />}
             >
               Start Game
             </Button>

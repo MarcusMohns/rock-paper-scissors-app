@@ -3,14 +3,16 @@ import { useState, useEffect, useCallback } from "react";
 import CircularProgress from "@mui/material/CircularProgress";
 import Box from "@mui/material/Box";
 import { Typography } from "@mui/material";
-import { socket, gamesSocket } from "../../../../../../../../socketio/socket";
+import { socket, gamesSocket } from "../../../../../../socketio/socket";
 import Zoom from "@mui/material/Zoom";
-import { handleStartGame } from "../../../../../gameSocketHandlers";
+import { handleStartGame } from "../../../gameSocketHandlers";
 
 type StartGameButtonProps = {
   handleSetCountdownActive: (active: boolean) => void;
   gameName: string;
 };
+const PROGRESS_STEP = 20;
+
 const StartGameCountdown = ({
   handleSetCountdownActive,
   gameName,
@@ -32,7 +34,7 @@ const StartGameCountdown = ({
     const progressTimerId = setInterval(
       () =>
         setProgress((prevProgress) =>
-          prevProgress > 0 ? prevProgress - 20 : 0
+          prevProgress > 0 ? prevProgress - PROGRESS_STEP : 0
         ),
       1000
     );
@@ -43,10 +45,11 @@ const StartGameCountdown = ({
   }, [startGame]);
 
   useEffect(() => {
-    socket.on("cancelCountdown", () => handleSetCountdownActive(false));
+    const cancelCountdownHandler = () => handleSetCountdownActive(false);
+    socket.on("cancelCountdown", cancelCountdownHandler);
 
     return () => {
-      socket.off("cancelCountdown", () => handleSetCountdownActive(false));
+      socket.off("cancelCountdown", cancelCountdownHandler);
     };
   }, [handleSetCountdownActive]);
 
@@ -56,7 +59,8 @@ const StartGameCountdown = ({
         sx={{
           display: "flex",
           flexDirection: "column",
-          gap: 2,
+          gap: 1,
+          minHeight: "150px",
         }}
       >
         <Box
@@ -82,7 +86,7 @@ const StartGameCountdown = ({
               transform: "translate(-50%, -50%)",
             }}
           >
-            <Typography variant="h4">{progress / 20}</Typography>
+            <Typography variant="h4">{progress / PROGRESS_STEP}</Typography>
           </Box>
         </Box>
         <Zoom in={true} timeout={500}>

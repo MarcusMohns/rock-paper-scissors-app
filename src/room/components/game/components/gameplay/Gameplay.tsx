@@ -102,12 +102,13 @@ const Gameplay = ({
     >
       <Box
         sx={{
-          minHeight: "50px",
+          minHeight: "150px",
         }}
       >
         {showRoundResult && (
           <MoveDisplay
             round={gameState.history[gameState.history.length - 1]}
+            players={players}
           />
         )}
         {showCountdown && <Countdown handleEndRound={handleEndRound} />}

@@ -5,7 +5,7 @@ import { gamesSocket } from "../../../../../../socketio/socket";
 import TimedErrorMsg from "../../../../../../components/TimedErrorMsg";
 import { useState, useCallback } from "react";
 import type { ErrorType } from "../../../../../../types";
-import PlayArrowIcon from "@mui/icons-material/PlayArrow";
+import ArrowDownwardIcon from "@mui/icons-material/ArrowDownward";
 
 interface props {
   gameName: string;
@@ -40,11 +40,7 @@ const JoinGameButton = ({ gameName }: props) => {
   return (
     <Box
       sx={{
-        display: "flex",
-        flexDirection: "column",
-        alignItems: "flex-end",
-        width: "80%",
-        height: "70px",
+        ml: "auto",
       }}
     >
       <Stack sx={{ display: "flex", alignItems: "center" }}>
@@ -52,8 +48,8 @@ const JoinGameButton = ({ gameName }: props) => {
           variant="contained"
           color="success"
           onClick={createOrJoinGame}
-          size="large"
-          endIcon={<PlayArrowIcon />}
+          size="medium"
+          endIcon={<ArrowDownwardIcon />}
         >
           Join Game
         </Button>

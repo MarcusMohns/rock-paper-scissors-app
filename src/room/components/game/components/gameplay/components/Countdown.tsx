@@ -59,13 +59,43 @@ const Countdown = ({ handleEndRound }: { handleEndRound: () => void }) => {
 
   return (
     <Zoom in>
-      <Box sx={{ width: "100%" }}>
-        <Box sx={{ m: 2 }}>
-          <Typography variant="h4" key={word}>
-            {word}
-          </Typography>
+      <Box
+        sx={{
+          width: "100%",
+          minWidth: "250px",
+          backgroundColor: "primary.dark",
+          borderRadius: 2,
+          mt: 2,
+          p: 1,
+        }}
+      >
+        <Box sx={{ my: 1, width: "100%", textAlign: "center" }}>
+          <Zoom in key={word} timeout={400}>
+            <Typography
+              variant="h4"
+              key={word}
+              sx={{
+                color: "white",
+                textShadow: "1px 1px 2px black",
+              }}
+            >
+              {word}
+            </Typography>
+          </Zoom>
         </Box>
-        <LinearProgress variant="determinate" value={progress} />
+        <LinearProgress
+          variant="determinate"
+          value={progress}
+          color={
+            progress > 60
+              ? "primary"
+              : progress > 40
+              ? "success"
+              : progress > 20
+              ? "warning"
+              : "error"
+          }
+        />
       </Box>
     </Zoom>
   );

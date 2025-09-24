@@ -39,7 +39,16 @@ const RoomInfo = ({
       >
         <Typography variant="subtitle2">Users:</Typography>
         {usersInRoom.map((user, idx) => (
-          <Typography variant="subtitle2" sx={{ ml: 0.5 }} key={user.name}>
+          <Typography
+            variant="subtitle2"
+            sx={{
+              ml: 0.5,
+              overflow: "hidden",
+              textOverflow: "ellipsis",
+              maxWidth: "100px",
+            }}
+            key={user.name}
+          >
             {usersInRoom.length === idx + 1 ? user.name : user.name + ", "}
           </Typography>
         ))}

@@ -10,11 +10,13 @@ import { useEffect, useState, useCallback, useContext } from "react";
 import { UserContext } from "../../../Context";
 import JoinOrLeaveButton from "./components/joinOrLeaveGameButton/JoinOrLeaveGameButton";
 import initialGame from "./store";
-import Controls from "./components/controls/Controls";
+import ActionButtons from "./components/ActionButtons";
 import { handleResetGame } from "./gameSocketHandlers";
 import Gameplay from "./components/gameplay/Gameplay";
 import CombatLog from "./components/gameplay/components/CombatLog";
 import MoveDisplay from "./components/gameplay/components/moveDisplay/MoveDisplay";
+import Stack from "@mui/material/Stack";
+import StartGameButton from "./components/startGameButton/StartGameButton";
 
 type GameProps = {
   gameName: string;
@@ -101,37 +103,71 @@ const Game = ({ gameName }: GameProps) => {
         display: "flex",
         flexDirection: "column",
         alignItems: "center",
-        justifyContent: "center",
         width: "100%",
-        height: "100%",
-        gap: 2,
+        height: "100",
+        minHeight: { xs: "100vh", lg: "80vh" },
+        borderRadius: 2,
+        backgroundColor: "background.paper",
       }}
     >
-      <JoinOrLeaveButton
-        gameName={gameName}
-        inGame={inGame}
-        gameStatus={game.state.status}
-      />
-      <Players players={game.players} winner={game.state.winner} />
-      {game.state.status === "finished" && (
-        <MoveDisplay
-          round={game.state.history[game.state.history.length - 1]}
-        />
-      )}
-      {game.state.status === "playing" && (
-        <Gameplay
+      <Stack
+        direction="row"
+        sx={{
+          display: "flex",
+          flexDirection: "row",
+          width: "100%",
+          p: 1,
+          mb: 2,
+          borderBottom: "1px solid",
+          borderColor: "divider",
+        }}
+        gap={2}
+      >
+        <ActionButtons
           gameName={gameName}
           inGame={inGame}
-          players={game.players}
-          gameState={game.state}
-          handleSetGameState={handleSetGameState}
+          gameStatus={game.state.status}
         />
-      )}
-      <CombatLog log={game.state.combatLog} />
-      <Controls
+        <CombatLog log={game.state.combatLog} />
+        <JoinOrLeaveButton
+          gameName={gameName}
+          inGame={inGame}
+          gameStatus={game.state.status}
+        />
+      </Stack>
+      <Box
+        sx={{
+          display: "flex",
+          flexDirection: "column",
+          alignItems: "center",
+          width: "100%",
+          flexGrow: 1,
+          p: 5,
+        }}
+      >
+        <Players players={game.players} winner={game.state.winner} />
+        {game.state.status === "finished" && (
+          <MoveDisplay
+            round={game.state.history[game.state.history.length - 1]}
+            players={game.players}
+          />
+        )}
+        <Box>
+          {game.state.status === "playing" && (
+            <Gameplay
+              gameName={gameName}
+              inGame={inGame}
+              players={game.players}
+              gameState={game.state}
+              handleSetGameState={handleSetGameState}
+            />
+          )}
+        </Box>
+      </Box>
+
+      <StartGameButton
+        display={inGame && game.state.status === "waiting"}
         gameName={gameName}
-        inGame={inGame}
-        gameStatus={game.state.status}
       />
     </Box>
   );

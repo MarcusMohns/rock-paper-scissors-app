@@ -40,11 +40,7 @@ const LeaveGameButton = ({ gameName, inGame, gameStatus }: LeaveGameProps) => {
   return (
     <Box
       sx={{
-        display: "flex",
-        flexDirection: "column",
-        alignItems: "flex-end",
-        width: "80%",
-        height: "70px",
+        ml: "auto",
       }}
     >
       <Dialog onClose={handleCloseDialog} open={dialogOpen}>
@@ -74,14 +70,14 @@ const LeaveGameButton = ({ gameName, inGame, gameStatus }: LeaveGameProps) => {
       </Dialog>
       <Button
         variant="contained"
-        color="primary"
+        color="secondary"
         endIcon={<CloseIcon />}
         onClick={
           inGame && gameStatus === "playing"
             ? handleClickOpenDialog
             : () => leaveGame(gameName)
         }
-        size="large"
+        size="medium"
       >
         Leave Game
       </Button>

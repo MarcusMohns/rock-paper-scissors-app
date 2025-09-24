@@ -27,6 +27,7 @@ const CombatLog = ({ log }: { log: string[] }) => {
         color="info"
         onClick={handleClickOpen}
         endIcon={<SubjectIcon />}
+        size="small"
       >
         Combat Log
       </Button>

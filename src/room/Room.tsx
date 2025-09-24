@@ -66,6 +66,7 @@ const Room = ({ roomName, joinRoom }: RoomType) => {
         display: "flex",
         flexDirection: "column",
         width: "100%",
+        height: "100%",
         justifyContent: "center",
       }}
     >
@@ -84,11 +85,15 @@ const Room = ({ roomName, joinRoom }: RoomType) => {
       <Box
         sx={{
           display: "flex",
-          flexDirection: { xs: "column", md: "row" },
+          flexDirection: { xs: "column", lg: "row" },
+          gap: 2,
+          height: "100%",
+          py: 3,
         }}
       >
         <Grow in>
           <Box
+            className="game"
             sx={{
               height: "100%",
               width: "100%",
@@ -103,9 +108,10 @@ const Room = ({ roomName, joinRoom }: RoomType) => {
         </Grow>
         <Fade in>
           <Stack
+            className="room-chat"
             direction="column"
             sx={{
-              width: { xs: "100%", md: "50%" },
+              width: { xs: "100%", lg: "50%" },
               height: "100%",
               display: "flex",
               backgroundColor: "background.paper",

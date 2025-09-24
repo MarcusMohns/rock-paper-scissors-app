@@ -24,7 +24,7 @@ const Player = ({ player, winner }: PlayerProps) => {
     flexDirection: "column",
     alignItems: "center",
     justifyContent: "center",
-    backgroundColor: "background.paper",
+    backgroundColor: "primary.main",
     boxShadow: 1,
     borderRadius: 2,
   };
@@ -56,7 +56,15 @@ const Player = ({ player, winner }: PlayerProps) => {
           }}
         >
           <UserAvatar user={player} />
-          <Typography>{player.name}</Typography>
+          <Typography
+            sx={{
+              overflow: "hidden",
+              textOverflow: "ellipsis",
+              maxWidth: "100px",
+            }}
+          >
+            {player.name}
+          </Typography>
         </Box>
       </Zoom>
     </Box>
