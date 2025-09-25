@@ -71,15 +71,15 @@ export const lightTheme = createTheme({
       paper: amber[200],
     },
     primary: {
-      main: amber[50],
+      main: amber[100],
       light: amber[50],
-      dark: amber[500],
+      dark: amber[200],
       contrastText: "#000",
     },
     secondary: {
-      main: indigo[100],
+      main: blueGrey[50],
       light: indigo[50],
-      dark: indigo[200],
+      dark: blueGrey[100],
       contrastText: "#000",
     },
     info: {

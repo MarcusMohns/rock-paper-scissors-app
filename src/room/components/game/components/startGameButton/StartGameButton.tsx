@@ -75,8 +75,15 @@ const StartGameButton = ({ display, gameName }: StartGameButtonProps) => {
               flexDirection: "column",
               gap: 1,
               justifyContent: "flex-end",
+              alignItems: "center",
             }}
           >
+            <TimedErrorMsg
+              message={error.message}
+              status={error.status}
+              timer={2000}
+              handleSetError={handleSetError}
+            />
             <Button
               variant="contained"
               color="success"
@@ -85,12 +92,6 @@ const StartGameButton = ({ display, gameName }: StartGameButtonProps) => {
             >
               Start Game
             </Button>
-            <TimedErrorMsg
-              message={error.message}
-              status={error.status}
-              timer={2000}
-              handleSetError={handleSetError}
-            />
           </Box>
         )}
       </Box>

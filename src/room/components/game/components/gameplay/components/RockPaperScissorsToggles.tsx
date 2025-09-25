@@ -1,5 +1,3 @@
-import ToggleButton from "@mui/material/ToggleButton";
-import ToggleButtonGroup from "@mui/material/ToggleButtonGroup";
 import { Typography, Zoom } from "@mui/material";
 import Box from "@mui/material/Box";
 import type {
@@ -7,6 +5,7 @@ import type {
   RoundHistoryType,
 } from "../../../../../../types";
 import { useEffect, useState } from "react";
+import Button from "@mui/material/Button";
 
 type RockPaperScissorsToggleProps = {
   display: boolean;
@@ -21,10 +20,7 @@ const RockPaperScissorsToggle = ({
 }: RockPaperScissorsToggleProps) => {
   const [selected, setSelected] = useState<RockPaperScissor>("none");
 
-  const handleRockPaperOrScissor = (
-    event: React.MouseEvent<HTMLElement>,
-    rockPaperOrScissor: RockPaperScissor
-  ) => {
+  const handleRockPaperOrScissor = (rockPaperOrScissor: RockPaperScissor) => {
     setSelected(rockPaperOrScissor);
     handleSubmitChoice(rockPaperOrScissor);
   };
@@ -35,32 +31,41 @@ const RockPaperScissorsToggle = ({
   }, [history]);
 
   const StyledToggleButton = (value: string) => (
-    <ToggleButton
+    <Button
       value={value}
       aria-label={value}
-      size="large"
       disabled={selected !== "none"}
+      onClick={() => handleRockPaperOrScissor(value as RockPaperScissor)}
+      name={value}
+      color="secondary"
+      variant="contained"
       sx={{
-        flexDirection: "column",
-        px: 4,
+        display: "flex",
+        minWidth: "150px",
+        border: selected === value ? "2px solid #000" : "2px solid transparent",
       }}
+      endIcon={
+        <img src={`/images/${value}.png`} alt={value} width={50} height={50} />
+      }
     >
       <Typography variant="subtitle2">{value}</Typography>
-      <Box>
-        <img src={`/images/${value}.png`} alt={value} width={75} height={75} />
-      </Box>
-    </ToggleButton>
+    </Button>
   );
 
   return (
-    <ToggleButtonGroup
-      value={selected}
-      exclusive
-      onChange={handleRockPaperOrScissor}
+    <Box
       aria-label="rock paper scissors"
       sx={{
         display: "flex",
         justifyContent: "center",
+        alignItems: "center",
+        width: "100%",
+        minWidth: "500px",
+        border: "none",
+        p: 2,
+        gap: 3,
+        borderTop: "2px solid",
+        borderColor: "divider",
       }}
     >
       <Zoom in={display} timeout={300}>
@@ -72,7 +77,7 @@ const RockPaperScissorsToggle = ({
       <Zoom in={display} timeout={700}>
         {StyledToggleButton("scissors")}
       </Zoom>
-    </ToggleButtonGroup>
+    </Box>
   );
 };
 

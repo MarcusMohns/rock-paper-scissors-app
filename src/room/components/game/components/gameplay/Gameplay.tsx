@@ -102,7 +102,7 @@ const Gameplay = ({
     >
       <Box
         sx={{
-          minHeight: "150px",
+          minHeight: "200px",
         }}
       >
         {showRoundResult && (

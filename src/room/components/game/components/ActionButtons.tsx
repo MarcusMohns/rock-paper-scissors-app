@@ -1,5 +1,4 @@
 import Button from "@mui/material/Button";
-import Zoom from "@mui/material/Zoom";
 import { UserContext } from "../../../../Context";
 import { useContext } from "react";
 import Stack from "@mui/material/Stack";
@@ -24,30 +23,28 @@ const ActionButtons = ({
   // TODO Move handle lose game into here and make it disabled if we havnt recieved "OK" from callback etc
 
   return (
-    <Zoom in={true} timeout={500}>
-      <Stack direction="row" gap={2}>
-        <Button
-          onClick={() => handleLoseGame(gameName, user)}
-          variant="contained"
-          color="error"
-          startIcon={<EmojiFlagsIcon />}
-          disabled={gameStatus !== "playing" || inGame === false}
-          size="small"
-        >
-          Give up
-        </Button>
-        <Button
-          onClick={() => handleResetGame(gameName)}
-          variant="contained"
-          color="warning"
-          startIcon={<RestartAltIcon />}
-          disabled={gameStatus !== "finished" || inGame === false}
-          size="small"
-        >
-          Reset
-        </Button>
-      </Stack>
-    </Zoom>
+    <Stack direction="row" gap={2}>
+      <Button
+        onClick={() => handleLoseGame(gameName, user)}
+        variant="contained"
+        color="error"
+        startIcon={<EmojiFlagsIcon />}
+        disabled={gameStatus !== "playing" || inGame === false}
+        size="small"
+      >
+        Give up
+      </Button>
+      <Button
+        onClick={() => handleResetGame(gameName)}
+        variant="contained"
+        color="warning"
+        startIcon={<RestartAltIcon />}
+        disabled={gameStatus !== "finished" || inGame === false}
+        size="small"
+      >
+        Reset
+      </Button>
+    </Stack>
   );
 };
 

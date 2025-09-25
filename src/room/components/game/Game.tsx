@@ -104,7 +104,7 @@ const Game = ({ gameName }: GameProps) => {
         flexDirection: "column",
         alignItems: "center",
         width: "100%",
-        height: "100",
+        height: "100%",
         minHeight: { xs: "100vh", lg: "80vh" },
         borderRadius: 2,
         backgroundColor: "background.paper",
@@ -135,6 +135,7 @@ const Game = ({ gameName }: GameProps) => {
           gameStatus={game.state.status}
         />
       </Stack>
+
       <Box
         sx={{
           display: "flex",
