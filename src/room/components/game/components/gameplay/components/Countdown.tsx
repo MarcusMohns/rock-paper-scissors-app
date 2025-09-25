@@ -63,7 +63,6 @@ const Countdown = ({ handleEndRound }: { handleEndRound: () => void }) => {
         sx={{
           width: "100%",
           minWidth: "250px",
-          backgroundColor: "primary.dark",
           borderRadius: 2,
           mt: 2,
           p: 1,

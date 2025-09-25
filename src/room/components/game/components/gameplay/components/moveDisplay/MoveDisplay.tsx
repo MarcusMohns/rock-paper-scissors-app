@@ -8,10 +8,7 @@ type MoveDisplayProps = {
 };
 
 const MoveDisplay = ({ round, players }: MoveDisplayProps) => {
-  if (!round || !players.player1 || !players.player2)
-    return (
-      <Typography color="error">Error, no round or players found</Typography>
-    );
+  if (!round || !players.player1 || !players.player2) return;
   return (
     <Stack
       direction="row"
