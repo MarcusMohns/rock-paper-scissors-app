@@ -24,7 +24,14 @@ const UserList = ({ usersState }: { usersState: UserType[] }) => {
                   </ListItemIcon>
                   <ListItemText
                     primary={
-                      <Typography variant="body1" fontSize={16}>
+                      <Typography
+                        variant="body1"
+                        fontSize={16}
+                        sx={{
+                          overflow: "hidden",
+                          textOverflow: "ellipsis",
+                        }}
+                      >
                         {user.name}
                       </Typography>
                     }
