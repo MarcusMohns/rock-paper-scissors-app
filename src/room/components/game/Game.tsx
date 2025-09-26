@@ -14,7 +14,6 @@ import ActionButtons from "./components/ActionButtons";
 import { handleResetGame } from "./gameSocketHandlers";
 import Gameplay from "./components/gameplay/Gameplay";
 import CombatLog from "./components/gameplay/components/CombatLog";
-import MoveDisplay from "./components/gameplay/components/moveDisplay/MoveDisplay";
 import Stack from "@mui/material/Stack";
 import StartGameButton from "./components/startGameButton/StartGameButton";
 import ResultsDisplay from "./components/resultsDisplay/ResultsDisplay";
@@ -147,13 +146,11 @@ const Game = ({ gameName }: GameProps) => {
         }}
       >
         <Players players={game.players} winner={game.state.winner} />
-        <ResultsDisplay players={game.players} rounds={game.state.rounds} />
-        {game.state.status === "finished" && (
-          <MoveDisplay
-            round={game.state.history[game.state.history.length - 1]}
-            players={game.players}
-          />
-        )}
+        <ResultsDisplay
+          players={game.players}
+          rounds={game.state.rounds}
+          previousRound={game.state.history[game.state.history.length - 1]}
+        />
         <Box>
           {game.state.status === "playing" && (
             <Gameplay

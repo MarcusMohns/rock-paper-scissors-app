@@ -17,10 +17,9 @@ const Move = ({ playerChoice, player }: MoveProps) => {
           flexDirection: "column",
           alignItems: "center",
           justifyContent: "center",
-          bgcolor: "primary.main",
-          p: 2,
+          backgroundColor: "primary.dark",
           borderRadius: 2,
-          boxShadow: 3,
+          boxShadow: 1,
           minWidth: "150px",
         }}
       >
@@ -40,7 +39,7 @@ const Move = ({ playerChoice, player }: MoveProps) => {
           width={50}
           height={50}
         />
-        <Typography variant="subtitle2">{playerChoice}</Typography>
+        <Typography variant="overline">{playerChoice}</Typography>
       </Box>
     </Zoom>
   );

@@ -64,7 +64,6 @@ interface endRoundProps {
   players: PlayersType;
   gameState: GameStateType;
   handleSetShowCountdown: (bool: boolean) => void;
-  handleShowRoundResult: (bool: boolean) => void;
   handleSetGameState: (gameState: GameStateType) => void;
   handleGameOver: () => void;
 }
@@ -74,7 +73,6 @@ export const endRound = ({
   players,
   gameState,
   handleSetShowCountdown,
-  handleShowRoundResult,
   handleSetGameState,
   handleGameOver,
 }: endRoundProps) => {
@@ -126,13 +124,11 @@ export const endRound = ({
     (response: GameStateResponseType) => {
       if (response.status === "ok" && response.gameState) {
         handleSetGameState(response.gameState);
-        handleShowRoundResult(true);
         console.log(response.gameState);
         if (response.gameState.status === "finished") {
           handleGameOver();
         } else {
           setTimeout(() => {
-            handleShowRoundResult(false);
             handleSetShowCountdown(true);
           }, 3000);
         }

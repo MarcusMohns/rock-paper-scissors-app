@@ -15,7 +15,6 @@ const MoveDisplay = ({ round, players }: MoveDisplayProps) => {
       sx={{
         display: "flex",
         alignItems: "center",
-        mt: 5,
       }}
       gap={2}
     >

@@ -10,7 +10,6 @@ import Countdown from "./components/Countdown";
 import { gamesSocket } from "../../../../../socketio/socket";
 import { UserContext } from "../../../../../Context";
 import { endRound, submitChoice } from "./gameLogic";
-import MoveDisplay from "./components/moveDisplay/MoveDisplay";
 
 type GameplayProps = {
   gameName: string;
@@ -28,11 +27,6 @@ const Gameplay = ({
 }: GameplayProps) => {
   const user = useContext(UserContext);
   const [showCountdown, setShowCountdown] = useState<boolean>(true);
-  const [showRoundResult, setShowRoundResult] = useState<boolean>(false);
-
-  const handleShowRoundResult = useCallback((bool: boolean) => {
-    setShowRoundResult(bool);
-  }, []);
 
   const handleGameOver = useCallback(() => {
     setShowCountdown(false);
@@ -56,7 +50,6 @@ const Gameplay = ({
       players,
       gameState,
       handleSetShowCountdown,
-      handleShowRoundResult,
       handleSetGameState,
       handleGameOver,
     });
@@ -65,7 +58,6 @@ const Gameplay = ({
     players,
     gameState,
     handleSetShowCountdown,
-    handleShowRoundResult,
     handleGameOver,
     handleSetGameState,
   ]);
@@ -108,15 +100,8 @@ const Gameplay = ({
           justifyContent: "center",
           minHeight: "200px",
           width: "100%",
-          backgroundColor: "background.default",
         }}
       >
-        {showRoundResult && (
-          <MoveDisplay
-            round={gameState.history[gameState.history.length - 1]}
-            players={players}
-          />
-        )}
         {showCountdown && <Countdown handleEndRound={handleEndRound} />}
       </Box>
       <RockPaperScissorsToggle
