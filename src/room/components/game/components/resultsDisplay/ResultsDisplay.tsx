@@ -1,33 +1,49 @@
 import Box from "@mui/material/Box";
-import type { PlayersType, RoundType } from "../../../../../types";
-import PlayerResult from "./component/playerResult";
+import type {
+  PlayersType,
+  RoundType,
+  MoveType,
+  RoundHistoryType,
+} from "../../../../../types";
+import PlayerResult from "./components/playerResult/PlayerResult";
+import MoveDisplay from "./components/moveDisplay/MoveDisplay";
 
 type ResultsDisplayProps = {
   players: PlayersType;
   rounds: RoundType[];
+  previousRound: RoundHistoryType | null;
 };
 
-const ResultsDisplay = ({ players, rounds }: ResultsDisplayProps) => {
+const ResultsDisplay = ({
+  players,
+  rounds,
+  previousRound,
+}: ResultsDisplayProps) => {
   if (!players.player1 || !players.player2) return;
   const results = () => {
-    const defaultMoves = Array.from({ length: rounds.length }, () => "none");
     // Put in round number and pass through.
     let player1Score = 0;
     let player2Score = 0;
 
-    let player1Moves = [...defaultMoves];
-    let player2Moves = [...defaultMoves];
+    const player1Moves: MoveType[] = [];
+    const player2Moves: MoveType[] = [];
 
     rounds.forEach((round) => {
       if (!round.winner || !players || !players.player1 || !players.player2) {
         return;
       }
+      player1Moves.push({
+        move: round.player1Choice,
+        won: round.winner.id === players.player1.id,
+      });
+      player2Moves.push({
+        move: round.player2Choice,
+        won: round.winner.id === players.player2.id,
+      });
       if (round.winner.id === players.player1.id) {
         player1Score += 1;
-        player1Moves = [...player1Moves, round.player1Choice];
       } else if (round.winner.id === players.player2.id) {
         player2Score += 1;
-        player2Moves = [...player2Moves, round.player2Choice];
       }
     });
     return {
@@ -44,6 +60,10 @@ const ResultsDisplay = ({ players, rounds }: ResultsDisplayProps) => {
         display: "flex",
         flexDirection: "column",
         width: "100%",
+        backgroundColor: "primary.main",
+        boxShadow: 5,
+        m: 2,
+        borderRadius: 2,
       }}
     >
       <Box
@@ -55,14 +75,22 @@ const ResultsDisplay = ({ players, rounds }: ResultsDisplayProps) => {
         }}
       >
         <PlayerResult
+          playerNum={1}
           playerName={players.player1.name}
           playerMoves={player1.moves}
           playerScore={player1.score}
+          roundQty={rounds.length}
         />
+        {previousRound && (
+          <MoveDisplay round={previousRound} players={players} />
+        )}
+
         <PlayerResult
+          playerNum={2}
           playerName={players.player2.name}
           playerMoves={player2.moves}
           playerScore={player2.score}
+          roundQty={rounds.length}
         />
       </Box>
     </Box>

@@ -68,6 +68,10 @@ export type GameDataResponseType = {
     };
   };
 };
+export type MoveType = {
+  move: string;
+  won: boolean;
+};
 
 export type GameStateResponseType = {
   status: string;
