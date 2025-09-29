@@ -5,6 +5,7 @@ import type {
   GameStateResponseType,
   ChoiceSubmittedResponseType,
   UserType,
+  MoveType,
 } from "../../../../../types";
 import { gamesSocket } from "../../../../../socketio/socket";
 export const getWinnerOfRound = (round: RoundType, players: PlayersType) => {
@@ -177,4 +178,42 @@ export const submitChoice = ({
       }
     }
   );
+};
+
+export const gameResults = ({
+  rounds,
+  players,
+}: {
+  rounds: RoundType[];
+  players: PlayersType;
+}) => {
+  // Put in round number and pass through.
+  let player1Score = 0;
+  let player2Score = 0;
+
+  const player1Moves: MoveType[] = [];
+  const player2Moves: MoveType[] = [];
+
+  rounds.forEach((round) => {
+    if (!round.winner || !players || !players.player1 || !players.player2) {
+      return;
+    }
+    player1Moves.push({
+      move: round.player1Choice,
+      won: round.winner.id === players.player1.id,
+    });
+    player2Moves.push({
+      move: round.player2Choice,
+      won: round.winner.id === players.player2.id,
+    });
+    if (round.winner.id === players.player1.id) {
+      player1Score += 1;
+    } else if (round.winner.id === players.player2.id) {
+      player2Score += 1;
+    }
+  });
+  return {
+    player1: { score: player1Score, moves: player1Moves },
+    player2: { score: player2Score, moves: player2Moves },
+  };
 };

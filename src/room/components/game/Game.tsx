@@ -16,7 +16,6 @@ import Gameplay from "./components/gameplay/Gameplay";
 import CombatLog from "./components/gameplay/components/CombatLog";
 import Stack from "@mui/material/Stack";
 import StartGameButton from "./components/startGameButton/StartGameButton";
-import ResultsDisplay from "./components/resultsDisplay/ResultsDisplay";
 type GameProps = {
   gameName: string;
 };
@@ -120,7 +119,7 @@ const Game = ({ gameName }: GameProps) => {
           borderBottom: "1px solid",
           borderColor: "divider",
         }}
-        gap={2}
+        gap={1}
       >
         <ActionButtons
           gameName={gameName}
@@ -146,22 +145,23 @@ const Game = ({ gameName }: GameProps) => {
         }}
       >
         <Players players={game.players} winner={game.state.winner} />
-        <ResultsDisplay
-          players={game.players}
-          rounds={game.state.rounds}
-          previousRound={game.state.history[game.state.history.length - 1]}
-        />
-        <Box>
-          {game.state.status === "playing" && (
-            <Gameplay
-              gameName={gameName}
-              inGame={inGame}
-              players={game.players}
-              gameState={game.state}
-              handleSetGameState={handleSetGameState}
-            />
-          )}
-        </Box>
+        {(game.state.status === "playing" ||
+          game.state.status === "finished") && (
+          <Gameplay
+            gameName={gameName}
+            inGame={inGame}
+            players={game.players}
+            gameState={game.state}
+            handleSetGameState={handleSetGameState}
+            previousRound={game.state.history[game.state.history.length - 1]}
+            rounds={game.state.rounds}
+            isPlayer1={
+              game.players.player1 && game.players.player1.id === user.id
+                ? true
+                : false
+            }
+          />
+        )}
       </Box>
 
       <StartGameButton

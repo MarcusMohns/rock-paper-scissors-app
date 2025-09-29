@@ -23,7 +23,7 @@ const ActionButtons = ({
   // TODO Move handle lose game into here and make it disabled if we havnt recieved "OK" from callback etc
 
   return (
-    <Stack direction="row" gap={2}>
+    <Stack direction="row" gap={1}>
       <Button
         onClick={() => handleLoseGame(gameName, user)}
         variant="contained"

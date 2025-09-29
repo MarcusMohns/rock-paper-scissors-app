@@ -4,7 +4,13 @@ import type { MoveType } from "../../../../../../../../types";
 type PreviousMoveProps = {
   playerMove: MoveType;
 };
+const allowedMoves = ["rock", "paper", "scissors"];
+
 const PreviousMove = ({ playerMove }: PreviousMoveProps) => {
+  const safeMove = allowedMoves.includes(playerMove.move)
+    ? playerMove.move
+    : "rock";
+  // Defends against path traversal attacks
   return (
     <Box
       sx={{
@@ -21,8 +27,8 @@ const PreviousMove = ({ playerMove }: PreviousMoveProps) => {
       }}
     >
       <img
-        src={`/images/${playerMove.move}.png`}
-        alt={playerMove.move}
+        src={`/images/${safeMove}.png`}
+        alt={safeMove}
         width={30}
         height={30}
       />

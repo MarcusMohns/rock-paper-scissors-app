@@ -5,13 +5,14 @@ import Move from "./components/Move";
 type MoveDisplayProps = {
   round: RoundHistoryType;
   players: PlayersType;
+  isPlayer1: boolean;
 };
 
-const MoveDisplay = ({ round, players }: MoveDisplayProps) => {
+const MoveDisplay = ({ round, players, isPlayer1 }: MoveDisplayProps) => {
   if (!round || !players.player1 || !players.player2) return;
   return (
     <Stack
-      direction="row"
+      direction={isPlayer1 ? "column-reverse" : "column"}
       sx={{
         display: "flex",
         alignItems: "center",

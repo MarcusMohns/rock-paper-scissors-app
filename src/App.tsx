@@ -11,7 +11,7 @@ import { UserContext } from "./Context";
 import type { UserType, RoomResponseType } from "./types";
 import Navbar from "./navbar/Navbar.tsx";
 import Footer from "./Footer.tsx";
-import { Container, Box } from "@mui/material";
+import Box from "@mui/material/Box";
 import { defaultUser } from "./store.ts";
 import Room from "./room/Room.tsx";
 import Fade from "@mui/material/Fade";
@@ -103,13 +103,15 @@ export default function App() {
         <CssBaseline />
         {!isConnected && <InfoBar />}
         <Navbar user={user} handleSetUser={handleSetUser} />
-        <Container
+        <Box
           component="main"
-          maxWidth={false}
+          id="main"
           sx={{
             mt: 5,
+            px: { xs: 0, sm: 3 },
             backgroundColor: "background.default",
             minHeight: "100vh",
+            width: "100%",
             overflow: "hidden",
           }}
         >
@@ -120,7 +122,7 @@ export default function App() {
           ) : (
             room
           )}
-        </Container>
+        </Box>
         <Footer />
       </ThemeProvider>
     </UserContext>

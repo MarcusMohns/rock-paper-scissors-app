@@ -8,7 +8,13 @@ type MoveProps = {
   player: UserType;
 };
 
+const allowedChoices = ["rock", "paper", "scissors"];
+
 const Move = ({ playerChoice, player }: MoveProps) => {
+  const safeChoice = allowedChoices.includes(playerChoice)
+    ? playerChoice
+    : "rock";
+  // Defends against path traversal attacks
   return (
     <Zoom in={true}>
       <Box
@@ -34,12 +40,12 @@ const Move = ({ playerChoice, player }: MoveProps) => {
           {player.name}
         </Typography>
         <img
-          src={`/images/${playerChoice}.png`}
-          alt={playerChoice}
+          src={`/images/${safeChoice}.png`}
+          alt={safeChoice}
           width={50}
           height={50}
         />
-        <Typography variant="overline">{playerChoice}</Typography>
+        <Typography variant="overline">{safeChoice}</Typography>
       </Box>
     </Zoom>
   );

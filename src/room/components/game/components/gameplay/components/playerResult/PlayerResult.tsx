@@ -24,45 +24,46 @@ const PlayerResult = ({
     <Box
       sx={{
         display: "flex",
-        flexDirection: playerNum === 1 ? "row-reverse" : "row",
+        flexDirection: "row",
         alignItems: "center",
+        justifyContent: "space-around",
         backgroundColor: "primary.dark",
         height: "100%",
+        width: "100%",
         p: 2,
       }}
     >
       <Typography
-        variant="h2"
+        variant="h3"
         sx={{
           fontWeight: 900,
-          mx: 5,
           textAlign: "center",
           lineHeight: 1,
           userSelect: "none",
           textShadow: "1px 1px 2px rgba(0,0,0,0.2)",
-          fontSize: { xs: "2.5rem", sm: "3rem", md: "4rem" },
         }}
       >
         {playerScore}
+      </Typography>
+      <Typography
+        variant="h5"
+        sx={{
+          textAlign: "center",
+          overflow: "hidden",
+          textOverflow: "ellipsis",
+          fontWeight: 700,
+          width: { xs: "50%" },
+        }}
+      >
+        {playerName}
       </Typography>
       <Box
         sx={{
           display: "flex",
           flexDirection: "column",
-          alignItems: playerNum === 1 ? "flex-start" : "flex-end",
+          alignItems: { xs: "center", md: "flex-start" },
         }}
       >
-        <Typography
-          variant="overline"
-          sx={{
-            maxWidth: "100px",
-            overflow: "hidden",
-            textOverflow: "ellipsis",
-            fontWeight: 900,
-          }}
-        >
-          {playerName}
-        </Typography>
         <WinCounter roundQty={roundQty} playerMoves={playerMoves} />
         <Stack direction="row" spacing={1}>
           {playerMoves.map((playerMove, idx) => (
