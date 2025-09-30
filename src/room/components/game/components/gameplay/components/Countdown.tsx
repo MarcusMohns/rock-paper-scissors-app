@@ -39,21 +39,17 @@ const Countdown = ({ handleEndRound }: { handleEndRound: () => void }) => {
   }, [progress]);
 
   useEffect(() => {
-    const timerId = setTimeout(
-      () => handleEndRound(),
-      TIMEOUT_SECONDS * 1000 + 1000
-      // Add a 1 second buffer to show the last word
-    );
     const progressTimerId = setInterval(
       () =>
-        setProgress((prevProgress) =>
-          prevProgress > 0 ? prevProgress - 100 / TIMEOUT_SECONDS : 0
-        ),
+        setProgress((prevProgress) => {
+          if (prevProgress === 0) handleEndRound();
+          return prevProgress > 0 ? prevProgress - 100 / TIMEOUT_SECONDS : 0;
+        }),
       1000
     );
+
     return () => {
       clearInterval(progressTimerId);
-      clearTimeout(timerId);
     };
   }, [handleEndRound]);
 
