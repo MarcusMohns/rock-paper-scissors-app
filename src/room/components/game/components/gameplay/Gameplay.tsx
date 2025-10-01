@@ -37,6 +37,13 @@ const Gameplay = ({
 }: GameplayProps) => {
   const user = useContext(UserContext);
   const [showCountdown, setShowCountdown] = useState<boolean>(true);
+  const [playersReady, setPlayersReady] = useState<{
+    player1: boolean;
+    player2: boolean;
+  }>({
+    player1: false,
+    player2: false,
+  });
   const { player1, player2 } = gameResults({ rounds, players });
 
   const handleGameOver = useCallback(() => {
@@ -54,6 +61,24 @@ const Gameplay = ({
     setShowCountdown(bool);
   }, []);
 
+  const handlePlayersReadyForNextRound = useCallback(
+    (isPlayer1: boolean) => {
+      setPlayersReady((prevPlayersReady) => {
+        const newPlayersReady = isPlayer1
+          ? { ...prevPlayersReady, player1: true }
+          : { ...prevPlayersReady, player2: true };
+
+        if (newPlayersReady.player1 && newPlayersReady.player2) {
+          // If both are ready for the next round, start the countdown
+          setTimeout(() => handleSetShowCountdown(true), 3000);
+        }
+
+        return newPlayersReady;
+      });
+    },
+    [handleSetShowCountdown]
+  );
+
   const handleEndRound = useCallback(() => {
     // This is called at the end of countdown
     endRound({
@@ -63,14 +88,16 @@ const Gameplay = ({
       handleSetShowCountdown,
       handleSetGameState,
       handleGameOver,
+      handlePlayersReadyForNextRound,
     });
   }, [
     gameName,
     players,
     gameState,
     handleSetShowCountdown,
-    handleGameOver,
     handleSetGameState,
+    handleGameOver,
+    handlePlayersReadyForNextRound,
   ]);
 
   const handleSubmitChoice = useCallback(
@@ -89,10 +116,12 @@ const Gameplay = ({
 
   useEffect(() => {
     gamesSocket.on("choiceSubmitted", handleUpdateChoices);
+    gamesSocket.on("readyForNextRound", handlePlayersReadyForNextRound);
     return () => {
       gamesSocket.off("choiceSubmitted", handleUpdateChoices);
+      gamesSocket.off("readyForNextRound", handlePlayersReadyForNextRound);
     };
-  }, [handleSetGameState, handleUpdateChoices]);
+  }, [handleUpdateChoices, handlePlayersReadyForNextRound]);
 
   if (players.player1 === null || players.player2 === null) {
     return <Box>No players found</Box>;

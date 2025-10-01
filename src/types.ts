@@ -78,6 +78,12 @@ export type GameStateResponseType = {
   gameState: GameStateType | null;
 };
 
+export type EndRoundStateResponseType = {
+  status: string;
+  gameState: GameStateType | null;
+  isPlayer1: boolean;
+};
+
 export type StatusType = "waiting" | "playing" | "finished";
 
 export type GameType = {

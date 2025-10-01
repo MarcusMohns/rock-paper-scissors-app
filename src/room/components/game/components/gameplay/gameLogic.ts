@@ -2,10 +2,10 @@ import type {
   RoundType,
   PlayersType,
   GameStateType,
-  GameStateResponseType,
   ChoiceSubmittedResponseType,
   UserType,
   MoveType,
+  EndRoundStateResponseType,
 } from "../../../../../types";
 import { gamesSocket } from "../../../../../socketio/socket";
 export const getWinnerOfRound = (round: RoundType, players: PlayersType) => {
@@ -66,6 +66,7 @@ interface endRoundProps {
   gameState: GameStateType;
   handleSetShowCountdown: (bool: boolean) => void;
   handleSetGameState: (gameState: GameStateType) => void;
+  handlePlayersReadyForNextRound: (isPlayer1: boolean) => void;
   handleGameOver: () => void;
 }
 
@@ -76,6 +77,7 @@ export const endRound = ({
   handleSetShowCountdown,
   handleSetGameState,
   handleGameOver,
+  handlePlayersReadyForNextRound,
 }: endRoundProps) => {
   handleSetShowCountdown(false);
   const round = gameState.rounds[gameState.currRound - 1];
@@ -122,16 +124,13 @@ export const endRound = ({
     "endRound",
     gameName,
     updatedGameState,
-    (response: GameStateResponseType) => {
+    (response: EndRoundStateResponseType) => {
       if (response.status === "ok" && response.gameState) {
         handleSetGameState(response.gameState);
-        console.log(response.gameState);
         if (response.gameState.status === "finished") {
           handleGameOver();
         } else {
-          setTimeout(() => {
-            handleSetShowCountdown(true);
-          }, 3000);
+          handlePlayersReadyForNextRound(response.isPlayer1);
         }
       } else {
         // todo error handling
