@@ -13,7 +13,7 @@ const allowedChoices = ["rock", "paper", "scissors"];
 const Move = ({ playerChoice, player }: MoveProps) => {
   const safeChoice = allowedChoices.includes(playerChoice)
     ? playerChoice
-    : "rock";
+    : "none";
   // Defends against path traversal attacks
   return (
     <Zoom in={true}>
