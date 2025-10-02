@@ -6,7 +6,8 @@ import WinCounter from "./components/WinCounter";
 import PreviousMove from "./components/PreviousMove";
 
 type PlayerResultProps = {
-  playerNum: number;
+  elementIndex: number;
+  isPlayer1: boolean;
   playerName: string;
   playerMoves: MoveType[];
   playerScore: number;
@@ -14,7 +15,8 @@ type PlayerResultProps = {
 };
 
 const PlayerResult = ({
-  playerNum,
+  elementIndex,
+  isPlayer1,
   playerName,
   playerMoves,
   playerScore,
@@ -26,7 +28,7 @@ const PlayerResult = ({
         display: "flex",
         flexDirection: "row",
         alignItems: "center",
-        justifyContent: "space-around",
+        justifyContent: "space-between",
         backgroundColor: "primary.dark",
         height: "100%",
         width: "100%",
@@ -45,35 +47,45 @@ const PlayerResult = ({
       >
         {playerScore}
       </Typography>
-      <Typography
-        variant="h5"
-        sx={{
-          textAlign: "center",
-          overflow: "hidden",
-          textOverflow: "ellipsis",
-          fontWeight: 700,
-          width: { xs: "50%" },
-        }}
-      >
-        {playerName}
-      </Typography>
       <Box
         sx={{
           display: "flex",
-          flexDirection: "column",
-          alignItems: { xs: "center", md: "flex-start" },
+          flexDirection: isPlayer1
+            ? elementIndex === 1
+              ? "column-reverse"
+              : "column"
+            : elementIndex === 2
+            ? "column-reverse"
+            : "column",
+          // Basically puts the PreviousMoves closest to the board no matter which player it is
+          alignItems: "center",
+          justifyContent: "center",
+          width: { xs: "50%" },
         }}
       >
-        <WinCounter roundQty={roundQty} playerMoves={playerMoves} />
+        <Typography
+          variant="h5"
+          sx={{
+            textAlign: "center",
+            overflow: "hidden",
+            textOverflow: "ellipsis",
+            fontWeight: 700,
+            width: { xs: "50%" },
+          }}
+        >
+          {playerName}
+        </Typography>
         <Stack direction="row" spacing={1}>
           {playerMoves.map((playerMove, idx) => (
             <PreviousMove
-              key={`previous-move-${playerNum}-${idx}`}
+              key={`previous-move-${elementIndex}-${idx}`}
               playerMove={playerMove}
             />
           ))}
         </Stack>
       </Box>
+
+      <WinCounter roundQty={roundQty} playerMoves={playerMoves} />
     </Box>
   );
 };

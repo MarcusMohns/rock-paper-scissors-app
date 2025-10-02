@@ -25,6 +25,7 @@ const Players = ({ players, winner }: PlayersProps) => {
         display: "flex",
         alignItems: "center",
         justifyContent: "center",
+        py: { xs: 6, md: 0 },
       }}
     >
       <Player player={players.player1} winner={player1Won} />

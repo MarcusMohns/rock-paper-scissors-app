@@ -23,7 +23,7 @@ const PreviousMove = ({ playerMove }: PreviousMoveProps) => {
         justifyContent: "center",
         boxShadow: 1,
         border: playerMove.won ? "2px solid" : "2px solid transparent",
-        borderColor: playerMove.won ? "success.main" : "transparent",
+        borderColor: playerMove.won ? "success.dark" : "error.main",
       }}
     >
       <img

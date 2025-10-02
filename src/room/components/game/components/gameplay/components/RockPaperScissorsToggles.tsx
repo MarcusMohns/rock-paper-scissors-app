@@ -39,16 +39,21 @@ const RockPaperScissorsToggle = ({
       name={value}
       color="secondary"
       variant="contained"
+      size="large"
       sx={{
         display: "flex",
-        minWidth: "150px",
+        minWidth: { xs: "100px", sm: "150px" },
+        minHeight: { xs: "50px", sm: "60px" },
+        p: 1,
+        px: { xs: 0, sm: 2 },
+        flexDirection: { xs: "column", sm: "row" },
+        alignItems: "center",
+        justifyContent: "center",
         border: selected === value ? "2px solid #000" : "2px solid transparent",
       }}
-      endIcon={
-        <img src={`/images/${value}.png`} alt={value} width={50} height={50} />
-      }
     >
       <Typography variant="subtitle2">{value}</Typography>
+      <img src={`/images/${value}.png`} alt={value} width={30} height={30} />
     </Button>
   );
 
@@ -56,6 +61,10 @@ const RockPaperScissorsToggle = ({
     <Box
       aria-label="rock paper scissors"
       sx={{
+        position: { sm: "static", xs: "fixed" }, // "fixed",
+        backgroundColor: "background.paper",
+        zIndex: 1,
+        bottom: 0,
         display: "flex",
         justifyContent: "center",
         alignItems: "center",
@@ -64,8 +73,7 @@ const RockPaperScissorsToggle = ({
         border: "none",
         p: 2,
         gap: 3,
-        borderTop: "2px solid",
-        borderColor: "divider",
+        borderTop: "1px solid #666",
       }}
     >
       <Zoom in={display} timeout={300}>

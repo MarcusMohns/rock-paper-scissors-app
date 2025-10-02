@@ -15,6 +15,7 @@ import {
   grey,
   lightBlue,
   orange,
+  brown,
 } from "@mui/material/colors";
 
 export const darkTheme = createTheme({
@@ -67,19 +68,19 @@ export const lightTheme = createTheme({
     mode: "light",
 
     background: {
-      default: amber[50],
-      paper: amber[200],
+      default: "#fff",
+      paper: "#ffd2b4",
     },
     primary: {
-      main: amber[100],
-      light: amber[50],
-      dark: amber[200],
+      main: "#ffe7d8",
+      light: "#fff0e6",
+      dark: "#f0bc9c",
       contrastText: "#000",
     },
     secondary: {
-      main: blueGrey[50],
-      light: indigo[50],
-      dark: blueGrey[100],
+      main: "#eeb18b",
+      light: "#fccdb0",
+      dark: "#c4855e",
       contrastText: "#000",
     },
     info: {

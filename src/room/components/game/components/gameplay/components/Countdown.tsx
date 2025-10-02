@@ -66,14 +66,7 @@ const Countdown = ({ handleEndRound }: { handleEndRound: () => void }) => {
       >
         <Box sx={{ my: 1, width: "100%", textAlign: "center" }}>
           <Zoom in key={word} timeout={400}>
-            <Typography
-              variant="h4"
-              key={word}
-              sx={{
-                color: "white",
-                textShadow: "1px 1px 2px black",
-              }}
-            >
+            <Typography variant="h4" key={word}>
               {word}
             </Typography>
           </Zoom>

@@ -141,8 +141,9 @@ const Game = ({ gameName }: GameProps) => {
           alignItems: "center",
           width: "100%",
           flexGrow: 1,
-          p: 5,
+          p: { xs: 0, sm: 5 },
         }}
+        gap={2}
       >
         <Players players={game.players} winner={game.state.winner} />
         {(game.state.status === "playing" ||

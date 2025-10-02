@@ -37,7 +37,7 @@ const Gameplay = ({
 }: GameplayProps) => {
   const user = useContext(UserContext);
   const [showCountdown, setShowCountdown] = useState<boolean>(true);
-  const [playersReady, setPlayersReady] = useState<{
+  const [, setPlayersReady] = useState<{
     player1: boolean;
     player2: boolean;
   }>({
@@ -72,7 +72,6 @@ const Gameplay = ({
           // If both are ready for the next round, start the countdown
           setTimeout(() => handleSetShowCountdown(true), 3000);
         }
-
         return newPlayersReady;
       });
     },
@@ -134,7 +133,7 @@ const Gameplay = ({
         flexDirection: "column",
         alignItems: "center",
         justifyContent: "center",
-        width: { xs: "100%", lg: "80%" },
+        width: { xs: "100%", xl: "70%" }, // "100%",
       }}
       gap={5}
     >
@@ -153,7 +152,8 @@ const Gameplay = ({
         }}
       >
         <PlayerResult
-          playerNum={1}
+          elementIndex={1}
+          isPlayer1={isPlayer1}
           playerName={players.player1.name}
           playerMoves={player1.moves}
           playerScore={player1.score}
@@ -196,7 +196,8 @@ const Gameplay = ({
           )}
         </Box>
         <PlayerResult
-          playerNum={2}
+          elementIndex={2}
+          isPlayer1={isPlayer1}
           playerName={players.player2.name}
           playerMoves={player2.moves}
           playerScore={player2.score}
