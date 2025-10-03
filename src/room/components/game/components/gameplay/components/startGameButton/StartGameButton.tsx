@@ -12,10 +12,7 @@ type StartGameButtonProps = {
   gameName: string;
   handleShowIngameCountdown: (bool: boolean) => void;
 };
-const StartGameButton = ({
-  gameName,
-  handleShowIngameCountdown,
-}: StartGameButtonProps) => {
+const StartGameButton = ({ gameName }: StartGameButtonProps) => {
   const [error, setError] = useState<ErrorType>({
     status: false,
     message: "",
@@ -67,7 +64,6 @@ const StartGameButton = ({
         {countdownActive ? (
           <StartGameCountdown
             handleSetCountdownActive={handleSetCountdownActive}
-            handleShowIngameCountdown={handleShowIngameCountdown}
             gameName={gameName}
           />
         ) : (

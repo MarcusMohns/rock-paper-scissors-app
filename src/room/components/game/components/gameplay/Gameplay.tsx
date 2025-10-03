@@ -39,6 +39,7 @@ const Gameplay = ({
   const user = useContext(UserContext);
   const [showIngameCountdown, setShowIngameCountdown] =
     useState<boolean>(false);
+
   const [, setPlayersReady] = useState<{
     player1: boolean;
     player2: boolean;
@@ -116,18 +117,19 @@ const Gameplay = ({
   );
 
   useEffect(() => {
-    console.log(showIngameCountdown, "showingamecountdown");
+    if (gameState.status === "playing") {
+      setShowIngameCountdown(true);
+    }
+  }, [gameState.status]);
+
+  useEffect(() => {
     gamesSocket.on("choiceSubmitted", handleUpdateChoices);
     gamesSocket.on("readyForNextRound", handlePlayersReadyForNextRound);
     return () => {
       gamesSocket.off("choiceSubmitted", handleUpdateChoices);
       gamesSocket.off("readyForNextRound", handlePlayersReadyForNextRound);
     };
-  }, [
-    handleUpdateChoices,
-    handlePlayersReadyForNextRound,
-    showIngameCountdown,
-  ]);
+  }, [handleUpdateChoices, handlePlayersReadyForNextRound]);
 
   if (players.player1 === null || players.player2 === null) {
     return <Box>Not enough players</Box>;
