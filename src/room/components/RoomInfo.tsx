@@ -18,7 +18,7 @@ const RoomInfo = ({
         justifyContent: "flex-start",
         borderRadius: 1,
         mt: 1,
-        backgroundColor: "background.default",
+        backgroundColor: "background.paper",
         width: { xs: "max-content", xl: "min-content" },
       }}
     >

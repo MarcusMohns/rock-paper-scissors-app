@@ -116,16 +116,21 @@ const Gameplay = ({
   );
 
   useEffect(() => {
+    console.log(showIngameCountdown, "showingamecountdown");
     gamesSocket.on("choiceSubmitted", handleUpdateChoices);
     gamesSocket.on("readyForNextRound", handlePlayersReadyForNextRound);
     return () => {
       gamesSocket.off("choiceSubmitted", handleUpdateChoices);
       gamesSocket.off("readyForNextRound", handlePlayersReadyForNextRound);
     };
-  }, [handleUpdateChoices, handlePlayersReadyForNextRound]);
+  }, [
+    handleUpdateChoices,
+    handlePlayersReadyForNextRound,
+    showIngameCountdown,
+  ]);
 
   if (players.player1 === null || players.player2 === null) {
-    return <Box>No players found</Box>;
+    return <Box>Not enough players</Box>;
   }
 
   return (
@@ -137,7 +142,6 @@ const Gameplay = ({
         justifyContent: "center",
         width: { xs: "100%", xl: "70%" }, // "100%",
       }}
-      gap={5}
     >
       <Box
         sx={{
@@ -213,9 +217,8 @@ const Gameplay = ({
           roundQty={rounds.length}
         />
       </Box>
-
       <RockPaperScissorsToggle
-        display={inGame}
+        display={inGame && gameState.status === "playing"}
         handleSubmitChoice={handleSubmitChoice}
         history={gameState.history}
       />

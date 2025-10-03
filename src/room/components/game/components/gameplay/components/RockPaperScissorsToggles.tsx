@@ -62,18 +62,16 @@ const RockPaperScissorsToggle = ({
       aria-label="rock paper scissors"
       sx={{
         position: { sm: "static", xs: "fixed" }, // "fixed",
-        backgroundColor: "background.paper",
+        backgroundColor: { sm: "background.default", xs: "background.paper" }, //"background.paper",
         zIndex: 1,
         bottom: 0,
         display: "flex",
         justifyContent: "center",
         alignItems: "center",
         width: "100%",
-        minWidth: "500px",
         border: "none",
         p: 2,
         gap: 3,
-        borderTop: "1px solid #666",
       }}
     >
       <Zoom in={display} timeout={300}>

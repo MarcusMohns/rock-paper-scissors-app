@@ -107,9 +107,9 @@ export default function App() {
           component="main"
           id="main"
           sx={{
-            mt: 5,
+            pt: 5,
             px: { xs: 0, sm: 3 },
-            backgroundColor: "background.default",
+            backgroundColor: "background.paper",
             minHeight: "100vh",
             width: "100%",
             overflow: "hidden",

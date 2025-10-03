@@ -3,9 +3,9 @@ import { useState, useEffect, useCallback } from "react";
 import CircularProgress from "@mui/material/CircularProgress";
 import Box from "@mui/material/Box";
 import { Typography } from "@mui/material";
-import { socket, gamesSocket } from "../../../../../../socketio/socket";
+import { socket, gamesSocket } from "../../../../../../../../socketio/socket";
 import Zoom from "@mui/material/Zoom";
-import { handleStartGame } from "../../../gameSocketHandlers";
+import { handleStartGame } from "../../../../../gameSocketHandlers";
 
 type StartGameButtonProps = {
   handleSetCountdownActive: (active: boolean) => void;

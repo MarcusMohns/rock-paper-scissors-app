@@ -114,7 +114,7 @@ const Room = ({ roomName, joinRoom }: RoomType) => {
               width: { xs: "100%", lg: "50%" },
               height: "100%",
               display: "flex",
-              backgroundColor: "background.paper",
+              backgroundColor: "background.default",
               borderRadius: 1,
             }}
           >
