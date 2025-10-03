@@ -64,7 +64,7 @@ interface endRoundProps {
   gameName: string;
   players: PlayersType;
   gameState: GameStateType;
-  handleSetShowCountdown: (bool: boolean) => void;
+  handleShowIngameCountdown: (bool: boolean) => void;
   handleSetGameState: (gameState: GameStateType) => void;
   handlePlayersReadyForNextRound: (isPlayer1: boolean) => void;
   handleGameOver: () => void;
@@ -74,12 +74,12 @@ export const endRound = ({
   gameName,
   players,
   gameState,
-  handleSetShowCountdown,
+  handleShowIngameCountdown,
   handleSetGameState,
   handleGameOver,
   handlePlayersReadyForNextRound,
 }: endRoundProps) => {
-  handleSetShowCountdown(false);
+  handleShowIngameCountdown(false);
   const round = gameState.rounds[gameState.currRound - 1];
   const roundWinner = getWinnerOfRound(round, players);
   if (!round || !roundWinner || roundWinner === "error") return "error";

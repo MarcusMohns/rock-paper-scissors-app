@@ -15,7 +15,6 @@ import { handleResetGame } from "./gameSocketHandlers";
 import Gameplay from "./components/gameplay/Gameplay";
 import CombatLog from "./components/gameplay/components/CombatLog";
 import Stack from "@mui/material/Stack";
-import StartGameButton from "./components/startGameButton/StartGameButton";
 type GameProps = {
   gameName: string;
 };
@@ -143,11 +142,16 @@ const Game = ({ gameName }: GameProps) => {
           flexGrow: 1,
           p: { xs: 0, sm: 5 },
         }}
-        gap={2}
       >
         <Players players={game.players} winner={game.state.winner} />
-        {(game.state.status === "playing" ||
-          game.state.status === "finished") && (
+        <Box
+          sx={{
+            display: "flex",
+            flexDirection: "column",
+            alignItems: "center",
+            width: "100%",
+          }}
+        >
           <Gameplay
             gameName={gameName}
             inGame={inGame}
@@ -162,13 +166,8 @@ const Game = ({ gameName }: GameProps) => {
                 : false
             }
           />
-        )}
+        </Box>
       </Box>
-
-      <StartGameButton
-        display={inGame && game.state.status === "waiting"}
-        gameName={gameName}
-      />
     </Box>
   );
 };

@@ -14,6 +14,7 @@ import { endRound, submitChoice, gameResults } from "./gameLogic";
 import MoveDisplay from "./components/moveDisplay/MoveDisplay";
 import PlayerResult from "./components/playerResult/PlayerResult";
 import Typography from "@mui/material/Typography";
+import StartGameButton from "./components/startGameButton/StartGameButton";
 
 type GameplayProps = {
   gameName: string;
@@ -36,7 +37,8 @@ const Gameplay = ({
   isPlayer1,
 }: GameplayProps) => {
   const user = useContext(UserContext);
-  const [showCountdown, setShowCountdown] = useState<boolean>(true);
+  const [showIngameCountdown, setShowIngameCountdown] =
+    useState<boolean>(false);
   const [, setPlayersReady] = useState<{
     player1: boolean;
     player2: boolean;
@@ -47,7 +49,7 @@ const Gameplay = ({
   const { player1, player2 } = gameResults({ rounds, players });
 
   const handleGameOver = useCallback(() => {
-    setShowCountdown(false);
+    setShowIngameCountdown(false);
   }, []);
 
   const handleUpdateChoices = useCallback(
@@ -57,8 +59,8 @@ const Gameplay = ({
     [gameState, handleSetGameState]
   );
 
-  const handleSetShowCountdown = useCallback((bool: boolean) => {
-    setShowCountdown(bool);
+  const handleShowIngameCountdown = useCallback((bool: boolean) => {
+    setShowIngameCountdown(bool);
   }, []);
 
   const handlePlayersReadyForNextRound = useCallback(
@@ -70,12 +72,12 @@ const Gameplay = ({
 
         if (newPlayersReady.player1 && newPlayersReady.player2) {
           // If both are ready for the next round, start the countdown
-          setTimeout(() => handleSetShowCountdown(true), 3000);
+          setTimeout(() => handleShowIngameCountdown(true), 3000);
         }
         return newPlayersReady;
       });
     },
-    [handleSetShowCountdown]
+    [handleShowIngameCountdown]
   );
 
   const handleEndRound = useCallback(() => {
@@ -84,7 +86,7 @@ const Gameplay = ({
       gameName,
       players,
       gameState,
-      handleSetShowCountdown,
+      handleShowIngameCountdown,
       handleSetGameState,
       handleGameOver,
       handlePlayersReadyForNextRound,
@@ -93,7 +95,7 @@ const Gameplay = ({
     gameName,
     players,
     gameState,
-    handleSetShowCountdown,
+    handleShowIngameCountdown,
     handleSetGameState,
     handleGameOver,
     handlePlayersReadyForNextRound,
@@ -183,7 +185,13 @@ const Gameplay = ({
             minHeight: "350px",
           }}
         >
-          {showCountdown ? (
+          {!showIngameCountdown && inGame && gameState.status === "waiting" && (
+            <StartGameButton
+              handleShowIngameCountdown={handleShowIngameCountdown}
+              gameName={gameName}
+            />
+          )}
+          {showIngameCountdown && gameState.status === "playing" ? (
             <Countdown handleEndRound={handleEndRound} />
           ) : (
             previousRound && (
@@ -195,6 +203,7 @@ const Gameplay = ({
             )
           )}
         </Box>
+
         <PlayerResult
           elementIndex={2}
           isPlayer1={isPlayer1}
@@ -204,6 +213,7 @@ const Gameplay = ({
           roundQty={rounds.length}
         />
       </Box>
+
       <RockPaperScissorsToggle
         display={inGame}
         handleSubmitChoice={handleSubmitChoice}

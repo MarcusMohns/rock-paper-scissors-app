@@ -17,7 +17,7 @@ import {
   orange,
   brown,
 } from "@mui/material/colors";
-
+import { createTheme } from "@mui/material/styles";
 export const darkTheme = createTheme({
   typography: {
     fontFamily: "Nunito, monospace, Segoe UI,Raleway",
@@ -68,19 +68,20 @@ export const lightTheme = createTheme({
     mode: "light",
 
     background: {
-      default: "#fff",
-      paper: "#ffd2b4",
+      default: "#ffffff",
+      paper: "#d6caa7ff",
+      // paper: "#dda799",
     },
     primary: {
-      main: "#ffe7d8",
-      light: "#fff0e6",
-      dark: "#f0bc9c",
+      main: "#ffebc4ff",
+      light: "#ffffff",
+      dark: "#cfd8d8",
       contrastText: "#000",
     },
     secondary: {
-      main: "#eeb18b",
-      light: "#fccdb0",
-      dark: "#c4855e",
+      main: "#DDE5FF",
+      light: "#ffffff",
+      dark: "#e0e0e0",
       contrastText: "#000",
     },
     info: {
@@ -96,5 +97,3 @@ export const lightTheme = createTheme({
     },
   },
 });
-
-import { createTheme } from "@mui/material/styles";

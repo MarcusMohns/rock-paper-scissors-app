@@ -9,12 +9,14 @@ import { handleStartGame } from "../../../gameSocketHandlers";
 
 type StartGameButtonProps = {
   handleSetCountdownActive: (active: boolean) => void;
+  handleShowIngameCountdown: (bool: boolean) => void;
   gameName: string;
 };
 const PROGRESS_STEP = 20;
 
 const StartGameCountdown = ({
   handleSetCountdownActive,
+  handleShowIngameCountdown,
   gameName,
 }: StartGameButtonProps) => {
   const [progress, setProgress] = useState<number>(100);
@@ -22,7 +24,8 @@ const StartGameCountdown = ({
   const startGame = useCallback(() => {
     handleStartGame(gameName);
     handleSetCountdownActive(false);
-  }, [handleSetCountdownActive, gameName]);
+    handleShowIngameCountdown(true);
+  }, [handleSetCountdownActive, handleShowIngameCountdown, gameName]);
 
   const cancelCountdown = useCallback(() => {
     gamesSocket.emit("cancelGameCountdown", gameName);

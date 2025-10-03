@@ -1,18 +1,21 @@
 import Button from "@mui/material/Button";
-import TimedErrorMsg from "../../../../../components/TimedErrorMsg";
+import TimedErrorMsg from "../../../../../../../components/TimedErrorMsg";
 import { useCallback, useState, useEffect } from "react";
-import type { ErrorType, ResponseType } from "../../../../../types";
-import { gamesSocket, socket } from "../../../../../socketio/socket";
+import type { ErrorType, ResponseType } from "../../../../../../../types";
+import { gamesSocket, socket } from "../../../../../../../socketio/socket";
 import Box from "@mui/material/Box";
 import StartGameCountdown from "./components/StartGameCountdown";
 import Zoom from "@mui/material/Zoom";
 import PlayArrowIcon from "@mui/icons-material/PlayArrow";
 
 type StartGameButtonProps = {
-  display: boolean;
   gameName: string;
+  handleShowIngameCountdown: (bool: boolean) => void;
 };
-const StartGameButton = ({ display, gameName }: StartGameButtonProps) => {
+const StartGameButton = ({
+  gameName,
+  handleShowIngameCountdown,
+}: StartGameButtonProps) => {
   const [error, setError] = useState<ErrorType>({
     status: false,
     message: "",
@@ -54,18 +57,17 @@ const StartGameButton = ({ display, gameName }: StartGameButtonProps) => {
   }, [startCountdownHandler]);
 
   return (
-    <Zoom in={display}>
+    <Zoom in={true}>
       <Box
         sx={{
           display: "flex",
           justifyContent: "center",
-          minHeight: "20%",
-          mb: 15,
         }}
       >
         {countdownActive ? (
           <StartGameCountdown
             handleSetCountdownActive={handleSetCountdownActive}
+            handleShowIngameCountdown={handleShowIngameCountdown}
             gameName={gameName}
           />
         ) : (
