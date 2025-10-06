@@ -71,7 +71,7 @@ const Lobby = ({ handleSetInRoom, handleOpenMenu }: LobbyProps) => {
       <Button
         onClick={handleOpenMenu}
         color="info"
-        variant="outlined"
+        variant="contained"
         size="large"
         sx={{
           width: "max-content",
@@ -89,10 +89,6 @@ const Lobby = ({ handleSetInRoom, handleOpenMenu }: LobbyProps) => {
           p: { xs: 0 },
           mt: 8,
           gap: { xs: 2, lg: 20 },
-          backgroundImage: "url('images/pattern.svg')",
-          backgroundRepeat: "no-repeat",
-          backgroundSize: "cover",
-          backgroundPosition: "center",
         }}
       >
         <LobbyRoomList rooms={rooms} handleSetInRoom={handleSetInRoom} />

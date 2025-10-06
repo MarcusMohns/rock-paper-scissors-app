@@ -105,6 +105,7 @@ const Game = ({ gameName }: GameProps) => {
         minHeight: { xs: "100vh", lg: "80vh" },
         borderRadius: 2,
         backgroundColor: "background.paper",
+        boxShadow: 3,
       }}
     >
       <Stack

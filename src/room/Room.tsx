@@ -73,7 +73,7 @@ const Room = ({ roomName, joinRoom }: RoomType) => {
       <Button
         onClick={backToLobby}
         color="info"
-        variant="outlined"
+        variant="contained"
         size="large"
         sx={{
           width: "max-content",
@@ -115,6 +115,7 @@ const Room = ({ roomName, joinRoom }: RoomType) => {
               height: "100%",
               display: "flex",
               backgroundColor: "background.paper",
+              boxShadow: 3,
               borderRadius: 1,
             }}
           >

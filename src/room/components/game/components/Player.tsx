@@ -13,12 +13,18 @@ type PlayerProps = {
 const Player = ({ player, winner }: PlayerProps) => {
   const playerStyles = {
     display: "flex",
-    flexDirection: "column",
+    flexDirection: "row",
     alignItems: "center",
+    justifyContent: "center",
+    backgroundColor: "primary.main",
+    p: 2,
+    boxShadow: 1,
+    borderRadius: 2,
+    width: "200px",
   };
   const winnerStyles = {
     ...playerStyles,
-    border: "5px solid",
+    border: "2px solid",
     borderColor: "success.light",
   };
   return player ? (
@@ -38,16 +44,7 @@ const Player = ({ player, winner }: PlayerProps) => {
       )}
       <Zoom in={true}>
         <Box
-          sx={{
-            display: "flex",
-            flexDirection: "row",
-            alignItems: "center",
-            justifyContent: "center",
-            backgroundColor: "primary.main",
-            p: 2,
-            boxShadow: 1,
-            borderRadius: 2,
-          }}
+          sx={{ display: "flex", flexDirection: "row", alignItems: "center" }}
         >
           <UserAvatar user={player} />
           <Typography
@@ -55,6 +52,7 @@ const Player = ({ player, winner }: PlayerProps) => {
               overflow: "hidden",
               textOverflow: "ellipsis",
               maxWidth: "100px",
+              ml: 1,
             }}
           >
             {player.name}
@@ -63,26 +61,12 @@ const Player = ({ player, winner }: PlayerProps) => {
       </Zoom>
     </Box>
   ) : (
-    <Box sx={playerStyles}>
-      <Zoom in={true}>
-        <Box
-          sx={{
-            display: "flex",
-            flexDirection: "row",
-            alignItems: "center",
-            justifyContent: "center",
-            backgroundColor: "primary.dark",
-            p: 2,
-            boxShadow: 1,
-            borderRadius: 2,
-            width: "150px",
-          }}
-        >
-          <ChairAltIcon fontSize="large" />
-          <Typography>Open</Typography>
-        </Box>
-      </Zoom>
-    </Box>
+    <Zoom in={true}>
+      <Box sx={playerStyles}>
+        <ChairAltIcon fontSize="large" />
+        <Typography>Open</Typography>
+      </Box>
+    </Zoom>
   );
 };
 

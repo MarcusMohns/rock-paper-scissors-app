@@ -14,7 +14,8 @@ const MainMenu = ({ joinLobby, isConnected }: MainMenuType) => {
         flexDirection: "column",
         alignItems: "center",
         width: "100%",
-        mt: 5,
+        backgroundColor: "background.default",
+        pt: 15,
         minHeight: "100vh",
         grow: 1,
       }}
