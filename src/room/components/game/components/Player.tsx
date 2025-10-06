@@ -4,8 +4,6 @@ import ChairAltIcon from "@mui/icons-material/ChairAlt";
 import UserAvatar from "../../../../components/UserAvatar";
 import Zoom from "@mui/material/Zoom";
 import Box from "@mui/material/Box";
-import { UserContext } from "../../../../Context";
-import { useContext } from "react";
 
 type PlayerProps = {
   player: UserType | null;
