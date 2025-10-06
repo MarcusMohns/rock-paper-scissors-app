@@ -119,8 +119,16 @@ const Gameplay = ({
   useEffect(() => {
     if (gameState.status === "playing") {
       setShowIngameCountdown(true);
+    } else {
+      setShowIngameCountdown(false);
     }
   }, [gameState.status]);
+
+  useEffect(() => {
+    return () => {
+      setShowIngameCountdown(false);
+    };
+  }, []);
 
   useEffect(() => {
     gamesSocket.on("choiceSubmitted", handleUpdateChoices);
