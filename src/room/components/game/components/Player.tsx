@@ -13,19 +13,10 @@ type PlayerProps = {
 };
 
 const Player = ({ player, winner }: PlayerProps) => {
-  const user = useContext(UserContext);
   const playerStyles = {
-    p: 5,
-    width: { xs: "125px" },
-    height: { xs: "125px" },
-    // gör snyggare
     display: "flex",
     flexDirection: "column",
     alignItems: "center",
-    justifyContent: "center",
-    backgroundColor: "primary.main",
-    boxShadow: 1,
-    borderRadius: 2,
   };
   const winnerStyles = {
     ...playerStyles,
@@ -34,24 +25,30 @@ const Player = ({ player, winner }: PlayerProps) => {
   };
   return player ? (
     <Box sx={winner ? winnerStyles : playerStyles}>
-      {user.id === player.id && <Typography variant="overline">YOU</Typography>}
-      <Zoom in={winner}>
-        <Box
-          sx={{
-            position: "absolute",
-          }}
-        >
-          <Box sx={{ position: "relative", bottom: 30, right: 0, zIndex: 1 }}>
-            <img src="images/crown.png" alt="crown" width="32" height="32" />
+      {winner && (
+        <Zoom in={true}>
+          <Box
+            sx={{
+              position: "absolute",
+            }}
+          >
+            <Box sx={{ position: "relative", bottom: 30, right: 0, zIndex: 1 }}>
+              <img src="images/crown.png" alt="crown" width="32" height="32" />
+            </Box>
           </Box>
-        </Box>
-      </Zoom>
+        </Zoom>
+      )}
       <Zoom in={true}>
         <Box
           sx={{
             display: "flex",
-            flexDirection: "column",
+            flexDirection: "row",
             alignItems: "center",
+            justifyContent: "center",
+            backgroundColor: "primary.main",
+            p: 2,
+            boxShadow: 1,
+            borderRadius: 2,
           }}
         >
           <UserAvatar user={player} />
@@ -73,8 +70,14 @@ const Player = ({ player, winner }: PlayerProps) => {
         <Box
           sx={{
             display: "flex",
-            flexDirection: "column",
+            flexDirection: "row",
             alignItems: "center",
+            justifyContent: "center",
+            backgroundColor: "primary.dark",
+            p: 2,
+            boxShadow: 1,
+            borderRadius: 2,
+            width: "150px",
           }}
         >
           <ChairAltIcon fontSize="large" />
