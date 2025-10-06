@@ -86,7 +86,7 @@ export default function App() {
 
   const lobby = (
     <Fade in timeout={500}>
-      <Box sx={{ width: "100%" }}>
+      <Box sx={{ width: { xs: "100%", md: "80%" } }}>
         <Lobby
           handleSetInRoom={handleSetInRoom}
           handleOpenMenu={handleOpenMenu}
@@ -107,9 +107,12 @@ export default function App() {
           component="main"
           id="main"
           sx={{
+            display: "flex",
+            justifyContent: "center",
+            alignItems: "center",
             pt: 5,
             px: { xs: 0, sm: 3 },
-            backgroundColor: "background.paper",
+            backgroundColor: "background.default",
             minHeight: "100vh",
             width: "100%",
             overflow: "hidden",

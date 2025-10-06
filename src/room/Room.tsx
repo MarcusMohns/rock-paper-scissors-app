@@ -65,7 +65,7 @@ const Room = ({ roomName, joinRoom }: RoomType) => {
       sx={{
         display: "flex",
         flexDirection: "column",
-        width: "100%",
+        width: { xs: "100%", md: "80%" },
         height: "100%",
         justifyContent: "center",
       }}
@@ -95,10 +95,10 @@ const Room = ({ roomName, joinRoom }: RoomType) => {
           <Box
             className="game"
             sx={{
+              display: "flex",
               height: "100%",
               width: "100%",
-              display: "flex",
-              flexDirection: { xs: "column", xl: "row" },
+              flexDirection: "column",
             }}
           >
             <RoomInfo usersInRoom={usersInRoom} roomName={roomName} />
@@ -114,7 +114,7 @@ const Room = ({ roomName, joinRoom }: RoomType) => {
               width: { xs: "100%", lg: "50%" },
               height: "100%",
               display: "flex",
-              backgroundColor: "background.default",
+              backgroundColor: "background.paper",
               borderRadius: 1,
             }}
           >

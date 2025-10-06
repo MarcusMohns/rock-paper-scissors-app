@@ -67,7 +67,7 @@ const UserSettingsPopover = ({
           sx={{
             display: "flex",
             justifyContent: "space-between",
-            backgroundColor: "background.paper",
+            backgroundColor: "background.default",
           }}
         >
           <Typography
@@ -86,7 +86,7 @@ const UserSettingsPopover = ({
           sx={{
             p: 2,
             minHeight: "400px",
-            backgroundColor: "background.paper",
+            backgroundColor: "background.default",
             display: "flex",
             flexDirection: "column",
             gap: 2,

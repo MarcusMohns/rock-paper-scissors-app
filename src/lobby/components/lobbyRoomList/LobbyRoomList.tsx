@@ -24,7 +24,7 @@ const LobbyRoomList = ({ handleSetInRoom, rooms }: LobbyRoomListProps) => {
         borderRadius: 2,
         display: "flex",
         flexDirection: "column",
-        backgroundColor: "background.default",
+        backgroundColor: "background.paper",
         gap: 2,
         boxShadow: 1,
       }}

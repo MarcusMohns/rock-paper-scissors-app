@@ -104,7 +104,7 @@ const Game = ({ gameName }: GameProps) => {
         height: "100%",
         minHeight: { xs: "100vh", lg: "80vh" },
         borderRadius: 2,
-        backgroundColor: "background.default",
+        backgroundColor: "background.paper",
       }}
     >
       <Stack
@@ -144,29 +144,20 @@ const Game = ({ gameName }: GameProps) => {
         }}
       >
         <Players players={game.players} winner={game.state.winner} />
-        <Box
-          sx={{
-            display: "flex",
-            flexDirection: "column",
-            alignItems: "center",
-            width: "100%",
-          }}
-        >
-          <Gameplay
-            gameName={gameName}
-            inGame={inGame}
-            players={game.players}
-            gameState={game.state}
-            handleSetGameState={handleSetGameState}
-            previousRound={game.state.history[game.state.history.length - 1]}
-            rounds={game.state.rounds}
-            isPlayer1={
-              game.players.player1 && game.players.player1.id === user.id
-                ? true
-                : false
-            }
-          />
-        </Box>
+        <Gameplay
+          gameName={gameName}
+          inGame={inGame}
+          players={game.players}
+          gameState={game.state}
+          handleSetGameState={handleSetGameState}
+          previousRound={game.state.history[game.state.history.length - 1]}
+          rounds={game.state.rounds}
+          isPlayer1={
+            game.players.player1 && game.players.player1.id === user.id
+              ? true
+              : false
+          }
+        />
       </Box>
     </Box>
   );

@@ -8,7 +8,7 @@ const Footer = () => {
       sx={{
         height: "100px",
         width: "100%",
-        backgroundColor: "background.paper",
+        backgroundColor: "background.default",
         textAlign: { xs: "center", md: "start" },
         p: 15,
       }}

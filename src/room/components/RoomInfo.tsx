@@ -1,4 +1,4 @@
-import List from "@mui/material/List";
+import Box from "@mui/material/Box";
 import ListItem from "@mui/material/ListItem";
 import Typography from "@mui/material/Typography";
 import type { UserType } from "../../types";
@@ -10,41 +10,36 @@ const RoomInfo = ({
   usersInRoom: UserType[];
 }) => {
   return (
-    <List
+    <Box
       sx={{
         display: "flex",
-        flexDirection: "column",
-        alignItems: "flex-start",
+        flexDirection: "row",
         justifyContent: "flex-start",
+        alignItems: "center",
         borderRadius: 1,
         mt: 1,
-        backgroundColor: "background.paper",
-        width: { xs: "max-content", xl: "min-content" },
+        backgroundColor: "background.deafault",
+        gap: 3,
       }}
     >
-      <ListItem sx={{ width: "max-content" }}>
-        <Typography variant="body1"> Room name: {roomName}</Typography>
-      </ListItem>
-      <ListItem sx={{ width: "max-content" }}>
-        <Typography variant="subtitle2">Max users: 10</Typography>
-      </ListItem>
-      <ListItem
-        sx={{
-          justifyContent: "flex-start",
-          display: "flex",
-          flexDirection: "row",
-          alignItems: "center",
-          flexWrap: "wrap",
-        }}
-      >
-        <Typography variant="subtitle2">Users:</Typography>
+      <Typography variant="body1">Room name: {roomName}</Typography>
+      <Typography variant="subtitle1">Max users: 10</Typography>
+      <Box sx={{ display: "flex", flexDirection: "row" }}>
+        <Typography
+          variant="subtitle1"
+          sx={{
+            mr: 1,
+          }}
+        >
+          Users:
+        </Typography>
         {usersInRoom.map((user, idx) => (
           <Typography
-            variant="subtitle2"
+            variant="subtitle1"
             sx={{
-              ml: 0.5,
               overflow: "hidden",
               textOverflow: "ellipsis",
+              textTransform: "capitalize",
               maxWidth: "100px",
             }}
             key={user.name}
@@ -52,9 +47,8 @@ const RoomInfo = ({
             {usersInRoom.length === idx + 1 ? user.name : user.name + ", "}
           </Typography>
         ))}
-      </ListItem>
-      <ListItem></ListItem>
-    </List>
+      </Box>
+    </Box>
   );
 };
 

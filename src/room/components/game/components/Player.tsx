@@ -16,10 +16,9 @@ const Player = ({ player, winner }: PlayerProps) => {
   const user = useContext(UserContext);
   const playerStyles = {
     p: 5,
-    width: { xs: "125px", lg: "200px" },
-    height: { xs: "125px", lg: "200px" },
-    minWidth: "125px",
-    minHeight: "125px",
+    width: { xs: "125px" },
+    height: { xs: "125px" },
+    // gör snyggare
     display: "flex",
     flexDirection: "column",
     alignItems: "center",

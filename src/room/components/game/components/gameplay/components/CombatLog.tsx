@@ -81,7 +81,7 @@ const CombatLog = ({ log }: { log: string[] }) => {
                   borderRadius: 1,
                   textAlign: "center",
                   justifyContent: "center",
-                  bgcolor: "background.paper",
+                  bgcolor: "background.default",
                   my: 0.5,
                 }}
               >

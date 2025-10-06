@@ -30,7 +30,7 @@ const LobbyChat = ({ usersInLobby }: { usersInLobby: UserType[] }) => {
         height: "100%",
         p: 2,
         borderRadius: 2,
-        bgcolor: "background.default",
+        bgcolor: "background.paper",
         boxShadow: 1,
       }}
     >
