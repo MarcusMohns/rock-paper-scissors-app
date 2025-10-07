@@ -70,7 +70,7 @@ const Lobby = ({ handleSetInRoom, handleOpenMenu }: LobbyProps) => {
     >
       <Button
         onClick={handleOpenMenu}
-        color="info"
+        color="secondary"
         variant="contained"
         size="large"
         sx={{

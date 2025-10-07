@@ -23,9 +23,9 @@ const Move = ({ playerChoice, player }: MoveProps) => {
           flexDirection: "column",
           alignItems: "center",
           justifyContent: "center",
-          backgroundColor: "primary.dark",
+          backgroundColor: "primary.main",
           borderRadius: 2,
-          boxShadow: 1,
+          boxShadow: 2,
           minWidth: "150px",
         }}
       >

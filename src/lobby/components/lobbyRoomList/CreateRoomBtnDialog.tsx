@@ -64,7 +64,7 @@ const CreateRoomBtnDialog = ({
     <>
       <Button
         onClick={handleClickOpen}
-        color="secondary"
+        color="success"
         variant="contained"
         sx={{ mt: "auto", ml: "auto", width: "max-content" }}
         size="large"

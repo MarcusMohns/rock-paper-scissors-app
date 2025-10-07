@@ -67,16 +67,18 @@ const Room = ({ roomName, joinRoom }: RoomType) => {
         flexDirection: "column",
         width: { xs: "100%", md: "80%" },
         height: "100%",
+        pt: 5,
         justifyContent: "center",
       }}
     >
       <Button
         onClick={backToLobby}
-        color="info"
+        color="secondary"
         variant="contained"
         size="large"
         sx={{
           width: "max-content",
+          ml: { xs: 2, lg: 0 },
         }}
         startIcon={<ArrowCircleLeftRoundedIcon />}
       >
@@ -96,9 +98,9 @@ const Room = ({ roomName, joinRoom }: RoomType) => {
             className="game"
             sx={{
               display: "flex",
+              flexDirection: "column",
               height: "100%",
               width: "100%",
-              flexDirection: "column",
             }}
           >
             <RoomInfo usersInRoom={usersInRoom} roomName={roomName} />

@@ -44,7 +44,7 @@ const RockPaperScissorsToggle = ({
         display: "flex",
         minWidth: { xs: "100px", sm: "150px" },
         minHeight: { xs: "50px", sm: "60px" },
-        p: 1,
+        m: { xs: 1, sm: 2 },
         px: { xs: 0, sm: 2 },
         flexDirection: { xs: "column", sm: "row" },
         alignItems: "center",
@@ -61,17 +61,15 @@ const RockPaperScissorsToggle = ({
     <Box
       aria-label="rock paper scissors"
       sx={{
+        display: "flex",
         position: { sm: "static", xs: "fixed" }, // "fixed",
-        backgroundColor: { sm: "background.paper", xs: "secondary.dark" }, //"background.paper",
+        backgroundColor: { sm: "primary.dark", xs: "background.default" }, //"background.paper",
+        borderTop: "none",
         zIndex: 1,
         bottom: 0,
-        display: display ? "flex" : "none",
-        justifyContent: "center",
+        justifyContent: "space-around",
         alignItems: "center",
         width: "100%",
-        border: "none",
-        p: 2,
-        gap: 3,
       }}
     >
       <Zoom in={display} timeout={300}>

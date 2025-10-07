@@ -125,12 +125,6 @@ const Gameplay = ({
   }, [gameState.status]);
 
   useEffect(() => {
-    return () => {
-      setShowIngameCountdown(false);
-    };
-  }, []);
-
-  useEffect(() => {
     gamesSocket.on("choiceSubmitted", handleUpdateChoices);
     gamesSocket.on("readyForNextRound", handlePlayersReadyForNextRound);
     return () => {
@@ -138,10 +132,6 @@ const Gameplay = ({
       gamesSocket.off("readyForNextRound", handlePlayersReadyForNextRound);
     };
   }, [handleUpdateChoices, handlePlayersReadyForNextRound]);
-
-  if (players.player1 === null || players.player2 === null) {
-    return <Box>Not enough players</Box>;
-  }
 
   return (
     <Box
@@ -151,6 +141,8 @@ const Gameplay = ({
         alignItems: "center",
         justifyContent: "center",
         width: { xs: "100%", xl: "70%" }, // "100%",
+        boxShadow: { xs: 0, sm: 3 },
+        mt: 3,
       }}
     >
       <Box
@@ -161,20 +153,29 @@ const Gameplay = ({
           justifyContent: "center",
           minHeight: "200px",
           width: "100%",
-          backgroundColor: "primary.main",
-          boxShadow: 5,
-          m: 2,
           borderRadius: 2,
         }}
       >
-        <PlayerResult
-          elementIndex={1}
-          isPlayer1={isPlayer1}
-          playerName={players.player1.name}
-          playerMoves={player1.moves}
-          playerScore={player1.score}
-          roundQty={rounds.length}
-        />
+        {players.player1 ? (
+          <PlayerResult
+            elementIndex={1}
+            isPlayer1={isPlayer1}
+            playerName={players.player1.name}
+            playerMoves={player1.moves}
+            playerScore={player1.score}
+            roundQty={rounds.length}
+          />
+        ) : (
+          <PlayerResult
+            elementIndex={1}
+            isPlayer1={isPlayer1}
+            playerName="Player 1"
+            playerMoves={player1.moves}
+            playerScore={player1.score}
+            roundQty={rounds.length}
+          />
+        )}
+
         <Box
           sx={{
             display: "flex",
@@ -217,15 +218,25 @@ const Gameplay = ({
             )
           )}
         </Box>
-
-        <PlayerResult
-          elementIndex={2}
-          isPlayer1={isPlayer1}
-          playerName={players.player2.name}
-          playerMoves={player2.moves}
-          playerScore={player2.score}
-          roundQty={rounds.length}
-        />
+        {players.player2 ? (
+          <PlayerResult
+            elementIndex={2}
+            isPlayer1={isPlayer1}
+            playerName={players.player2.name}
+            playerMoves={player2.moves}
+            playerScore={player2.score}
+            roundQty={rounds.length}
+          />
+        ) : (
+          <PlayerResult
+            elementIndex={2}
+            isPlayer1={isPlayer1}
+            playerName="Player 2"
+            playerMoves={player2.moves}
+            playerScore={player2.score}
+            roundQty={rounds.length}
+          />
+        )}
       </Box>
       <RockPaperScissorsToggle
         display={inGame && gameState.status === "playing"}

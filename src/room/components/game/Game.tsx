@@ -103,9 +103,10 @@ const Game = ({ gameName }: GameProps) => {
         width: "100%",
         height: "100%",
         minHeight: { xs: "100vh", lg: "80vh" },
-        borderRadius: 2,
         backgroundColor: "background.paper",
         boxShadow: 3,
+        borderRadius: 1,
+        mt: 2,
       }}
     >
       <Stack
@@ -115,7 +116,6 @@ const Game = ({ gameName }: GameProps) => {
           flexDirection: "row",
           width: "100%",
           p: 1,
-          mb: 2,
           borderBottom: "1px solid",
           borderColor: "divider",
         }}

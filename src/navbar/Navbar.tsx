@@ -17,7 +17,7 @@ const Navbar = ({
     <Box sx={{ flexGrow: 1 }} component={"nav"}>
       <AppBar
         position="static"
-        sx={{ backgroundColor: "background.default", boxShadow: 0 }}
+        sx={{ backgroundColor: "background.default", boxShadow: 1 }}
       >
         <Toolbar>
           <Typography variant="h6" component="div" sx={{ flexGrow: 1 }}>

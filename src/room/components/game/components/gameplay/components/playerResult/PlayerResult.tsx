@@ -29,7 +29,7 @@ const PlayerResult = ({
         flexDirection: "row",
         alignItems: "center",
         justifyContent: "space-between",
-        backgroundColor: "primary.dark",
+        backgroundColor: "primary.main",
         height: "100%",
         width: "100%",
         p: 2,
@@ -57,7 +57,7 @@ const PlayerResult = ({
             : elementIndex === 2
             ? "column-reverse"
             : "column",
-          // Basically puts the PreviousMoves closest to the board no matter which player it is
+          // Puts PreviousMoves closest to the board no matter which player it is
           alignItems: "center",
           justifyContent: "center",
           width: { xs: "50%" },

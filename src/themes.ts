@@ -40,7 +40,7 @@ export const darkTheme = createTheme({
     secondary: {
       main: grey[700],
       light: grey[500],
-      dark: grey[900],
+      dark: grey[800],
     },
     info: {
       main: grey[200],

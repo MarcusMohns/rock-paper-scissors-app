@@ -1,5 +1,4 @@
 import Box from "@mui/material/Box";
-import ListItem from "@mui/material/ListItem";
 import Typography from "@mui/material/Typography";
 import type { UserType } from "../../types";
 const RoomInfo = ({
@@ -13,20 +12,25 @@ const RoomInfo = ({
     <Box
       sx={{
         display: "flex",
-        flexDirection: "row",
+        flexDirection: { xs: "column", sm: "row" },
         justifyContent: "flex-start",
         alignItems: "center",
         borderRadius: 1,
-        mt: 1,
-        backgroundColor: "background.deafault",
-        gap: 3,
+        mt: { xs: 0, sm: 1 },
+        px: { xs: 0, sm: 2 },
+        gap: { xs: 0, sm: 3 },
+        backgroundColor: { xs: "primary.main", sm: "transparent" }, // "primary.light",
+        borderBottom: "1px solid",
+        borderColor: "divider",
       }}
     >
-      <Typography variant="body1">Room name: {roomName}</Typography>
-      <Typography variant="subtitle1">Max users: 10</Typography>
+      <Typography variant="overline" fontSize={14}>
+        Room name: {roomName}
+      </Typography>
+      <Typography variant="overline">Max users: 10</Typography>
       <Box sx={{ display: "flex", flexDirection: "row" }}>
         <Typography
-          variant="subtitle1"
+          variant="overline"
           sx={{
             mr: 1,
           }}
@@ -35,7 +39,7 @@ const RoomInfo = ({
         </Typography>
         {usersInRoom.map((user, idx) => (
           <Typography
-            variant="subtitle1"
+            variant="overline"
             sx={{
               overflow: "hidden",
               textOverflow: "ellipsis",

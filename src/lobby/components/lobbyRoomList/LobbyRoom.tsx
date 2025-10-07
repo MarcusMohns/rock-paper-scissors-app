@@ -105,7 +105,7 @@ const LobbyRoom = ({
       >
         <Button
           onClick={() => joinRoom(room.name)}
-          color="secondary"
+          color="success"
           variant="contained"
           endIcon={<PlayCircleFilledIcon />}
         >

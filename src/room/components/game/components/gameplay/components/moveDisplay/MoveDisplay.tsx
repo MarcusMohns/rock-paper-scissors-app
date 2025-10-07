@@ -17,10 +17,11 @@ const MoveDisplay = ({ round, players, isPlayer1 }: MoveDisplayProps) => {
         display: "flex",
         alignItems: "center",
       }}
-      gap={2}
     >
       <Move player={players.player1} playerChoice={round.player1Choice} />
-      <Typography variant="h5">VS</Typography>
+      <Typography variant="overline" fontWeight={900}>
+        VS
+      </Typography>
       <Move player={players.player2} playerChoice={round.player2Choice} />
     </Stack>
   );
