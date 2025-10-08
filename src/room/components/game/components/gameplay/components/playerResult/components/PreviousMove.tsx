@@ -4,13 +4,29 @@ import type { MoveType } from "../../../../../../../../types";
 type PreviousMoveProps = {
   playerMove: MoveType;
 };
-const allowedMoves = ["rock", "paper", "scissors"];
+const allowedMoves = ["rock", "paper", "scissors", "none", "tbd"];
+const tbdIcon = (
+  <Box
+    sx={{
+      display: "flex",
+      alignItems: "center",
+      justifyContent: "center",
+      width: "30px",
+      height: "30px",
+      fontSize: "2rem",
+    }}
+  >
+    ?
+  </Box>
+);
 
 const PreviousMove = ({ playerMove }: PreviousMoveProps) => {
   const safeMove = allowedMoves.includes(playerMove.move)
     ? playerMove.move
-    : "rock";
+    : false;
+  if (!safeMove) return null;
   // Defends against path traversal attacks
+
   return (
     <Box
       sx={{
@@ -23,15 +39,23 @@ const PreviousMove = ({ playerMove }: PreviousMoveProps) => {
         justifyContent: "center",
         boxShadow: 1,
         border: playerMove.won ? "2px solid" : "2px solid transparent",
-        borderColor: playerMove.won ? "success.dark" : "error.main",
+        borderColor: playerMove.won
+          ? "success.dark"
+          : playerMove.move === "tbd"
+          ? "#666"
+          : "error.main",
       }}
     >
-      <img
-        src={`/images/${safeMove}.png`}
-        alt={safeMove}
-        width={30}
-        height={30}
-      />
+      {safeMove === "tbd" ? (
+        tbdIcon
+      ) : (
+        <img
+          src={`/images/${safeMove}.png`}
+          alt={safeMove}
+          width={30}
+          height={30}
+        />
+      )}
     </Box>
   );
 };

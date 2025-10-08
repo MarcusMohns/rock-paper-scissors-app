@@ -22,6 +22,9 @@ const PlayerResult = ({
   playerScore,
   roundQty,
 }: PlayerResultProps) => {
+  const previousMoves = Array.from({ length: roundQty }, (_, idx) =>
+    playerMoves[idx] ? playerMoves[idx] : { move: "tbd", won: false }
+  );
   return (
     <Box
       sx={{
@@ -76,7 +79,7 @@ const PlayerResult = ({
           {playerName}
         </Typography>
         <Stack direction="row" spacing={1}>
-          {playerMoves.map((playerMove, idx) => (
+          {previousMoves.map((playerMove, idx) => (
             <PreviousMove
               key={`previous-move-${elementIndex}-${idx}`}
               playerMove={playerMove}
