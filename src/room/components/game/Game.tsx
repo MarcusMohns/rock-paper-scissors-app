@@ -114,7 +114,10 @@ const Game = ({ gameName }: GameProps) => {
         sx={{
           display: "flex",
           flexDirection: "row",
+          alignItems: "center",
+          justifyContent: "center",
           width: "100%",
+          flexWrap: "wrap",
           p: 1,
           borderBottom: "1px solid",
           borderColor: "divider",

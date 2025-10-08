@@ -4,7 +4,7 @@ import type {
   RockPaperScissor,
   RoundHistoryType,
 } from "../../../../../../types";
-import { useEffect, useState } from "react";
+import { useEffect, useState, memo } from "react";
 import Button from "@mui/material/Button";
 
 type RockPaperScissorsToggleProps = {
@@ -41,15 +41,15 @@ const RockPaperScissorsToggle = ({
       variant="contained"
       size="large"
       sx={{
-        display: "flex",
-        minWidth: { xs: "100px", sm: "150px" },
-        minHeight: { xs: "50px", sm: "60px" },
+        display: display ? "flex" : "none",
+        width: { xs: "100px", sm: "150px" },
+        height: { xs: "50px", sm: "60px" },
         m: { xs: 1, sm: 2 },
         px: { xs: 0, sm: 2 },
         flexDirection: { xs: "column", sm: "row" },
         alignItems: "center",
         justifyContent: "center",
-        border: selected === value ? "2px solid #000" : "2px solid transparent",
+        border: selected === value ? "2px solid #666" : "2px solid transparent",
       }}
     >
       <Typography variant="subtitle2">{value}</Typography>
@@ -63,13 +63,15 @@ const RockPaperScissorsToggle = ({
       sx={{
         display: "flex",
         position: { sm: "static", xs: "fixed" }, // "fixed",
-        backgroundColor: { sm: "primary.dark", xs: "background.default" }, //"background.paper",
-        borderTop: "none",
+        backgroundColor: { sm: "primary.dark", xs: "primary.light" }, //"background.paper",
+        borderTop: "1px solid",
+        borderColor: "divider",
         zIndex: 1,
         bottom: 0,
         justifyContent: "space-around",
         alignItems: "center",
         width: "100%",
+        height: { xs: "100px", sm: "75px" },
       }}
     >
       <Zoom in={display} timeout={300}>
@@ -85,4 +87,4 @@ const RockPaperScissorsToggle = ({
   );
 };
 
-export default RockPaperScissorsToggle;
+export default memo(RockPaperScissorsToggle);

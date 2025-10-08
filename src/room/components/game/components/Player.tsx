@@ -13,17 +13,16 @@ type PlayerProps = {
 
 const winnerCrown = (
   <Zoom in={true}>
-    <Box
-      sx={{
-        position: "absolute",
-      }}
-    >
+    <Box sx={{ position: "absolute", width: { xs: "120px", sm: "200px" } }}>
       <Box
         sx={{
-          position: "relative",
-          bottom: 20,
-          left: 4,
+          display: "flex",
+          justifyContent: "center",
+          alignItems: "center",
           zIndex: 1,
+          width: "100%",
+          position: "relative",
+          bottom: 26,
         }}
       >
         <img src="images/crown.png" alt="crown" width="32" height="32" />
@@ -44,37 +43,39 @@ const Player = ({ player, winner }: PlayerProps) => {
     border: "2px solid",
     borderColor: "primary.dark",
     borderRadius: 2,
-    width: "200px",
-    height: "80px",
+    width: { xs: "120px", sm: "200px" },
+    height: { xs: "100px", sm: "75px" },
   };
   const winnerStyles = {
     ...playerStyles,
     borderColor: "success.light",
   };
   return player ? (
-    <Box sx={winner ? winnerStyles : playerStyles}>
-      <Zoom in={true}>
-        <Box
-          sx={{
-            display: "flex",
-            flexDirection: "row",
-            alignItems: "center",
-          }}
-        >
-          {winner && winnerCrown}
-          <UserAvatar user={player} />
-          <Typography
+    <Box>
+      {winner && winnerCrown}
+      <Box sx={winner ? winnerStyles : playerStyles}>
+        <Zoom in={true}>
+          <Box
             sx={{
-              overflow: "hidden",
-              textOverflow: "ellipsis",
-              maxWidth: "100px",
-              ml: 1,
+              display: "flex",
+              flexDirection: { xs: "column", sm: "row" },
+              alignItems: "center",
             }}
           >
-            {player.name}
-          </Typography>
-        </Box>
-      </Zoom>
+            <UserAvatar user={player} />
+            <Typography
+              sx={{
+                overflow: "hidden",
+                textOverflow: "ellipsis",
+                maxWidth: "100px",
+                ml: 1,
+              }}
+            >
+              {player.name}
+            </Typography>
+          </Box>
+        </Zoom>
+      </Box>
     </Box>
   ) : (
     <Box sx={playerStyles}>
@@ -84,6 +85,7 @@ const Player = ({ player, winner }: PlayerProps) => {
             display: "flex",
             flexDirection: "row",
             alignItems: "center",
+            height: { xs: "100px", sm: "75px" },
           }}
         >
           <ChairAltIcon fontSize="large" />

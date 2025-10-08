@@ -13,7 +13,6 @@ import { UserContext } from "../../../../../Context";
 import { endRound, submitChoice, gameResults } from "./gameLogic";
 import MoveDisplay from "./components/moveDisplay/MoveDisplay";
 import PlayerResult from "./components/playerResult/PlayerResult";
-import Typography from "@mui/material/Typography";
 import StartGameButton from "./components/startGameButton/StartGameButton";
 
 type GameplayProps = {
@@ -180,24 +179,9 @@ const Gameplay = ({
           sx={{
             display: "flex",
             alignItems: "center",
-            justifyContent: "space-between",
-          }}
-        >
-          {previousRound && previousRound.winner && (
-            <Typography variant="overline">
-              {previousRound?.player1Choice} vs {previousRound?.player2Choice} -{" "}
-              {previousRound.winner !== "draw"
-                ? previousRound.winner.name
-                : "Draw"}
-            </Typography>
-          )}
-        </Box>
-        <Box
-          sx={{
-            display: "flex",
-            alignItems: "center",
             justifyContent: "center",
-            minHeight: "350px",
+            minHeight: "400px",
+            width: "100%",
           }}
         >
           {!showIngameCountdown && inGame && gameState.status === "waiting" && (

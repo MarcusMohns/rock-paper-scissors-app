@@ -40,7 +40,7 @@ const JoinGameButton = ({ gameName }: props) => {
   return (
     <Box
       sx={{
-        ml: "auto",
+        ml: { xs: "0px", sm: "auto" },
       }}
     >
       <Stack sx={{ display: "flex", alignItems: "center" }}>
@@ -50,6 +50,7 @@ const JoinGameButton = ({ gameName }: props) => {
           onClick={createOrJoinGame}
           size="medium"
           endIcon={<ArrowDownwardIcon />}
+          sx={{ px: { xs: 1, sm: 2 } }}
         >
           Join Game
         </Button>

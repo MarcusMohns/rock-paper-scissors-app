@@ -15,24 +15,20 @@ const RoomInfo = ({
         flexDirection: { xs: "column", sm: "row" },
         justifyContent: "flex-start",
         alignItems: "center",
-        borderRadius: 1,
         mt: { xs: 0, sm: 1 },
         px: { xs: 0, sm: 2 },
         gap: { xs: 0, sm: 3 },
-        backgroundColor: { xs: "primary.main", sm: "transparent" }, // "primary.light",
         borderBottom: "1px solid",
         borderColor: "divider",
       }}
     >
-      <Typography variant="overline" fontSize={14}>
-        Room name: {roomName}
-      </Typography>
+      <Typography variant="overline">Room name: {roomName}</Typography>
       <Typography variant="overline">Max users: 10</Typography>
       <Box sx={{ display: "flex", flexDirection: "row" }}>
         <Typography
           variant="overline"
           sx={{
-            mr: 1,
+            mr: { xs: 0, sm: 1 },
           }}
         >
           Users:

@@ -54,7 +54,15 @@ const UserSettingsPopover = ({
           textTransform: "none",
         }}
       >
-        <Typography variant="h5" sx={{ mr: 0.5 }}>
+        <Typography
+          variant="h5"
+          sx={{
+            mr: 0.5,
+            overflow: "hidden",
+            textOverflow: "ellipsis",
+            maxWidth: { xs: "100px", sm: "300px" },
+          }}
+        >
           {user.name}
         </Typography>
 
