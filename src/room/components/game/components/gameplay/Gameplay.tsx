@@ -155,26 +155,14 @@ const Gameplay = ({
           borderRadius: 2,
         }}
       >
-        {players.player1 ? (
-          <PlayerResult
-            elementIndex={1}
-            isPlayer1={isPlayer1}
-            playerName={players.player1.name}
-            playerMoves={player1.moves}
-            playerScore={player1.score}
-            roundQty={rounds.length}
-          />
-        ) : (
-          <PlayerResult
-            elementIndex={1}
-            isPlayer1={isPlayer1}
-            playerName="Player 1"
-            playerMoves={player1.moves}
-            playerScore={player1.score}
-            roundQty={rounds.length}
-          />
-        )}
-
+        <PlayerResult
+          elementIndex={1}
+          isPlayer1={isPlayer1}
+          playerName={players.player1 ? players.player1.name : false}
+          playerMoves={player1.moves}
+          playerScore={player1.score}
+          roundQty={rounds.length}
+        />
         <Box
           sx={{
             display: "flex",
@@ -202,25 +190,14 @@ const Gameplay = ({
             )
           )}
         </Box>
-        {players.player2 ? (
-          <PlayerResult
-            elementIndex={2}
-            isPlayer1={isPlayer1}
-            playerName={players.player2.name}
-            playerMoves={player2.moves}
-            playerScore={player2.score}
-            roundQty={rounds.length}
-          />
-        ) : (
-          <PlayerResult
-            elementIndex={2}
-            isPlayer1={isPlayer1}
-            playerName="Player 2"
-            playerMoves={player2.moves}
-            playerScore={player2.score}
-            roundQty={rounds.length}
-          />
-        )}
+        <PlayerResult
+          elementIndex={2}
+          isPlayer1={isPlayer1}
+          playerName={players.player2 ? players.player2.name : false}
+          playerMoves={player2.moves}
+          playerScore={player2.score}
+          roundQty={rounds.length}
+        />
       </Box>
       <RockPaperScissorsToggle
         display={inGame && gameState.status === "playing"}

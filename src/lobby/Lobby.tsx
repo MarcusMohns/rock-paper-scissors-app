@@ -64,7 +64,13 @@ const Lobby = ({ handleSetInRoom, handleOpenMenu }: LobbyProps) => {
 
   return (
     <Box
-      sx={{ display: "flex", flexDirection: "column", height: "100%" }}
+      sx={{
+        display: "flex",
+        flexDirection: "column",
+        height: "100%",
+        pt: 5,
+        ml: { xs: 2, lg: 0 },
+      }}
       className="lobby"
       component="section"
     >

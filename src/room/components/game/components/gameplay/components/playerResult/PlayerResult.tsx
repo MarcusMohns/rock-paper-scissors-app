@@ -8,7 +8,7 @@ import PreviousMove from "./components/PreviousMove";
 type PlayerResultProps = {
   elementIndex: number;
   isPlayer1: boolean;
-  playerName: string;
+  playerName: string | false;
   playerMoves: MoveType[];
   playerScore: number;
   roundQty: number;
@@ -74,9 +74,11 @@ const PlayerResult = ({
             textOverflow: "ellipsis",
             fontWeight: 700,
             width: { xs: "50%" },
+            userSelect: "none",
+            opacity: playerName ? 1 : 0.4,
           }}
         >
-          {playerName}
+          {playerName ? playerName : "Empty"}
         </Typography>
         <Stack direction="row" spacing={1}>
           {previousMoves.map((playerMove, idx) => (
@@ -87,7 +89,6 @@ const PlayerResult = ({
           ))}
         </Stack>
       </Box>
-
       <WinCounter roundQty={roundQty} playerMoves={playerMoves} />
     </Box>
   );
