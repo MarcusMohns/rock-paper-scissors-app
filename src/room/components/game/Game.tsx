@@ -96,7 +96,7 @@ const Game = ({ gameName }: GameProps) => {
     socket.on("gameReset", handleSetGame);
     socket.on("gameStarted", handleSetGame);
     socket.on("gameLost", handleSetGame);
-    socket.on("roundEndedSpectators", handleRoundEndForSpectators);
+    socket.on("roundEndedForSpectators", handleRoundEndForSpectators);
 
     return () => {
       socket.off("gameJoined", handleGameJoined);
@@ -104,7 +104,7 @@ const Game = ({ gameName }: GameProps) => {
       socket.off("gameReset", handleSetGame);
       socket.off("gameStarted", handleSetGame);
       socket.off("gameLost", handleSetGame);
-      socket.off("roundEndedSpectators", handleRoundEndForSpectators);
+      socket.off("roundEndedForSpectators", handleRoundEndForSpectators);
     };
   }, [
     handleGameJoined,
