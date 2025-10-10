@@ -139,7 +139,7 @@ const Gameplay = ({
         flexDirection: "column",
         alignItems: "center",
         justifyContent: "center",
-        width: { xs: "100%", xl: "70%" }, // "100%",
+        width: { xs: "100%", xl: "70%" },
         boxShadow: { xs: 0, sm: 3 },
         mt: 3,
       }}
@@ -172,22 +172,33 @@ const Gameplay = ({
             width: "100%",
           }}
         >
-          {!showIngameCountdown && inGame && gameState.status === "waiting" && (
-            <StartGameButton
-              handleShowIngameCountdown={handleShowIngameCountdown}
-              gameName={gameName}
-            />
-          )}
-          {showIngameCountdown && gameState.status === "playing" ? (
-            <Countdown handleEndRound={handleEndRound} />
+          {inGame ? (
+            // Player in game
+            <>
+              {!showIngameCountdown && gameState.status === "waiting" && (
+                // If game hasnt started and there's no countdown
+                <StartGameButton
+                  handleShowIngameCountdown={handleShowIngameCountdown}
+                  gameName={gameName}
+                />
+              )}
+              {showIngameCountdown && gameState.status === "playing" ? (
+                <Countdown handleEndRound={handleEndRound} />
+              ) : (
+                previousRound && (
+                  <MoveDisplay
+                    round={previousRound}
+                    players={players}
+                    isPlayer1={isPlayer1}
+                  />
+                )
+              )}
+            </>
           ) : (
-            previousRound && (
-              <MoveDisplay
-                round={previousRound}
-                players={players}
-                isPlayer1={isPlayer1}
-              />
-            )
+            // Spectator
+            <>
+              {gameState.status === "playing" && <Box>Game is in progress</Box>}
+            </>
           )}
         </Box>
         <PlayerResult
