@@ -2,10 +2,10 @@ import Button from "@mui/material/Button";
 import Box from "@mui/material/Box";
 import Stack from "@mui/material/Stack";
 import { gamesSocket } from "../../../../../../socketio/socket";
-import TimedErrorMsg from "../../../../../../components/TimedErrorMsg";
 import { useState, useCallback } from "react";
 import type { ErrorType } from "../../../../../../types";
 import ArrowDownwardIcon from "@mui/icons-material/ArrowDownward";
+import DoDisturbIcon from "@mui/icons-material/DoDisturb";
 
 interface props {
   gameName: string;
@@ -28,14 +28,11 @@ const JoinGameButton = ({ gameName }: props) => {
         } else {
           // Handle error
           setError({ status: true, message: response.status });
+          setTimeout(() => setError({ status: false, message: "" }), 2000);
         }
       }
     );
   }, [gameName]);
-
-  const handleSetError = useCallback((error: ErrorType) => {
-    setError(error);
-  }, []);
 
   return (
     <Box
@@ -43,23 +40,22 @@ const JoinGameButton = ({ gameName }: props) => {
         ml: { xs: "0px", sm: "auto" },
       }}
     >
-      <Stack sx={{ display: "flex", alignItems: "center" }}>
+      <Stack
+        sx={{
+          display: "flex",
+          alignItems: "center",
+        }}
+      >
         <Button
           variant="contained"
-          color="success"
+          color={error.status ? "error" : "success"}
           onClick={createOrJoinGame}
           size="medium"
-          endIcon={<ArrowDownwardIcon />}
+          endIcon={error.status ? <DoDisturbIcon /> : <ArrowDownwardIcon />}
           sx={{ px: { xs: 1, sm: 2 } }}
         >
-          Join Game
+          {error.status ? <Box>{error.message}</Box> : <Box>Join Game</Box>}
         </Button>
-        <TimedErrorMsg
-          handleSetError={handleSetError}
-          message={error.message}
-          status={error.status}
-          timer={3000}
-        />
       </Stack>
     </Box>
   );
