@@ -62,7 +62,7 @@ const RockPaperScissorsToggle = ({
       sx={{
         display: { xs: display ? "flex" : "none", sm: "flex" },
         position: { xs: "fixed", sm: "static" },
-        backgroundColor: { sm: "primary.dark", xs: "primary.light" }, //"background.paper",
+        backgroundColor: { sm: "primary.dark", xs: "primary.light" },
         borderTop: "1px solid",
         borderColor: "divider",
         zIndex: 1,
