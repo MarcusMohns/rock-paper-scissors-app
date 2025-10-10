@@ -6,7 +6,7 @@ import type {
 } from "../../../types";
 import Players from "./components/Players";
 import { gamesSocket, socket } from "../../../socketio/socket";
-import { useEffect, useState, useCallback, useContext } from "react";
+import { useEffect, useState, useCallback, useContext, memo } from "react";
 import { UserContext } from "../../../Context";
 import JoinOrLeaveButton from "./components/joinOrLeaveGameButton/JoinOrLeaveGameButton";
 import initialGame from "./store";
@@ -40,6 +40,18 @@ const Game = ({ gameName }: GameProps) => {
       }
     );
   }, [gameName]);
+
+  const handleRoundEndForSpectators = useCallback(
+    (gameState: GameStateType) => {
+      // Spectators aren't in socketIOs game 'room' so they will be served the latest game state manually on roundEnd.
+      if (inGame) return;
+      setGame((prevGame) => ({
+        ...prevGame,
+        state: gameState,
+      }));
+    },
+    [inGame]
+  );
 
   const handleSetGame = useCallback((game: GameType) => {
     setGame(game);
@@ -84,6 +96,7 @@ const Game = ({ gameName }: GameProps) => {
     socket.on("gameReset", handleSetGame);
     socket.on("gameStarted", handleSetGame);
     socket.on("gameLost", handleSetGame);
+    socket.on("roundEndedSpectators", handleRoundEndForSpectators);
 
     return () => {
       socket.off("gameJoined", handleGameJoined);
@@ -91,8 +104,14 @@ const Game = ({ gameName }: GameProps) => {
       socket.off("gameReset", handleSetGame);
       socket.off("gameStarted", handleSetGame);
       socket.off("gameLost", handleSetGame);
+      socket.off("roundEndedSpectators", handleRoundEndForSpectators);
     };
-  }, [handleGameJoined, handleGameLeft, handleSetGame]);
+  }, [
+    handleGameJoined,
+    handleGameLeft,
+    handleSetGame,
+    handleRoundEndForSpectators,
+  ]);
 
   return (
     <Box
@@ -167,4 +186,4 @@ const Game = ({ gameName }: GameProps) => {
   );
 };
 
-export default Game;
+export default memo(Game);
