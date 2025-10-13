@@ -14,6 +14,9 @@ import { endRound, submitChoice, gameResults } from "./gameLogic";
 import MoveDisplay from "./components/moveDisplay/MoveDisplay";
 import PlayerResult from "./components/playerResult/PlayerResult";
 import StartGameButton from "./components/startGameButton/StartGameButton";
+import UserAvatar from "../../../../../components/UserAvatar";
+import Zoom from "@mui/material/Zoom";
+import GameFinishedAlert from "./components/GameFinishedAlert";
 
 type GameplayProps = {
   gameName: string;
@@ -168,6 +171,7 @@ const Gameplay = ({
             display: "flex",
             alignItems: "center",
             justifyContent: "center",
+            flexDirection: "column",
             minHeight: "400px",
             width: "100%",
           }}
@@ -175,6 +179,7 @@ const Gameplay = ({
           {inGame ? (
             // Player in game
             <>
+              <GameFinishedAlert gameState={gameState} />
               {!showIngameCountdown && gameState.status === "waiting" && (
                 // If game hasnt started and there's no countdown
                 <StartGameButton
@@ -197,7 +202,66 @@ const Gameplay = ({
           ) : (
             // Spectator
             <>
-              {gameState.status === "playing" && <Box>Game is in progress</Box>}
+              {gameState.status === "waiting" && (
+                <Zoom in>
+                  <Box>Waiting for game to start...</Box>
+                </Zoom>
+              )}
+              {gameState.status === "playing" && (
+                <Zoom in>
+                  <Box>Game is in progress!</Box>
+                </Zoom>
+              )}
+              {gameState.status === "finished" && (
+                <Zoom in>
+                  <Box
+                    sx={{
+                      display: "flex",
+                      flexDirection: "column",
+                      alignItems: "center",
+                      justifyContent: "center",
+                    }}
+                  >
+                    Game has ended
+                    {gameState.winner && gameState.winner !== "draw" ? (
+                      <Box
+                        sx={{
+                          display: "flex",
+                          alignItems: "center",
+                          justifyContent: "center",
+                          gap: 1,
+                        }}
+                      >
+                        <Box
+                          sx={{
+                            display: "flex",
+                            alignItems: "center",
+                            justifyContent: "center",
+                            backgroundColor: "primary.main",
+                            gap: 1,
+                            p: 1,
+                            borderRadius: 4,
+                          }}
+                        >
+                          <UserAvatar user={gameState.winner} />
+                          <Box
+                            sx={{
+                              maxWidth: "230px",
+                              overflow: "hidden",
+                              textOverflow: "ellipsis",
+                            }}
+                          >
+                            {gameState.winner.name}
+                          </Box>
+                        </Box>
+                        won!
+                      </Box>
+                    ) : (
+                      "in a draw"
+                    )}
+                  </Box>
+                </Zoom>
+              )}
             </>
           )}
         </Box>
