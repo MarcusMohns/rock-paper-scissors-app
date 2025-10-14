@@ -102,23 +102,26 @@ export default function App() {
       >
         <CssBaseline />
         {!isConnected && <InfoBar />}
-        <Navbar user={user} handleSetUser={handleSetUser} />
         <Box
           component="main"
           id="main"
           sx={{
             display: "flex",
-            justifyContent: "center",
+            flexDirection: "column",
             alignItems: "center",
-            backgroundImage: "url('images/pattern.svg')",
-            backgroundRepeat: "no-repeat",
-            backgroundSize: "cover",
-            backgroundPosition: "center",
             minHeight: "100vh",
             width: "100%",
             overflow: "hidden",
+            backgroundImage:
+              user.themePreference === "light"
+                ? "url(images/flat-mountains.svg)"
+                : "url(images/confetti-doodles.svg)",
+            backgroundRepeat: "no-repeat",
+            backgroundSize: "cover",
+            backgroundPosition: "center",
           }}
         >
+          <Navbar user={user} handleSetUser={handleSetUser} />
           {inMenu ? (
             <MainMenu joinLobby={joinLobby} isConnected={isConnected} />
           ) : inRoom === "lobby" ? (
@@ -126,8 +129,8 @@ export default function App() {
           ) : (
             room
           )}
+          <Footer />
         </Box>
-        <Footer />
       </ThemeProvider>
     </UserContext>
   );
