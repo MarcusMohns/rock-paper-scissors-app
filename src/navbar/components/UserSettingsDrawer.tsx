@@ -1,6 +1,6 @@
 import Box from "@mui/material/Box";
 import Typography from "@mui/material/Typography";
-import Popover from "@mui/material/Popover";
+import Drawer from "@mui/material/Drawer";
 import Button from "@mui/material/Button";
 import TextField from "@mui/material/TextField";
 import Avatar from "@mui/material/Avatar";
@@ -10,19 +10,15 @@ import { useCallback, useState } from "react";
 import type { UserType } from "../../types";
 import ColorPickerPopover from "./ColorPickerPopover";
 
-const UserSettingsPopover = ({
+const UserSettingsDrawer = ({
   user,
   handleSetUser,
 }: {
   user: UserType;
   handleSetUser: (user: UserType) => void;
 }) => {
-  const [anchorEl, setAnchorEl] = useState<HTMLButtonElement | null>(null);
-  const open = Boolean(anchorEl);
-  const handleOpen = (event: React.MouseEvent<HTMLButtonElement>) => {
-    setAnchorEl(event.currentTarget);
-  };
-  const closeSettings = () => setAnchorEl(null);
+  const [open, setOpen] = useState(false);
+  const closeSettings = () => setOpen(false);
 
   const [userMenuState, setUserMenuState] = useState({
     name: user.name,
@@ -49,7 +45,7 @@ const UserSettingsPopover = ({
         aria-describedby={"popover"}
         variant="text"
         color="inherit"
-        onClick={handleOpen}
+        onClick={() => setOpen(true)}
         sx={{
           textTransform: "none",
         }}
@@ -70,12 +66,17 @@ const UserSettingsPopover = ({
           {user.name[0]}
         </Avatar>
       </Button>
-      <Popover open={open} anchorEl={anchorEl} onClose={saveSettings}>
+      <Drawer
+        open={open}
+        role="presentation"
+        anchor="right"
+        onClose={saveSettings}
+      >
         <Box
           sx={{
             display: "flex",
+            alignItems: "center",
             justifyContent: "space-between",
-            backgroundColor: "background.default",
           }}
         >
           <Typography
@@ -86,7 +87,14 @@ const UserSettingsPopover = ({
           >
             Settings
           </Typography>
-          <Button onClick={closeSettings} variant="text" color="info">
+          <Button
+            onClick={closeSettings}
+            variant="text"
+            color="info"
+            sx={{
+              height: "max-content",
+            }}
+          >
             ✖
           </Button>
         </Box>
@@ -94,7 +102,6 @@ const UserSettingsPopover = ({
           sx={{
             p: 2,
             minHeight: "400px",
-            backgroundColor: "background.default",
             display: "flex",
             flexDirection: "column",
             gap: 2,
@@ -144,9 +151,9 @@ const UserSettingsPopover = ({
             Apply
           </Button>
         </Box>
-      </Popover>
+      </Drawer>
     </>
   );
 };
 
-export default UserSettingsPopover;
+export default UserSettingsDrawer;
