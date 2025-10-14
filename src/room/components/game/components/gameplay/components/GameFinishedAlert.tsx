@@ -10,7 +10,7 @@ import type { GameStateType } from "../../../../../../types";
 const GameFinishedAlert = ({ gameState }: { gameState: GameStateType }) => {
   const [open, setOpen] = useState(true);
   const handleClose = () => setOpen(false);
-  if (!gameState.winner || gameState.winner === "draw") return null;
+  if (!gameState.winner) return null;
   return (
     <Modal
       open={open}
@@ -24,7 +24,7 @@ const GameFinishedAlert = ({ gameState }: { gameState: GameStateType }) => {
           top: "50%",
           left: "50%",
           transform: "translate(-50%, -50%)",
-          width: 400,
+          width: 600,
           p: 2,
           bgcolor: "background.paper",
           boxShadow: 24,
@@ -40,16 +40,23 @@ const GameFinishedAlert = ({ gameState }: { gameState: GameStateType }) => {
           }}
         >
           <Typography id="modal-modal-title" variant="h6" component="h2">
-            Text in a modal
+            {gameState.winner === "draw"
+              ? "Draw!"
+              : `${gameState.winner.name} won!`}
           </Typography>
           <Button onClick={handleClose} color="info">
             <CloseIcon />
           </Button>
         </Stack>
-
-        <Typography id="modal-modal-description" sx={{ mt: 2 }}>
-          {gameState.winner.name} has won the game
-        </Typography>
+        {gameState.winner === "draw" ? (
+          <Typography id="modal-modal-description" sx={{ mt: 2 }}>
+            The game has ended in a draw
+          </Typography>
+        ) : (
+          <Typography id="modal-modal-description" sx={{ mt: 2 }}>
+            {gameState.winner.name} has won the game
+          </Typography>
+        )}
       </Box>
     </Modal>
   );
