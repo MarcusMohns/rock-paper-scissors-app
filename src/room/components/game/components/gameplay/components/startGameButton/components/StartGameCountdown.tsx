@@ -5,24 +5,26 @@ import Box from "@mui/material/Box";
 import { Typography } from "@mui/material";
 import { socket, gamesSocket } from "../../../../../../../../socketio/socket";
 import Zoom from "@mui/material/Zoom";
-import { handleStartGame } from "../../../../../gameSocketHandlers";
 
 type StartGameButtonProps = {
+  handleStartGame: (gameName: string) => void;
   handleSetCountdownActive: (active: boolean) => void;
   gameName: string;
 };
 const PROGRESS_STEP = 20;
+const TOTAL_PROGRESS = 100;
 
 const StartGameCountdown = ({
+  handleStartGame,
   handleSetCountdownActive,
   gameName,
 }: StartGameButtonProps) => {
-  const [progress, setProgress] = useState<number>(100);
+  const [progress, setProgress] = useState<number>(TOTAL_PROGRESS);
 
   const startGame = useCallback(() => {
     handleStartGame(gameName);
     handleSetCountdownActive(false);
-  }, [handleSetCountdownActive, gameName]);
+  }, [handleSetCountdownActive, gameName, handleStartGame]);
 
   const cancelCountdown = useCallback(() => {
     gamesSocket.emit("cancelGameCountdown", gameName);
@@ -30,28 +32,29 @@ const StartGameCountdown = ({
   }, [handleSetCountdownActive, gameName]);
 
   useEffect(() => {
-    const timerId = setTimeout(() => startGame(), 5000);
-    const progressTimerId = setInterval(
-      () =>
-        setProgress((prevProgress) =>
-          prevProgress > 0 ? prevProgress - PROGRESS_STEP : 0
-        ),
-      1000
-    );
-    return () => {
-      clearInterval(progressTimerId);
-      clearTimeout(timerId);
-    };
-  }, [startGame]);
+    const interval = setInterval(() => {
+      if (progress > 0) {
+        setProgress((prevTime) => prevTime - PROGRESS_STEP);
+      }
+    }, 1000);
+
+    return () => clearInterval(interval); // Clean up the interval when the component unmounts
+  }, [progress]);
 
   useEffect(() => {
-    const cancelCountdownHandler = () => handleSetCountdownActive(false);
-    socket.on("cancelCountdown", cancelCountdownHandler);
+    socket.on("cancelCountdown", cancelCountdown);
 
     return () => {
-      socket.off("cancelCountdown", cancelCountdownHandler);
+      socket.off("cancelCountdown", cancelCountdown);
     };
-  }, [handleSetCountdownActive]);
+  }, [cancelCountdown]);
+
+  useEffect(() => {
+    if (progress === 0) {
+      startGame();
+      handleSetCountdownActive(false);
+    }
+  }, [progress, handleSetCountdownActive, startGame]);
 
   return (
     <Zoom in={true}>
@@ -90,7 +93,12 @@ const StartGameCountdown = ({
           </Box>
         </Box>
         <Zoom in={true} timeout={500}>
-          <Button variant="contained" color="error" onClick={cancelCountdown}>
+          <Button
+            variant="contained"
+            color="error"
+            onClick={cancelCountdown}
+            disabled={progress < PROGRESS_STEP * 2}
+          >
             Cancel
           </Button>
         </Zoom>

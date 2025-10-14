@@ -9,10 +9,13 @@ import Zoom from "@mui/material/Zoom";
 import PlayArrowIcon from "@mui/icons-material/PlayArrow";
 
 type StartGameButtonProps = {
+  handleStartGame: (gameName: string) => void;
   gameName: string;
-  handleShowIngameCountdown: (bool: boolean) => void;
 };
-const StartGameButton = ({ gameName }: StartGameButtonProps) => {
+const StartGameButton = ({
+  gameName,
+  handleStartGame,
+}: StartGameButtonProps) => {
   const [error, setError] = useState<ErrorType>({
     status: false,
     message: "",
@@ -63,6 +66,7 @@ const StartGameButton = ({ gameName }: StartGameButtonProps) => {
       >
         {countdownActive ? (
           <StartGameCountdown
+            handleStartGame={handleStartGame}
             handleSetCountdownActive={handleSetCountdownActive}
             gameName={gameName}
           />
