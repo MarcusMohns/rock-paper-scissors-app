@@ -77,13 +77,6 @@ const CreateRoomBtnDialog = ({
         onClose={handleClose}
         aria-labelledby="create-room-alert"
         aria-describedby="alert-dialog-description"
-        slotProps={{
-          paper: {
-            sx: {
-              bgcolor: "background.default",
-            },
-          },
-        }}
       >
         <DialogTitle id="create-room-alert">Create a room</DialogTitle>
         <DialogContent
@@ -94,7 +87,10 @@ const CreateRoomBtnDialog = ({
             width: "350px",
           }}
         >
-          <DialogContentText id="alert-dialog-description" component="div">
+          <DialogContentText
+            id="create-room-alert-dialog-description"
+            component="div"
+          >
             <TextField
               autoFocus
               margin="dense"

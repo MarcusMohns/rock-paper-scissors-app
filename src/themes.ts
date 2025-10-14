@@ -29,8 +29,8 @@ export const darkTheme = createTheme({
     contrastThreshold: 4.5,
     mode: "dark",
     background: {
-      paper: blueGrey[900],
       default: grey[900],
+      paper: blueGrey[900],
     },
     primary: {
       main: blueGrey[800],
