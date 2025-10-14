@@ -6,6 +6,7 @@ import type {
   RoundType,
   PlayersType,
   RoundHistoryType,
+  GameStateResponseType,
 } from "../../../../../types";
 import Countdown from "./components/Countdown";
 import { gamesSocket } from "../../../../../socketio/socket";
@@ -82,6 +83,21 @@ const Gameplay = ({
     },
     [handleShowIngameCountdown]
   );
+
+  const handleStartGame = (gameName: string) => {
+    gamesSocket.emit(
+      "startGame",
+      gameName,
+      (response: GameStateResponseType) => {
+        if (response.status === "ok" && response.gameState) {
+          handleSetGameState(response.gameState);
+        } else {
+          console.error(response.status);
+          // error handling
+        }
+      }
+    );
+  };
 
   const handleEndRound = useCallback(() => {
     // This is called at the end of countdown
@@ -179,11 +195,13 @@ const Gameplay = ({
           {inGame ? (
             // Player in game
             <>
-              <GameFinishedAlert gameState={gameState} />
+              {gameState.status === "finished" && (
+                <GameFinishedAlert gameState={gameState} />
+              )}
               {!showIngameCountdown && gameState.status === "waiting" && (
                 // If game hasnt started and there's no countdown
                 <StartGameButton
-                  handleShowIngameCountdown={handleShowIngameCountdown}
+                  handleStartGame={handleStartGame}
                   gameName={gameName}
                 />
               )}

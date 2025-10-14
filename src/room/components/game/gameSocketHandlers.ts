@@ -1,16 +1,6 @@
 import { gamesSocket } from "../../../socketio/socket";
 import type { UserType, SetSocketDataResponse } from "../../../types";
 
-export const handleStartGame = (gameName: string) => {
-  gamesSocket.emit("startGame", gameName, (response: SetSocketDataResponse) => {
-    if (response.status === "ok") {
-      console.log("Game Started!");
-    } else {
-      console.error(response.status);
-    }
-  });
-};
-
 export const handleLoseGame = (gameName: string, user: UserType) => {
   gamesSocket.emit(
     "loseGame",
