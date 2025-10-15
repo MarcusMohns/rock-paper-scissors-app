@@ -42,21 +42,21 @@ const Gameplay = ({
   const user = useContext(UserContext);
   const [showIngameCountdown, setShowIngameCountdown] =
     useState<boolean>(false);
-
-  const [, setPlayersReady] = useState<{
+  const [playersReady, setPlayersReady] = useState<{
     player1: boolean;
     player2: boolean;
   }>({
     player1: false,
     player2: false,
   });
+  const IS_FIRST_ROUND = gameState.history.length === 0;
   const { player1, player2 } = gameResults({ rounds, players });
 
   const handleGameOver = useCallback(() => {
     setShowIngameCountdown(false);
   }, []);
 
-  const handleUpdateChoices = useCallback(
+  const onOpponentChoice = useCallback(
     (rounds: RoundType[]) => {
       handleSetGameState({ ...gameState, rounds: rounds });
     },
@@ -67,30 +67,33 @@ const Gameplay = ({
     setShowIngameCountdown(bool);
   }, []);
 
-  const handlePlayersReadyForNextRound = useCallback(
-    (isPlayer1: boolean) => {
-      setPlayersReady((prevPlayersReady) => {
-        const newPlayersReady = isPlayer1
-          ? { ...prevPlayersReady, player1: true }
-          : { ...prevPlayersReady, player2: true };
+  const handleSetPlayerReady = useCallback(() => {
+    setPlayersReady((prevPlayersReady) =>
+      isPlayer1
+        ? { ...prevPlayersReady, player1: true }
+        : { ...prevPlayersReady, player2: true }
+    );
+  }, [isPlayer1]);
 
-        if (newPlayersReady.player1 && newPlayersReady.player2) {
-          // If both are ready for the next round, start the countdown
-          setTimeout(() => handleShowIngameCountdown(true), 3000);
-        }
-        return newPlayersReady;
-      });
-    },
-    [handleShowIngameCountdown]
-  );
+  const onOpponentReady = useCallback(() => {
+    setPlayersReady((prevPlayersReady) =>
+      isPlayer1
+        ? { ...prevPlayersReady, player2: true }
+        : { ...prevPlayersReady, player1: true }
+    );
+  }, [isPlayer1]);
 
   const handleStartGame = (gameName: string) => {
+    // This is called at the end of the game starting countdown for both users
     gamesSocket.emit(
       "startGame",
       gameName,
+      user,
       (response: GameStateResponseType) => {
         if (response.status === "ok" && response.gameState) {
           handleSetGameState(response.gameState);
+          // Ready up this players local state
+          handleSetPlayerReady();
         } else {
           console.error(response.status);
           // error handling
@@ -108,7 +111,7 @@ const Gameplay = ({
       handleShowIngameCountdown,
       handleSetGameState,
       handleGameOver,
-      handlePlayersReadyForNextRound,
+      handleSetPlayerReady,
     });
   }, [
     gameName,
@@ -117,7 +120,7 @@ const Gameplay = ({
     handleShowIngameCountdown,
     handleSetGameState,
     handleGameOver,
-    handlePlayersReadyForNextRound,
+    handleSetPlayerReady,
   ]);
 
   const handleSubmitChoice = useCallback(
@@ -135,21 +138,33 @@ const Gameplay = ({
   );
 
   useEffect(() => {
-    if (gameState.status === "playing") {
-      setShowIngameCountdown(true);
-    } else {
-      setShowIngameCountdown(false);
+    if (playersReady.player1 && playersReady.player2) {
+      // If both players ready for the next stage - start the countdown & reset playersReady
+      if (IS_FIRST_ROUND) {
+        setShowIngameCountdown(true);
+      } else {
+        setTimeout(() => setShowIngameCountdown(true), 3000);
+      }
+      setPlayersReady({ player1: false, player2: false });
     }
-  }, [gameState.status]);
+  }, [playersReady, IS_FIRST_ROUND, setShowIngameCountdown]);
 
   useEffect(() => {
-    gamesSocket.on("choiceSubmitted", handleUpdateChoices);
-    gamesSocket.on("readyForNextRound", handlePlayersReadyForNextRound);
+    // Make sure to reset the countdown when game is finished or reset
+    if (gameState.status === "finished" || gameState.status === "waiting") {
+      setShowIngameCountdown(false);
+    }
+  }, [showIngameCountdown, gameState.status]);
+
+  useEffect(() => {
+    // Todo rename choiceSubmittied to opponentSubmitted probably.
+    gamesSocket.on("choiceSubmitted", onOpponentChoice);
+    gamesSocket.on("opponentReady", onOpponentReady);
     return () => {
-      gamesSocket.off("choiceSubmitted", handleUpdateChoices);
-      gamesSocket.off("readyForNextRound", handlePlayersReadyForNextRound);
+      gamesSocket.off("choiceSubmitted", onOpponentChoice);
+      gamesSocket.off("opponentReady", onOpponentReady);
     };
-  }, [handleUpdateChoices, handlePlayersReadyForNextRound]);
+  }, [onOpponentChoice, onOpponentReady]);
 
   return (
     <Box
@@ -205,6 +220,7 @@ const Gameplay = ({
                   gameName={gameName}
                 />
               )}
+              {/* // */}
               {showIngameCountdown && gameState.status === "playing" ? (
                 <Countdown handleEndRound={handleEndRound} />
               ) : (

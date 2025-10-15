@@ -66,8 +66,8 @@ interface endRoundProps {
   gameState: GameStateType;
   handleShowIngameCountdown: (bool: boolean) => void;
   handleSetGameState: (gameState: GameStateType) => void;
-  handlePlayersReadyForNextRound: (isPlayer1: boolean) => void;
   handleGameOver: () => void;
+  handleSetPlayerReady: () => void;
 }
 
 export const endRound = ({
@@ -77,7 +77,7 @@ export const endRound = ({
   handleShowIngameCountdown,
   handleSetGameState,
   handleGameOver,
-  handlePlayersReadyForNextRound,
+  handleSetPlayerReady,
 }: endRoundProps) => {
   handleShowIngameCountdown(false);
   const round = gameState.rounds[gameState.currRound - 1];
@@ -85,13 +85,26 @@ export const endRound = ({
   if (!round || !roundWinner || roundWinner === "error") return "error";
   const updatedGameState = { ...gameState };
 
+  // Update history
+  updatedGameState.history = [
+    ...gameState.history,
+    {
+      player1Choice: round.player1Choice,
+      player2Choice: round.player2Choice,
+      winner: roundWinner,
+    },
+  ];
+
   if (roundWinner === "draw") {
-    // Uppdate combatlog only, do not progress to next round.
+    // Reset selection and uppdate combatlog only, do not progress to next round.
+    updatedGameState.rounds[gameState.currRound - 1].player1Choice = "none";
+    updatedGameState.rounds[gameState.currRound - 1].player2Choice = "none";
     updatedGameState.combatLog = [
       ...gameState.combatLog,
       `Round ${gameState.currRound}: ${round.player1Choice} vs ${round.player2Choice} - Draw`,
     ];
   } else {
+    // Set a winner for the round, determine if theres a winner for the game and the game ends, otherwise progress to next round
     updatedGameState.rounds[gameState.currRound - 1].winner = roundWinner;
     updatedGameState.combatLog = [
       ...gameState.combatLog,
@@ -110,15 +123,6 @@ export const endRound = ({
       updatedGameState.currRound = gameState.currRound + 1;
     }
   }
-  updatedGameState.history = [
-    ...gameState.history,
-    {
-      player1Choice: round.player1Choice,
-      player2Choice: round.player2Choice,
-      winner: roundWinner,
-    },
-  ];
-  // Only add to history if winner is not "error"
 
   gamesSocket.emit(
     "endRound",
@@ -130,7 +134,8 @@ export const endRound = ({
         if (response.gameState.status === "finished") {
           handleGameOver();
         } else {
-          handlePlayersReadyForNextRound(response.isPlayer1);
+          // Ready player up for next round
+          handleSetPlayerReady();
         }
       } else {
         // todo error handling
