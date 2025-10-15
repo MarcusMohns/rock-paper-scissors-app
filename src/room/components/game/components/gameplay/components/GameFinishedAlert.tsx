@@ -7,7 +7,13 @@ import Button from "@mui/material/Button";
 import CloseIcon from "@mui/icons-material/Close";
 import type { GameStateType } from "../../../../../../types";
 
-const GameFinishedAlert = ({ gameState }: { gameState: GameStateType }) => {
+const GameFinishedAlert = ({
+  gameState,
+  userId,
+}: {
+  gameState: GameStateType;
+  userId: string;
+}) => {
   const [open, setOpen] = useState(true);
   const handleClose = () => setOpen(false);
   if (!gameState.winner) return null;
@@ -39,10 +45,12 @@ const GameFinishedAlert = ({ gameState }: { gameState: GameStateType }) => {
             justifyContent: "space-between",
           }}
         >
-          <Typography id="modal-modal-title" variant="h6" component="h2">
+          <Typography id="modal-modal-title" variant="h5" component="h2">
             {gameState.winner === "draw"
               ? "Draw!"
-              : `${gameState.winner.name} won!`}
+              : gameState.winner.id === userId
+              ? "Victory!"
+              : "Defeat!"}
           </Typography>
           <Button onClick={handleClose} color="info">
             <CloseIcon />
@@ -54,7 +62,9 @@ const GameFinishedAlert = ({ gameState }: { gameState: GameStateType }) => {
           </Typography>
         ) : (
           <Typography id="modal-modal-description" sx={{ mt: 2 }}>
-            {gameState.winner.name} has won the game
+            The game has ended. You{" "}
+            {gameState.winner.id === userId ? "won" : "lost"}
+            General info blablabla
           </Typography>
         )}
       </Box>

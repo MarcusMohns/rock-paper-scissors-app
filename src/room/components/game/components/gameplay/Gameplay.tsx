@@ -211,7 +211,7 @@ const Gameplay = ({
             // Player in game
             <>
               {gameState.status === "finished" && (
-                <GameFinishedAlert gameState={gameState} />
+                <GameFinishedAlert gameState={gameState} userId={user.id} />
               )}
               {!showIngameCountdown && gameState.status === "waiting" && (
                 // If game hasnt started and there's no countdown
