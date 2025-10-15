@@ -31,6 +31,7 @@ const StartGameButton = ({
   }, []);
 
   const startGameCountdown = useCallback(
+    // Called when the start game button is clicked
     (roomName: string) => {
       gamesSocket.emit(
         "startGameCountdown",
@@ -46,6 +47,7 @@ const StartGameButton = ({
   );
 
   const startCountdownHandler = useCallback(() => {
+    // Called when socketio emits startCountdown (both players recieve this)
     handleSetCountdownActive(true);
   }, [handleSetCountdownActive]);
 
