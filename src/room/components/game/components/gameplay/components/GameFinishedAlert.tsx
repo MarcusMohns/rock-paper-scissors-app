@@ -6,6 +6,7 @@ import Stack from "@mui/material/Stack";
 import Button from "@mui/material/Button";
 import CloseIcon from "@mui/icons-material/Close";
 import type { GameStateType } from "../../../../../../types";
+import { Zoom } from "@mui/material";
 
 const GameFinishedAlert = ({
   gameState,
@@ -31,42 +32,134 @@ const GameFinishedAlert = ({
           left: "50%",
           transform: "translate(-50%, -50%)",
           width: 600,
-          p: 2,
-          bgcolor: "background.paper",
-          boxShadow: 24,
         }}
       >
-        <Stack
-          direction="row"
-          sx={{
-            display: "flex",
-            flexDirection: "row",
-            alignItems: "center",
-            justifyContent: "space-between",
-          }}
-        >
-          <Typography id="modal-modal-title" variant="h5" component="h2">
-            {gameState.winner === "draw"
-              ? "Draw!"
-              : gameState.winner.id === userId
-              ? "Victory!"
-              : "Defeat!"}
-          </Typography>
-          <Button onClick={handleClose} color="info">
-            <CloseIcon />
-          </Button>
-        </Stack>
-        {gameState.winner === "draw" ? (
-          <Typography id="modal-modal-description" sx={{ mt: 2 }}>
-            The game has ended in a draw
-          </Typography>
-        ) : (
-          <Typography id="modal-modal-description" sx={{ mt: 2 }}>
-            The game has ended. You{" "}
-            {gameState.winner.id === userId ? "won" : "lost"}
-            General info blablabla
-          </Typography>
-        )}
+        <Zoom in={true}>
+          <Box
+            sx={{
+              p: 2,
+              bgcolor: "background.paper",
+              boxShadow: 24,
+              borderRadius: 2,
+            }}
+          >
+            <Stack
+              direction="row"
+              sx={{
+                display: "flex",
+                flexDirection: "row",
+                alignItems: "center",
+                justifyContent: "space-between",
+              }}
+            >
+              <Typography
+                id="modal-modal-title"
+                variant="h5"
+                component="h2"
+                sx={{
+                  textTransform: "uppercase",
+                }}
+              >
+                {gameState.winner === "draw"
+                  ? "Draw!"
+                  : gameState.winner.id === userId
+                  ? "Victory!"
+                  : "Defeat"}
+              </Typography>
+              <Button onClick={handleClose} color="info">
+                <CloseIcon />
+              </Button>
+            </Stack>
+            {gameState.winner === "draw" ? (
+              <Typography
+                id="modal-modal-description"
+                sx={{ mt: 2 }}
+                variant="h6"
+              >
+                The game has ended in a draw
+              </Typography>
+            ) : (
+              <Box
+                sx={{
+                  display: "flex",
+                  flexDirection: "column",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  fontFamily: "monospace",
+                }}
+              >
+                <Typography
+                  id="modal-modal-description"
+                  sx={{ mt: 2 }}
+                  variant="h6"
+                >
+                  The game has ended. You{" "}
+                  {gameState.winner.id === userId ? "won ✨" : "lost 💀"}
+                </Typography>
+                <Box
+                  sx={{
+                    display: "flex",
+                    flexDirection: "row",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    p: 2,
+                    flexWrap: "wrap",
+                  }}
+                >
+                  {gameState.history.map((round, index) => {
+                    return (
+                      <Box key={index}>
+                        <Typography variant="overline">
+                          Round {index + 1}
+                        </Typography>
+                        <Box
+                          sx={{
+                            display: "flex",
+                            flexDirection: "row",
+                            alignItems: "center",
+                            justifyContent: "center",
+                            backgroundColor:
+                              round.winner === "draw"
+                                ? "info.dark"
+                                : round.winner && round.winner.id === userId
+                                ? "success.light"
+                                : "error.light",
+                            borderRadius: "5px",
+                            boxShadow: 2,
+                            p: 1,
+                            mx: 1,
+                          }}
+                        >
+                          <Stack
+                            direction="row"
+                            sx={{
+                              display: "flex",
+                              alignItems: "center",
+                            }}
+                          >
+                            <img
+                              src={`images/${round.player1Choice}.png`}
+                              alt={round.player1Choice}
+                              height={"40px"}
+                              width={"40px"}
+                            />
+                            vs
+                            <img
+                              src={`images/${round.player2Choice}.png`}
+                              alt={round.player2Choice}
+                              height={"40px"}
+                              width={"40px"}
+                            />
+                          </Stack>
+                        </Box>
+                      </Box>
+                    );
+                  })}
+                </Box>
+              </Box>
+            )}
+          </Box>
+        </Zoom>
       </Box>
     </Modal>
   );

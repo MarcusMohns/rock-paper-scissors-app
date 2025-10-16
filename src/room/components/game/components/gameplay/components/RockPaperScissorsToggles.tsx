@@ -43,12 +43,12 @@ const RockPaperScissorsToggle = ({
       sx={{
         display: display ? "flex" : "none",
         width: { xs: "120px", sm: "150px" },
-        height: "60px",
         px: { xs: 0, sm: 2 },
         flexDirection: { xs: "column", sm: "row" },
         alignItems: "center",
         justifyContent: "center",
         border: selected === value ? "2px solid #666" : "2px solid transparent",
+        boxShadow: 2,
       }}
     >
       <Typography variant="subtitle2">{value}</Typography>
@@ -62,8 +62,8 @@ const RockPaperScissorsToggle = ({
       sx={{
         display: { xs: display ? "flex" : "none", sm: "flex" },
         position: { xs: "fixed", sm: "static" },
-        backgroundColor: { sm: "primary.dark", xs: "primary.light" },
-        borderTop: "1px solid",
+        backgroundColor: { sm: "primary.main", xs: "primary.light" },
+        borderTop: "8px solid",
         borderColor: "divider",
         zIndex: 1,
         bottom: 0,
