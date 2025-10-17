@@ -1,5 +1,6 @@
 import { Typography } from "@mui/material";
 import Box from "@mui/material/Box";
+import { memo } from "react";
 
 const Footer = () => {
   return (
@@ -43,10 +44,11 @@ const Footer = () => {
       >
         <a href="https://www.svgbackgrounds.com/set/free-svg-backgrounds-and-patterns/">
           Free SVG Backgrounds and Patterns by SVGBackgrounds.com Style me :)
+          icons8 as well
         </a>
       </Typography>
     </Box>
   );
 };
 
-export default Footer;
+export default memo(Footer);
