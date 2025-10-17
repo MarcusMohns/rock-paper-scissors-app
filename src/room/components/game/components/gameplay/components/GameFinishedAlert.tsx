@@ -6,7 +6,7 @@ import Stack from "@mui/material/Stack";
 import Button from "@mui/material/Button";
 import CloseIcon from "@mui/icons-material/Close";
 import type { GameStateType } from "../../../../../../types";
-import { Zoom } from "@mui/material";
+import Zoom from "@mui/material/Zoom";
 
 const GameFinishedAlert = ({
   gameState,
@@ -118,12 +118,13 @@ const GameFinishedAlert = ({
                             flexDirection: "row",
                             alignItems: "center",
                             justifyContent: "center",
-                            backgroundColor:
+                            border: "2px solid",
+                            borderColor:
                               round.winner === "draw"
-                                ? "info.dark"
+                                ? "info.light"
                                 : round.winner && round.winner.id === userId
-                                ? "success.light"
-                                : "error.light",
+                                ? "success.dark"
+                                : "error.dark",
                             borderRadius: "5px",
                             boxShadow: 2,
                             p: 1,
