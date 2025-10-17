@@ -24,6 +24,11 @@ const GameFinishedAlert = ({
       onClose={handleClose}
       aria-labelledby="modal-modal-title"
       aria-describedby="modal-modal-description"
+      slotProps={{
+        backdrop: {
+          timeout: 500,
+        },
+      }}
     >
       <Box
         sx={{
@@ -34,7 +39,12 @@ const GameFinishedAlert = ({
           width: 600,
         }}
       >
-        <Zoom in={true}>
+        <Zoom
+          in={true}
+          style={{
+            transitionDelay: "500ms",
+          }}
+        >
           <Box
             sx={{
               p: 2,
