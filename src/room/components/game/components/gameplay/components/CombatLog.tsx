@@ -7,6 +7,7 @@ import DialogTitle from "@mui/material/DialogTitle";
 import { List, ListItem, Typography } from "@mui/material";
 import Box from "@mui/material/Box";
 import SubjectIcon from "@mui/icons-material/Subject";
+import { memo } from "react";
 
 const CombatLog = ({ log }: { log: string[] }) => {
   const [open, setOpen] = React.useState(false);
@@ -93,4 +94,4 @@ const CombatLog = ({ log }: { log: string[] }) => {
   );
 };
 
-export default CombatLog;
+export default memo(CombatLog);
