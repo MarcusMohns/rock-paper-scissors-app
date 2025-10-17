@@ -4,114 +4,114 @@ import type {
   RoundHistoryType,
   PlayersType,
 } from "../../../../../../../../types";
+import Zoom from "@mui/material/Zoom";
+import { useContext } from "react";
+import { UserContext } from "../../../../../../../../Context";
 
 type MoveDisplayProps = {
   round: RoundHistoryType;
   players: PlayersType;
 };
 const RoundResult = ({ round, players }: MoveDisplayProps) => {
+  const user = useContext(UserContext);
   if (!players.player1 || !players.player2) return;
 
-  const moveStyles = {
-    display: "flex",
-    flexDirection: "row",
-    alignItems: "center",
-    m: 0.2,
-    p: 0.5,
-    height: "max-content",
+  const MovesAndResult = (player1Wins: boolean) => {
+    return (
+      <Box
+        sx={{
+          display: "flex",
+          flexDirection: player1Wins ? "row" : "row-reverse",
+          alignItems: "center",
+          height: "max-content",
+        }}
+      >
+        <Box
+          sx={{
+            display: "flex",
+            m: 0.2,
+            p: 0.2,
+          }}
+        >
+          <img
+            src={`/images/${round.player1Choice}.png`}
+            alt={round.player1Choice}
+            width={26}
+            height={26}
+          />
+        </Box>
+        <Typography variant="overline" fontSize={16}>
+          beats
+        </Typography>
+        <Box
+          sx={{
+            display: "flex",
+            m: 0.2,
+            p: 0.2,
+          }}
+        >
+          <img
+            src={`/images/${round.player2Choice}.png`}
+            alt={round.player2Choice}
+            width={26}
+            height={26}
+          />
+        </Box>
+      </Box>
+    );
   };
 
   return (
-    <Box
-      sx={{
-        width: "100%",
-        display: "flex",
-        flexDirection: "row",
-        justifyContent: "center",
-        backgroundColor: "primary.main",
-        alignItems: "center",
-        borderTop: "1px solid",
-        borderBottom: "1px solid",
-        borderColor: "divider",
-        m: 3,
-      }}
-    >
-      {round.winner !== "draw" ? (
-        <Box
-          sx={{ display: "flex", alignItems: "center", flexDirection: "row" }}
-        >
-          <Typography
-            sx={{
-              borderRadius: 2,
-            }}
-          >
-            {players.player1.id === round.winner.id ? (
-              <Box>
-                <Box sx={moveStyles}>
-                  {round.player1Choice}
-                  <img
-                    src={`/images/${round.player1Choice}.png`}
-                    alt={round.player1Choice}
-                    width={20}
-                    height={20}
-                  />
-                </Box>
-                <Typography>beats</Typography>
-                <Box sx={moveStyles}>
-                  {round.player2Choice}
-                  <img
-                    src={`/images/${round.player2Choice}.png`}
-                    alt={round.player2Choice}
-                    width={20}
-                    height={20}
-                  />
-                </Box>
-              </Box>
-            ) : (
-              <Box
+    <Zoom in>
+      <Box
+        sx={{
+          width: "100%",
+          display: "flex",
+          flexDirection: "row",
+          justifyContent: "center",
+          alignItems: "center",
+          m: 2,
+        }}
+      >
+        {round.winner === "draw" ? (
+          <Typography fontSize={16}>Draw!</Typography>
+        ) : (
+          <>
+            {MovesAndResult(players.player1.id === round.winner.id)}-
+            {user.id === round.winner.id ? (
+              <Typography
+                fontWeight={900}
                 sx={{
-                  display: "flex",
-                  flexDirection: "row",
-                  alignItems: "center",
+                  mx: 0.2,
                 }}
               >
-                <Box sx={moveStyles}>
-                  {round.player2Choice}
-                  <img
-                    src={`/images/${round.player2Choice}.png`}
-                    alt={round.player2Choice}
-                    width={20}
-                    height={20}
-                  />
-                </Box>
-                <Typography>beats</Typography>
-                <Box sx={moveStyles}>
-                  {round.player1Choice}
-                  <img
-                    src={`/images/${round.player1Choice}.png`}
-                    alt={round.player1Choice}
-                    width={20}
-                    height={20}
-                  />
-                </Box>
-              </Box>
+                You win!
+              </Typography>
+            ) : (
+              <Typography
+                fontWeight={900}
+                sx={{
+                  display: "flex",
+                  overflow: "hidden",
+                  textOverflow: "ellipsis",
+                  maxWidth: "100px",
+                }}
+              >
+                {round.winner.name}
+                <Typography
+                  fontWeight={900}
+                  sx={{
+                    mx: 0.2,
+                  }}
+                >
+                  wins
+                </Typography>
+              </Typography>
             )}
-          </Typography>
-          <Typography
-            sx={{
-              fontWeight: "bold",
-              backgroundColor: "primary.dark",
-              borderRadius: 2,
-              p: 0.5,
-            }}
-          >
-            {round.winner.name} wins!
-          </Typography>
-        </Box>
-      ) : (
-        <Typography>Draw</Typography>
-      )}
-    </Box>
+          </>
+        )}
+      </Box>
+    </Zoom>
   );
 };
 
