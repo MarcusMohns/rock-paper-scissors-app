@@ -5,9 +5,6 @@ import RoomChat from "./components/RoomChat";
 import Stack from "@mui/material/Stack";
 import Game from "./components/game/Game";
 import ArrowCircleLeftRoundedIcon from "@mui/icons-material/ArrowCircleLeftRounded";
-import { socket } from "../socketio/socket";
-import { useCallback, useEffect, useState } from "react";
-import type { UserType } from "../types";
 import Grow from "@mui/material/Grow";
 import Fade from "@mui/material/Fade";
 import RoomInfo from "./components/RoomInfo";
@@ -18,45 +15,9 @@ type RoomType = {
 };
 
 const Room = ({ roomName, joinRoom }: RoomType) => {
-  const [usersInRoom, setUsersInRoom] = useState<UserType[]>([]);
-
   const backToLobby = () => {
     joinRoom("lobby");
   };
-
-  const updateUserList = useCallback(() => {
-    socket.emit("fetchUsersInRoom", roomName, (response: UserType[]) => {
-      setUsersInRoom(response);
-    });
-  }, [roomName, setUsersInRoom]);
-
-  const onUpdateUser = useCallback(
-    (updatedUser: UserType) => {
-      // Update User List
-      const updatedUsersState = usersInRoom.map((user) =>
-        user.id === updatedUser.id ? updatedUser : user
-      );
-      setUsersInRoom(updatedUsersState);
-    },
-    [usersInRoom, setUsersInRoom]
-  );
-
-  useEffect(() => {
-    // Updates state whenever a user joins/leaves or changes their profile 'live'
-    socket.on("roomJoined", updateUserList);
-    socket.on("roomLeft", updateUserList);
-    socket.on("updateUser", onUpdateUser);
-    return () => {
-      socket.off("roomJoined", updateUserList);
-      socket.off("roomLeft", updateUserList);
-      socket.off("updateUser", onUpdateUser);
-    };
-  }, [updateUserList, onUpdateUser]);
-
-  useEffect(() => {
-    // Update states on page load
-    updateUserList();
-  }, [updateUserList]);
 
   return (
     <Box
@@ -103,7 +64,7 @@ const Room = ({ roomName, joinRoom }: RoomType) => {
               width: "100%",
             }}
           >
-            <RoomInfo usersInRoom={usersInRoom} roomName={roomName} />
+            <RoomInfo roomName={roomName} />
             <Game gameName={roomName} />
             {/* The socketio 'room' we use to host the game is referred to as 'game', 'games', 'gameName' etc and is named the same as the room name  */}
           </Box>
@@ -121,7 +82,7 @@ const Room = ({ roomName, joinRoom }: RoomType) => {
               borderRadius: 1,
             }}
           >
-            <UserListPopover usersInRoom={usersInRoom} />
+            <UserListPopover roomName={roomName} />
             <RoomChat roomName={roomName} />
           </Stack>
         </Fade>

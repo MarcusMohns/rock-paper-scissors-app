@@ -1,13 +1,46 @@
 import Box from "@mui/material/Box";
 import Typography from "@mui/material/Typography";
 import type { UserType } from "../../types";
-const RoomInfo = ({
-  roomName,
-  usersInRoom,
-}: {
-  roomName: string;
-  usersInRoom: UserType[];
-}) => {
+import { memo } from "react";
+import { useEffect, useCallback, useState } from "react";
+import { socket } from "../../socketio/socket";
+const RoomInfo = ({ roomName }: { roomName: string }) => {
+  const [usersInRoom, setUsersInRoom] = useState<UserType[]>([]);
+
+  const updateUserList = useCallback(() => {
+    socket.emit("fetchUsersInRoom", roomName, (response: UserType[]) => {
+      setUsersInRoom(response);
+    });
+  }, [roomName, setUsersInRoom]);
+
+  const onUpdateUser = useCallback(
+    (updatedUser: UserType) => {
+      // Update User List
+      const updatedUsersState = usersInRoom.map((user) =>
+        user.id === updatedUser.id ? updatedUser : user
+      );
+      setUsersInRoom(updatedUsersState);
+    },
+    [usersInRoom, setUsersInRoom]
+  );
+
+  useEffect(() => {
+    // Updates state whenever a user joins/leaves or changes their profile 'live'
+    socket.on("roomJoined", updateUserList);
+    socket.on("roomLeft", updateUserList);
+    socket.on("updateUser", onUpdateUser);
+    return () => {
+      socket.off("roomJoined", updateUserList);
+      socket.off("roomLeft", updateUserList);
+      socket.off("updateUser", onUpdateUser);
+    };
+  }, [updateUserList, onUpdateUser]);
+
+  useEffect(() => {
+    // Update states on page load
+    updateUserList();
+  }, [updateUserList]);
+
   return (
     <Box
       sx={{
@@ -52,4 +85,4 @@ const RoomInfo = ({
   );
 };
 
-export default RoomInfo;
+export default memo(RoomInfo);
