@@ -4,6 +4,8 @@ import Typography from "@mui/material/Typography";
 import type { MoveType } from "../../../../../../../types";
 import WinCounter from "./components/WinCounter";
 import PreviousMove from "./components/PreviousMove";
+import { useEffect, useState } from "react";
+import Zoom from "@mui/material/Zoom";
 
 type PlayerResultProps = {
   elementIndex: number;
@@ -25,6 +27,17 @@ const PlayerResult = ({
   const previousMoves = Array.from({ length: roundQty }, (_, idx) =>
     playerMoves[idx] ? playerMoves[idx] : { move: "tbd", won: false }
   );
+
+  const [transitionPlaying, setTransitionPlaying] = useState(false);
+
+  useEffect(() => {
+    if (playerScore === 0) return;
+    setTransitionPlaying(true);
+    setTimeout(() => {
+      setTransitionPlaying(false);
+    }, 1000);
+  }, [playerScore]);
+
   return (
     <Box
       sx={{
@@ -38,18 +51,31 @@ const PlayerResult = ({
         p: 2,
       }}
     >
-      <Typography
-        variant="h3"
-        sx={{
-          fontWeight: 900,
-          textAlign: "center",
-          lineHeight: 1,
-          userSelect: "none",
-          textShadow: "1px 1px 2px rgba(0,0,0,0.2)",
-        }}
-      >
-        {playerScore}
-      </Typography>
+      <Stack direction="row">
+        <Typography
+          key={playerScore}
+          variant="h3"
+          sx={{
+            fontWeight: 900,
+            textAlign: "center",
+            lineHeight: 1,
+            userSelect: "none",
+            textShadow: "1px 1px 2px rgba(0,0,0,0.2)",
+          }}
+        >
+          {playerScore}
+        </Typography>
+        <Zoom in={transitionPlaying}>
+          <Box
+            sx={{
+              fontSize: 17,
+              fontWeight: 900,
+            }}
+          >
+            +1
+          </Box>
+        </Zoom>
+      </Stack>
       <Box
         sx={{
           display: "flex",
