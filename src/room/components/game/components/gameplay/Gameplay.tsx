@@ -157,11 +157,10 @@ const Gameplay = ({
   }, [showIngameCountdown, gameState.status]);
 
   useEffect(() => {
-    // Todo rename choiceSubmittied to opponentSubmitted probably.
-    gamesSocket.on("choiceSubmitted", onOpponentChoice);
+    gamesSocket.on("opponentChoice", onOpponentChoice);
     gamesSocket.on("opponentReady", onOpponentReady);
     return () => {
-      gamesSocket.off("choiceSubmitted", onOpponentChoice);
+      gamesSocket.off("opponentChoice", onOpponentChoice);
       gamesSocket.off("opponentReady", onOpponentReady);
     };
   }, [onOpponentChoice, onOpponentReady]);
@@ -220,7 +219,6 @@ const Gameplay = ({
                   gameName={gameName}
                 />
               )}
-              {/* // */}
               {showIngameCountdown && gameState.status === "playing" ? (
                 <Countdown handleEndRound={handleEndRound} />
               ) : (
@@ -246,57 +244,57 @@ const Gameplay = ({
                   <Box>Game is in progress!</Box>
                 </Zoom>
               )}
-              {gameState.status === "finished" && (
-                <Zoom in>
+            </>
+          )}
+          {gameState.status === "finished" && previousRound === undefined && (
+            <Zoom in>
+              <Box
+                sx={{
+                  display: "flex",
+                  flexDirection: "column",
+                  alignItems: "center",
+                  justifyContent: "center",
+                }}
+              >
+                Game has ended
+                {gameState.winner && gameState.winner !== "draw" ? (
                   <Box
                     sx={{
                       display: "flex",
-                      flexDirection: "column",
                       alignItems: "center",
                       justifyContent: "center",
+                      gap: 1,
                     }}
                   >
-                    Game has ended
-                    {gameState.winner && gameState.winner !== "draw" ? (
+                    <Box
+                      sx={{
+                        display: "flex",
+                        alignItems: "center",
+                        justifyContent: "center",
+                        backgroundColor: "primary.main",
+                        gap: 1,
+                        p: 1,
+                        borderRadius: 4,
+                      }}
+                    >
+                      <UserAvatar user={gameState.winner} />
                       <Box
                         sx={{
-                          display: "flex",
-                          alignItems: "center",
-                          justifyContent: "center",
-                          gap: 1,
+                          maxWidth: "230px",
+                          overflow: "hidden",
+                          textOverflow: "ellipsis",
                         }}
                       >
-                        <Box
-                          sx={{
-                            display: "flex",
-                            alignItems: "center",
-                            justifyContent: "center",
-                            backgroundColor: "primary.main",
-                            gap: 1,
-                            p: 1,
-                            borderRadius: 4,
-                          }}
-                        >
-                          <UserAvatar user={gameState.winner} />
-                          <Box
-                            sx={{
-                              maxWidth: "230px",
-                              overflow: "hidden",
-                              textOverflow: "ellipsis",
-                            }}
-                          >
-                            {gameState.winner.name}
-                          </Box>
-                        </Box>
-                        won!
+                        {gameState.winner.name}
                       </Box>
-                    ) : (
-                      "in a draw"
-                    )}
+                    </Box>
+                    won!
                   </Box>
-                </Zoom>
-              )}
-            </>
+                ) : (
+                  "in a draw"
+                )}
+              </Box>
+            </Zoom>
           )}
         </Box>
         <PlayerResult
