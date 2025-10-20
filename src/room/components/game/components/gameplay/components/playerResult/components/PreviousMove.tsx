@@ -31,7 +31,7 @@ const PreviousMove = ({ playerMove }: PreviousMoveProps) => {
     <Box
       sx={{
         backgroundColor: "background.defuault",
-        borderRadius: 1,
+        borderRadius: 2,
         p: 0.5,
         display: "flex",
         flexDirection: "column",
