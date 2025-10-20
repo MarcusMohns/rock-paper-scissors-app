@@ -99,6 +99,7 @@ const RoundResult = ({ round, players }: MoveDisplayProps) => {
               >
                 {round.winner.name}
                 <Typography
+                  component="span"
                   fontWeight={900}
                   sx={{
                     mx: 0.2,
