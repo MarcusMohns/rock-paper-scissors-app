@@ -55,6 +55,7 @@ const Game = ({ gameName }: GameProps) => {
 
   const handleSetGame = useCallback((game: GameType) => {
     setGame(game);
+    console.log("Game state updated");
   }, []);
 
   const handleSetGameState = useCallback((gameState: GameStateType) => {
@@ -65,8 +66,9 @@ const Game = ({ gameName }: GameProps) => {
   }, []);
 
   const handleGameLeft = useCallback(() => {
-    handleResetGame(gameName);
-  }, [gameName]);
+    // Only update players on leave so we can still see results post game.
+    updatePlayers();
+  }, [updatePlayers]);
 
   const handleGameJoined = useCallback(() => {
     handleResetGame(gameName);
@@ -79,6 +81,7 @@ const Game = ({ gameName }: GameProps) => {
   }, [user, updatePlayers]);
 
   useEffect(() => {
+    // Checks if the user is in the game
     setInGame(
       (game.players.player1
         ? game.players.player1 && game.players.player1.id === user.id
