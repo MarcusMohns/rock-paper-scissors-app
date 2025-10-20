@@ -1,4 +1,3 @@
-import { Typography, Zoom } from "@mui/material";
 import Box from "@mui/material/Box";
 import type {
   RockPaperScissor,
@@ -6,6 +5,8 @@ import type {
 } from "../../../../../../types";
 import { useEffect, useState, memo } from "react";
 import Button from "@mui/material/Button";
+import Typography from "@mui/material/Typography";
+import Zoom from "@mui/material/Zoom";
 
 type RockPaperScissorsToggleProps = {
   display: boolean;
@@ -73,6 +74,21 @@ const RockPaperScissorsToggle = ({
         height: "100px",
       }}
     >
+      {!display && (
+        <Typography
+          sx={{
+            position: "absolute",
+            letterSpacing: 3,
+            lineHeight: 1.5,
+            opacity: 0.1,
+            fontWeight: "bold",
+            userSelect: "none",
+          }}
+          fontSize={30}
+        >
+          CONTROLS
+        </Typography>
+      )}
       <Zoom in={display} timeout={300}>
         {StyledToggleButton("rock")}
       </Zoom>
