@@ -49,8 +49,10 @@ const GameFinishedAlert = ({
             sx={{
               p: 2,
               bgcolor: "background.paper",
-              boxShadow: 24,
+              boxShadow: 2,
               borderRadius: 2,
+              maxHeight: "80vh",
+              overflowY: "auto",
             }}
           >
             <Stack
