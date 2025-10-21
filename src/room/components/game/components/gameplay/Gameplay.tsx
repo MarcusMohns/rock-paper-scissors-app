@@ -54,12 +54,28 @@ const Gameplay = ({
 
   const handleGameOver = useCallback(
     (gameState: GameStateType) => {
-      console.log(gameState);
+      if (!gameState.winner) return null;
+      const gameResult =
+        gameState.winner === "draw"
+          ? "draw"
+          : gameState.winner.id === user.id
+          ? "win"
+          : "loss";
       handleSetUser({
         ...user,
+        stats: {
+          ...user.stats,
+          rating:
+            gameResult === "win"
+              ? user.stats.rating + 25
+              : user.stats.rating - 25,
+          wins: gameResult === "win" ? user.stats.wins + 1 : user.stats.wins,
+          losses:
+            gameResult === "loss" ? user.stats.losses + 1 : user.stats.losses,
+          draws:
+            gameResult === "draw" ? user.stats.draws + 1 : user.stats.draws,
+        },
       });
-      // setShowIngameCountdown(false);
-      // Register stats
     },
     [handleSetUser, user]
   );

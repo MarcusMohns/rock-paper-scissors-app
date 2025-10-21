@@ -11,6 +11,12 @@ export const UserContext = createContext<{
     socketId: "",
     color: "red",
     themePreference: "dark",
+    stats: {
+      wins: 0,
+      losses: 0,
+      draws: 0,
+      rating: 1000,
+    },
   },
   handleSetUser: () => {},
 });

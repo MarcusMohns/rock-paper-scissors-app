@@ -66,7 +66,7 @@ interface endRoundProps {
   gameState: GameStateType;
   handleShowIngameCountdown: (bool: boolean) => void;
   handleSetGameState: (gameState: GameStateType) => void;
-  handleGameOver: () => void;
+  handleGameOver: (gameState: GameStateType) => void;
   handleSetPlayerReady: () => void;
 }
 
@@ -132,7 +132,7 @@ export const endRound = ({
       if (response.status === "ok" && response.gameState) {
         handleSetGameState(response.gameState);
         if (response.gameState.status === "finished") {
-          handleGameOver();
+          handleGameOver(response.gameState);
         } else {
           // Ready player up for next round
           handleSetPlayerReady();

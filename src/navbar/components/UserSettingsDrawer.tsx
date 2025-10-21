@@ -22,6 +22,7 @@ const UserSettingsDrawer = () => {
     socketId: user.socketId,
     color: user.color,
     themePreference: user.themePreference,
+    stats: user.stats,
   });
 
   const handleSetUserMenuState = useCallback((user: UserType) => {

@@ -18,7 +18,7 @@ import Fade from "@mui/material/Fade";
 
 export default function App() {
   const [isConnected, setIsConnected] = useState<boolean>(socket.connected);
-  const [user, setUser] = useState<UserType>(defaultUser);
+  const [user, setUser] = useState<UserType>({ ...defaultUser });
   const [inRoom, setInRoom] = useState<string>("lobby");
   const [inMenu, setInMenu] = useState(true);
 

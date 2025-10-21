@@ -4,6 +4,12 @@ export type UserType = {
   socketId: string;
   color: string;
   themePreference: string;
+  stats: {
+    wins: number;
+    losses: number;
+    draws: number;
+    rating: number;
+  };
 };
 
 export type RoomType = {

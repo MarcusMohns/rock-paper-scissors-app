@@ -27,6 +27,12 @@ export const defaultUser =
         socketId: "0",
         color: "red",
         themePreference: "light",
+        stats: {
+          wins: 0,
+          losses: 0,
+          draws: 0,
+          rating: 1000,
+        },
       }
     : JSON.parse(storedUser);
 
