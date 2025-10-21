@@ -69,7 +69,7 @@ const Lobby = ({ handleSetInRoom, handleOpenMenu }: LobbyProps) => {
         flexDirection: "column",
         height: "100%",
         pt: 5,
-        ml: { xs: 2, lg: 0 },
+        mx: { xs: 1, lg: 0 },
       }}
       className="lobby"
       component="section"

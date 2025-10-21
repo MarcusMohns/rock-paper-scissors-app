@@ -26,9 +26,11 @@ const Room = ({ roomName, joinRoom }: RoomType) => {
       sx={{
         display: "flex",
         flexDirection: "column",
-        width: { xs: "100%", md: "80%" },
+        width: { md: "80%" },
         height: "100%",
         pt: 5,
+        mx: { xs: 1, lg: 0 },
+
         justifyContent: "center",
       }}
     >
