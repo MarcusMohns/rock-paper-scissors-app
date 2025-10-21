@@ -39,7 +39,6 @@ const Player = ({ player, winner }: PlayerProps) => {
     justifyContent: "center",
     backgroundColor: "primary.main",
     p: 2,
-    boxShadow: 1,
     border: "2px solid",
     borderColor: "primary.dark",
     borderRadius: 2,

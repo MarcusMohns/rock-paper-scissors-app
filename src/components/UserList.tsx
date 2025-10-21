@@ -1,6 +1,5 @@
 import List from "@mui/material/List";
 import ListItem from "@mui/material/ListItem";
-import ListItemButton from "@mui/material/ListItemButton";
 import ListItemIcon from "@mui/material/ListItemIcon";
 import ListItemText from "@mui/material/ListItemText";
 import type { UserType } from "../types.ts";
@@ -18,30 +17,29 @@ const UserList = ({ usersState }: { usersState: UserType[] }) => {
           return (
             <Zoom key={user.id} unmountOnExit>
               <ListItem disablePadding>
-                <ListItemButton>
-                  <ListItemIcon>
-                    <UserAvatar user={user} />
-                  </ListItemIcon>
-                  <ListItemText
-                    primary={
-                      <Typography
-                        variant="body1"
-                        fontSize={16}
-                        sx={{
-                          overflow: "hidden",
-                          textOverflow: "ellipsis",
-                        }}
-                      >
-                        {user.name}
-                      </Typography>
-                    }
-                    secondary={
-                      <Typography variant="body2" fontSize={12}>
-                        {/* {user.id} */} W/L: (6/9) Streak: 5🔥
-                      </Typography>
-                    }
-                  />
-                </ListItemButton>
+                <ListItemIcon>
+                  <UserAvatar user={user} />
+                </ListItemIcon>
+                <ListItemText
+                  primary={
+                    <Typography
+                      variant="body1"
+                      fontSize={16}
+                      sx={{
+                        overflow: "hidden",
+                        textOverflow: "ellipsis",
+                      }}
+                    >
+                      {user.name}
+                    </Typography>
+                  }
+                  secondary={
+                    <Typography variant="body2" fontSize={12}>
+                      Wins: {user.stats.wins} Losses: {user.stats.losses} Draws:{" "}
+                      {user.stats.draws}, Rating: {user.stats.rating}
+                    </Typography>
+                  }
+                />
               </ListItem>
             </Zoom>
           );

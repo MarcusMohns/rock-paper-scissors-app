@@ -20,7 +20,6 @@ const UserSettingsPopover = ({
   const handleOpen = (event: React.MouseEvent<HTMLButtonElement>) => {
     setAnchorEl(event.currentTarget);
   };
-  // this shouldnt beee like this it should update the state in usersettings now the state of the entire app woohopsies
   const handleColorSelect = (color: string) => {
     setAnchorEl(null);
     handleSetUserMenuState({ ...userMenuState, color: color });
