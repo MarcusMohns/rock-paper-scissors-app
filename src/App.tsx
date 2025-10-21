@@ -3,7 +3,7 @@ import CssBaseline from "@mui/material/CssBaseline";
 import { ThemeProvider } from "@mui/material/styles";
 import { darkTheme, lightTheme } from "./themes.ts";
 import InfoBar from "./InfoBar.tsx";
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback, useMemo } from "react";
 import { gamesSocket, socket } from "./socketio/socket";
 import Lobby from "./lobby/Lobby";
 import MainMenu from "./MainMenu.tsx";
@@ -83,7 +83,6 @@ export default function App() {
   }, [isConnected, user]);
 
   const room = <Room roomName={inRoom} joinRoom={joinRoom} />;
-
   const lobby = (
     <Fade in timeout={500}>
       <Box sx={{ width: { xs: "100%", md: "80%" } }}>
@@ -95,8 +94,16 @@ export default function App() {
     </Fade>
   );
 
+  const contextValue = useMemo(
+    () => ({
+      user,
+      handleSetUser,
+    }),
+    [user, handleSetUser]
+  );
+
   return (
-    <UserContext value={user}>
+    <UserContext value={contextValue}>
       <ThemeProvider
         theme={user.themePreference === "light" ? lightTheme : darkTheme}
       >
@@ -121,7 +128,7 @@ export default function App() {
             backgroundPosition: "center",
           }}
         >
-          <Navbar user={user} handleSetUser={handleSetUser} />
+          <Navbar />
           {inMenu ? (
             <MainMenu joinLobby={joinLobby} isConnected={isConnected} />
           ) : inRoom === "lobby" ? (

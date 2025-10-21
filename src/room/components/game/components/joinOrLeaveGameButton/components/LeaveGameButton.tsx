@@ -17,7 +17,7 @@ type LeaveGameProps = {
 };
 
 const LeaveGameButton = ({ gameName, inGame, gameStatus }: LeaveGameProps) => {
-  const user = useContext(UserContext);
+  const { user } = useContext(UserContext);
   const [dialogOpen, setDialogOpen] = useState(false);
 
   const leaveGame = (gameName: string) => {

@@ -2,16 +2,9 @@ import AppBar from "@mui/material/AppBar";
 import Box from "@mui/material/Box";
 import Toolbar from "@mui/material/Toolbar";
 import Typography from "@mui/material/Typography";
-import type { UserType } from "../types";
 import UserSettingsDrawer from "./components/UserSettingsDrawer";
 
-const Navbar = ({
-  user,
-  handleSetUser,
-}: {
-  user: UserType;
-  handleSetUser: (user: UserType) => void;
-}) => {
+const Navbar = () => {
   return (
     <Box sx={{ flexGrow: 1, width: "100%" }} component={"nav"}>
       <AppBar
@@ -25,7 +18,7 @@ const Navbar = ({
           <Typography variant="h6" component="div" sx={{ flexGrow: 1 }}>
             Rock Paper Scissors
           </Typography>
-          <UserSettingsDrawer user={user} handleSetUser={handleSetUser} />
+          <UserSettingsDrawer />
         </Toolbar>
       </AppBar>
     </Box>

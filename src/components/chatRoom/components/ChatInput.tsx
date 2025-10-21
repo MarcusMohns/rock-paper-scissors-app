@@ -7,7 +7,7 @@ import Input from "@mui/material/Input";
 import Button from "@mui/material/Button";
 
 const ChatInput = ({ roomName }: { roomName: string }) => {
-  const user = useContext(UserContext);
+  const { user } = useContext(UserContext);
 
   const [value, setValue] = useState("");
   const [isLoading, setIsLoading] = useState(false);

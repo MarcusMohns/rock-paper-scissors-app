@@ -39,7 +39,7 @@ const Gameplay = ({
   rounds,
   isPlayer1,
 }: GameplayProps) => {
-  const user = useContext(UserContext);
+  const { user, handleSetUser } = useContext(UserContext);
   const [showIngameCountdown, setShowIngameCountdown] =
     useState<boolean>(false);
   const [playersReady, setPlayersReady] = useState<{
@@ -52,9 +52,17 @@ const Gameplay = ({
   const IS_FIRST_ROUND = gameState.history.length === 0;
   const { player1, player2 } = gameResults({ rounds, players });
 
-  const handleGameOver = useCallback(() => {
-    setShowIngameCountdown(false);
-  }, []);
+  const handleGameOver = useCallback(
+    (gameState: GameStateType) => {
+      console.log(gameState);
+      handleSetUser({
+        ...user,
+      });
+      // setShowIngameCountdown(false);
+      // Register stats
+    },
+    [handleSetUser, user]
+  );
 
   const onOpponentChoice = useCallback(
     (rounds: RoundType[]) => {

@@ -18,7 +18,7 @@ const ActionButtons = ({
   gameName,
   inGame,
 }: ActionButtonsProps) => {
-  const user = useContext(UserContext);
+  const { user } = useContext(UserContext);
 
   // TODO Move handle lose game into here and make it disabled if we havnt recieved "OK" from callback etc
 

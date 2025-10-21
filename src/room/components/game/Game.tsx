@@ -20,7 +20,7 @@ type GameProps = {
 };
 
 const Game = ({ gameName }: GameProps) => {
-  const user = useContext(UserContext);
+  const { user } = useContext(UserContext);
   const [game, setGame] = useState({ ...initialGame(3) });
   const [inGame, setInGame] = useState(false);
 

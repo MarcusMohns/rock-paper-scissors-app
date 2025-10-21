@@ -6,17 +6,13 @@ import TextField from "@mui/material/TextField";
 import Avatar from "@mui/material/Avatar";
 import ToggleButton from "@mui/material/ToggleButton";
 import ToggleButtonGroup from "@mui/material/ToggleButtonGroup";
-import { useCallback, useState } from "react";
+import { useCallback, useState, useContext } from "react";
 import type { UserType } from "../../types";
 import ColorPickerPopover from "./ColorPickerPopover";
+import { UserContext } from "../../Context";
 
-const UserSettingsDrawer = ({
-  user,
-  handleSetUser,
-}: {
-  user: UserType;
-  handleSetUser: (user: UserType) => void;
-}) => {
+const UserSettingsDrawer = () => {
+  const { user, handleSetUser } = useContext(UserContext);
   const [open, setOpen] = useState(false);
   const closeSettings = () => setOpen(false);
 
