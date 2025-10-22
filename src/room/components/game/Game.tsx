@@ -126,7 +126,6 @@ const Game = ({ gameName }: GameProps) => {
         backgroundColor: "background.paper",
         boxShadow: 3,
         borderRadius: 1,
-        mt: 2,
       }}
     >
       <Stack
@@ -156,7 +155,6 @@ const Game = ({ gameName }: GameProps) => {
           gameStatus={game.state.status}
         />
       </Stack>
-
       <Box
         sx={{
           display: "flex",
@@ -164,7 +162,6 @@ const Game = ({ gameName }: GameProps) => {
           alignItems: "center",
           width: "100%",
           flexGrow: 1,
-          p: { xs: 0, sm: 5 },
         }}
       >
         <Players players={game.players} winner={game.state.winner} />

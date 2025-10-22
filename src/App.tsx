@@ -14,7 +14,6 @@ import Footer from "./Footer.tsx";
 import Box from "@mui/material/Box";
 import { defaultUser } from "./store.ts";
 import Room from "./room/Room.tsx";
-import Fade from "@mui/material/Fade";
 
 export default function App() {
   const [isConnected, setIsConnected] = useState<boolean>(socket.connected);
@@ -82,18 +81,6 @@ export default function App() {
     }
   }, [isConnected, user]);
 
-  const room = <Room roomName={inRoom} joinRoom={joinRoom} />;
-  const lobby = (
-    <Fade in timeout={500}>
-      <Box sx={{ width: { xs: "100%", md: "80%" } }}>
-        <Lobby
-          handleSetInRoom={handleSetInRoom}
-          handleOpenMenu={handleOpenMenu}
-        />
-      </Box>
-    </Fade>
-  );
-
   const contextValue = useMemo(
     () => ({
       user,
@@ -116,25 +103,24 @@ export default function App() {
             display: "flex",
             flexDirection: "column",
             alignItems: "center",
-            minHeight: "100vh",
             width: "100%",
             overflow: "hidden",
-            backgroundImage:
-              user.themePreference === "light"
-                ? "url(images/flat-mountains.svg)"
-                : "url(images/confetti-doodles.svg)",
-            backgroundRepeat: "no-repeat",
-            backgroundSize: "cover",
-            backgroundPosition: "center",
+            // backgroundImage:
+            //   user.themePreference === "light"
+            //     ? "url(images/flat-mountains.svg)"
+            //     : "url(images/confetti-doodles.svg)",
           }}
         >
           <Navbar />
           {inMenu ? (
             <MainMenu joinLobby={joinLobby} isConnected={isConnected} />
           ) : inRoom === "lobby" ? (
-            lobby
+            <Lobby
+              handleSetInRoom={handleSetInRoom}
+              handleOpenMenu={handleOpenMenu}
+            />
           ) : (
-            room
+            <Room roomName={inRoom} joinRoom={joinRoom} />
           )}
           <Footer />
         </Box>

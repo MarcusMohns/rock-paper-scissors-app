@@ -2,6 +2,8 @@ import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
 import Typography from "@mui/material/Typography";
 import Stack from "@mui/material/Stack";
+import PeopleAltIcon from "@mui/icons-material/PeopleAlt";
+
 type MainMenuType = {
   joinLobby: () => void;
   isConnected: boolean;
@@ -14,12 +16,18 @@ const MainMenu = ({ joinLobby, isConnected }: MainMenuType) => {
         flexDirection: "column",
         alignItems: "center",
         width: "100%",
-        pt: 30,
-        minHeight: "100vh",
+        pt: 25,
+        minHeight: "90vh",
         grow: 1,
       }}
     >
-      <Typography variant="h2">Main Menu</Typography>
+      <Typography variant="overline" sx={{ fontWeight: 400 }}>
+        Rock Paper Scissors
+      </Typography>
+      <Typography variant="h2" sx={{ fontWeight: 400 }}>
+        Main Menu
+      </Typography>
+
       <Stack
         direction="column"
         spacing={2}
@@ -31,6 +39,7 @@ const MainMenu = ({ joinLobby, isConnected }: MainMenuType) => {
           variant="outlined"
           size="large"
           disabled={!isConnected}
+          endIcon={<PeopleAltIcon />}
         >
           Enter Lobby
         </Button>

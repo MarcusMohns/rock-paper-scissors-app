@@ -196,8 +196,7 @@ const Gameplay = ({
         flexDirection: "column",
         alignItems: "center",
         justifyContent: "center",
-        width: { xs: "100%", xl: "70%" },
-        boxShadow: { xs: 0, sm: 3 },
+        width: { xs: "100%", xl: "100%" },
         mt: 3,
       }}
     >

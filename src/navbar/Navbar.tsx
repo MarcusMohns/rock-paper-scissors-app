@@ -10,7 +10,6 @@ const Navbar = () => {
       <AppBar
         position="static"
         sx={{
-          backgroundColor: "background.paper",
           boxShadow: 1,
         }}
       >

@@ -45,15 +45,25 @@ const RockPaperScissorsToggle = ({
         display: display ? "flex" : "none",
         width: { xs: "120px", sm: "150px" },
         px: { xs: 0, sm: 2 },
-        flexDirection: { xs: "column", sm: "row" },
+        flexDirection: "column",
         alignItems: "center",
         justifyContent: "center",
         border: selected === value ? "2px solid #666" : "2px solid transparent",
         boxShadow: 2,
       }}
     >
+      <Box
+        sx={{
+          display: "flex",
+          alignItems: "center",
+          width: "100%",
+          borderRadius: 1,
+          justifyContent: "center",
+        }}
+      >
+        <img src={`/images/${value}.svg`} alt={value} width={30} height={30} />
+      </Box>
       <Typography variant="subtitle2">{value}</Typography>
-      <img src={`/images/${value}.png`} alt={value} width={30} height={30} />
     </Button>
   );
 

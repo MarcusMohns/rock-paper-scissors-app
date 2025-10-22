@@ -1,6 +1,7 @@
 import { Typography } from "@mui/material";
 import Box from "@mui/material/Box";
 import { memo } from "react";
+import Link from "@mui/material/Link";
 
 const Footer = () => {
   return (
@@ -31,9 +32,12 @@ const Footer = () => {
       >
         Made by @Marcusmohns using SocketIo and React
       </Typography>
-      <Typography
-        variant="subtitle2"
+      <Box
         sx={{
+          display: "flex",
+          flexDirection: { xs: "column", sm: "row" },
+          alignItems: "center",
+          justifyContent: "center",
           boxShadow: { xs: 0, sm: 5 },
           width: "max-content",
           p: { xs: 0, sm: 1 },
@@ -42,11 +46,29 @@ const Footer = () => {
           backgroundColor: { xs: "none", sm: "background.paper" },
         }}
       >
-        <a href="https://www.svgbackgrounds.com/set/free-svg-backgrounds-and-patterns/">
-          Free SVG Backgrounds and Patterns by SVGBackgrounds.com Style me :)
-          icons8 as well
-        </a>
-      </Typography>
+        Icons by
+        <Link
+          href="https://icons8.com/"
+          variant="body2"
+          target="_blank"
+          rel="noopener"
+          color="inherit"
+          sx={{ mx: 0.5 }}
+        >
+          icons8
+        </Link>
+        &
+        <Link
+          href="https://www.svgrepo.com/"
+          variant="body2"
+          target="_blank"
+          rel="noopener"
+          color="inherit"
+          sx={{ mx: 0.5 }}
+        >
+          svgrepo
+        </Link>
+      </Box>
     </Box>
   );
 };

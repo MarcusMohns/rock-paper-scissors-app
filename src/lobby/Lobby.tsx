@@ -6,6 +6,7 @@ import { useState, useEffect, useCallback } from "react";
 import type { UserType, RoomType } from "../types";
 import { Button } from "@mui/material";
 import ArrowCircleLeftRoundedIcon from "@mui/icons-material/ArrowCircleLeftRounded";
+import Fade from "@mui/material/Fade";
 type LobbyProps = {
   handleSetInRoom: (roomName: string) => void;
   handleOpenMenu: () => void;
@@ -63,44 +64,47 @@ const Lobby = ({ handleSetInRoom, handleOpenMenu }: LobbyProps) => {
   }, [updateUserAndRoomList]);
 
   return (
-    <Box
-      sx={{
-        display: "flex",
-        flexDirection: "column",
-        height: "100%",
-        pt: 5,
-        mx: { xs: 1, lg: 0 },
-      }}
-      className="lobby"
-      component="section"
-    >
-      <Button
-        onClick={handleOpenMenu}
-        color="secondary"
-        variant="contained"
-        size="large"
-        sx={{
-          width: "max-content",
-        }}
-        startIcon={<ArrowCircleLeftRoundedIcon />}
-      >
-        Back to Menu
-      </Button>
+    <Fade in timeout={500}>
       <Box
         sx={{
           display: "flex",
-          flexDirection: { xs: "column", lg: "row" },
-          width: "100%",
-          justifyContent: "center",
-          p: { xs: 0 },
-          mt: 8,
-          gap: { xs: 2, lg: 20 },
+          flexDirection: "column",
+          height: "100%",
+          width: { xs: "100%", lg: "80%" },
+          pt: 5,
+          mx: { xs: 1, lg: 0 },
         }}
+        className="lobby"
+        component="section"
       >
-        <LobbyRoomList rooms={rooms} handleSetInRoom={handleSetInRoom} />
-        <LobbyChat usersInLobby={usersInLobby} />
+        <Button
+          onClick={handleOpenMenu}
+          color="secondary"
+          variant="contained"
+          size="large"
+          sx={{
+            width: "max-content",
+          }}
+          startIcon={<ArrowCircleLeftRoundedIcon />}
+        >
+          Back to Menu
+        </Button>
+        <Box
+          sx={{
+            display: "flex",
+            flexDirection: { xs: "column", lg: "row" },
+            width: "100%",
+            justifyContent: "center",
+            p: { xs: 0 },
+            mt: 8,
+            gap: { xs: 2, lg: 20 },
+          }}
+        >
+          <LobbyRoomList rooms={rooms} handleSetInRoom={handleSetInRoom} />
+          <LobbyChat usersInLobby={usersInLobby} />
+        </Box>
       </Box>
-    </Box>
+    </Fade>
   );
 };
 
