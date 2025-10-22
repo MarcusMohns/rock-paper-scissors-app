@@ -40,7 +40,7 @@ const Move = ({ playerChoice, player }: MoveProps) => {
           {player.name}
         </Typography>
         <img
-          src={`/images/${safeChoice}.png`}
+          src={`/images/${safeChoice}.svg`}
           alt={safeChoice}
           width={50}
           height={50}
