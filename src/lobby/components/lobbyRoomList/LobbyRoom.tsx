@@ -87,7 +87,7 @@ const LobbyRoom = ({
                   </Avatar>
                 }
                 label={user.name}
-                key={user.id}
+                key={user.socketId}
               />
             </Grow>
           ))}

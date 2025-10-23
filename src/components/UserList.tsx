@@ -15,7 +15,7 @@ const UserList = ({ usersState }: { usersState: UserType[] }) => {
       <TransitionGroup>
         {usersState.map((user) => {
           return (
-            <Zoom key={user.id} unmountOnExit>
+            <Zoom key={user.socketId} unmountOnExit>
               <ListItem disablePadding>
                 <ListItemIcon>
                   <UserAvatar user={user} />

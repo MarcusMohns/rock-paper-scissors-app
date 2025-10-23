@@ -26,10 +26,11 @@ const Lobby = ({ handleSetInRoom, handleOpenMenu }: LobbyProps) => {
   }, []);
 
   const onUpdateUser = useCallback(
+    // Called when a user's profile is updated
     (updatedUser: UserType) => {
       // Update User List
-      const updatedUsersState = usersInLobby.map((user) =>
-        user.id === updatedUser.id ? updatedUser : user
+      const updatedUsersState = usersInLobby.map((u) =>
+        u.id === updatedUser.id ? updatedUser : u
       );
       setUsersInLobby(updatedUsersState);
 
