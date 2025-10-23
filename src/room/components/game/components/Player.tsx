@@ -42,7 +42,7 @@ const Player = ({ player, winner }: PlayerProps) => {
     border: "2px solid",
     borderColor: "primary.dark",
     borderRadius: 2,
-    width: { xs: "120px", sm: "200px" },
+    width: { xs: "150px", sm: "250px" },
     height: { xs: "100px", sm: "75px" },
   };
   const winnerStyles = {
