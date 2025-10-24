@@ -10,7 +10,7 @@ const Navbar = () => {
       <AppBar
         position="static"
         sx={{
-          boxShadow: 1,
+          boxShadow: 0,
         }}
       >
         <Toolbar>

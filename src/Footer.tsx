@@ -17,16 +17,17 @@ const Footer = () => {
         textAlign: { xs: "center", md: "start" },
         backgroundColor: "transparent",
         p: 10,
+        gap: 1,
       }}
     >
       <Typography
         variant="subtitle2"
         sx={{
-          boxShadow: { xs: 0, sm: 5 },
+          boxShadow: { xs: 0, sm: 2 },
           width: "max-content",
           p: { xs: 0, sm: 1 },
           px: { xs: 0, sm: 2 },
-          borderRadius: 3,
+          borderRadius: 2,
           backgroundColor: { xs: "none", sm: "background.paper" },
         }}
       >
@@ -34,15 +35,11 @@ const Footer = () => {
       </Typography>
       <Box
         sx={{
-          display: "flex",
-          flexDirection: { xs: "column", sm: "row" },
-          alignItems: "center",
-          justifyContent: "center",
-          boxShadow: { xs: 0, sm: 5 },
+          boxShadow: { xs: 0, sm: 2 },
           width: "max-content",
           p: { xs: 0, sm: 1 },
           px: { xs: 0, sm: 2 },
-          borderRadius: 3,
+          borderRadius: 2,
           backgroundColor: { xs: "none", sm: "background.paper" },
         }}
       >

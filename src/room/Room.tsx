@@ -19,33 +19,33 @@ const Room = ({ roomName, joinRoom }: RoomType) => {
   };
 
   return (
-    <Box
-      className="room"
-      component="section"
-      sx={{
-        display: "flex",
-        flexDirection: "column",
-        justifyContent: "space-between",
-        height: "100%",
-        width: { xs: "100%", lg: "70%" },
-        pt: 5,
-        mx: { xs: 1, lg: 0 },
-      }}
-    >
-      <Button
-        onClick={backToLobby}
-        color="secondary"
-        variant="contained"
-        size="large"
+    <Fade in={true} timeout={400}>
+      <Box
+        className="room"
+        component="section"
         sx={{
-          width: "max-content",
-          ml: { xs: 2, lg: 0 },
+          display: "flex",
+          flexDirection: "column",
+          justifyContent: "space-between",
+          height: "100%",
+          width: { xs: "100%", lg: "70%" },
+          pt: 5,
+          mx: { xs: 1, lg: 0 },
         }}
-        startIcon={<ArrowCircleLeftRoundedIcon />}
       >
-        Leave Room
-      </Button>
-      <Fade in>
+        <Button
+          onClick={backToLobby}
+          color="secondary"
+          variant="contained"
+          size="large"
+          sx={{
+            width: "max-content",
+            ml: { xs: 2, lg: 0 },
+          }}
+          startIcon={<ArrowCircleLeftRoundedIcon />}
+        >
+          Leave Room
+        </Button>
         <Box
           className="game"
           sx={{
@@ -67,30 +67,29 @@ const Room = ({ roomName, joinRoom }: RoomType) => {
             }}
           >
             <Game gameName={roomName} />
-            <Fade in>
-              <Stack
-                className="room-chat"
-                direction="column"
-                sx={{
-                  display: "flex",
-                  backgroundColor: "background.paper",
-                  borderRadius: 1,
-                  boxShadow: 3,
-                  height: "100%",
-                  width: { xs: "100%", lg: "40%" },
-                  mx: { xs: 0, lg: 5 },
-                  mt: 1,
-                }}
-              >
-                <UserListPopover roomName={roomName} />
-                <RoomChat roomName={roomName} />
-              </Stack>
-            </Fade>
+
+            <Stack
+              className="room-chat"
+              direction="column"
+              sx={{
+                display: "flex",
+                backgroundColor: "background.paper",
+                borderRadius: 1,
+                boxShadow: 3,
+                height: "100%",
+                width: { xs: "100%", lg: "40%" },
+                mx: { xs: 0, lg: 5 },
+                mt: 1,
+              }}
+            >
+              <UserListPopover roomName={roomName} />
+              <RoomChat roomName={roomName} />
+            </Stack>
           </Box>
           {/* The socketio 'room' we use to host the game is referred to as 'game', 'games', 'gameName' etc and is named the same as the room name  */}
         </Box>
-      </Fade>
-    </Box>
+      </Box>
+    </Fade>
   );
 };
 

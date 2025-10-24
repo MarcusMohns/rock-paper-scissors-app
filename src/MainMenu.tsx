@@ -3,6 +3,7 @@ import Button from "@mui/material/Button";
 import Typography from "@mui/material/Typography";
 import Stack from "@mui/material/Stack";
 import PeopleAltIcon from "@mui/icons-material/PeopleAlt";
+import Slide from "@mui/material/Slide";
 
 type MainMenuType = {
   joinLobby: () => void;
@@ -21,31 +22,34 @@ const MainMenu = ({ joinLobby, isConnected }: MainMenuType) => {
         grow: 1,
       }}
     >
-      <Typography variant="overline" sx={{ fontWeight: 400 }}>
-        Rock Paper Scissors
-      </Typography>
-      <Typography variant="h2" sx={{ fontWeight: 400 }}>
-        Main Menu
-      </Typography>
+      <Slide direction="down" in={true} timeout={400}>
+        <Typography variant="h2" sx={{ fontWeight: 400 }}>
+          Main Menu
+        </Typography>
+      </Slide>
 
       <Stack
         direction="column"
         spacing={2}
         sx={{ display: "flex", alignItems: "center", mt: 5 }}
       >
-        <Button
-          onClick={joinLobby}
-          color="info"
-          variant="outlined"
-          size="large"
-          disabled={!isConnected}
-          endIcon={<PeopleAltIcon />}
-        >
-          Enter Lobby
-        </Button>
-        <Button color="info" variant="outlined" size="large" disabled>
-          Matchmaking
-        </Button>
+        <Slide direction="left" in={true} timeout={400}>
+          <Button
+            onClick={joinLobby}
+            color="info"
+            variant="outlined"
+            size="large"
+            disabled={!isConnected}
+            endIcon={<PeopleAltIcon />}
+          >
+            Enter Lobby
+          </Button>
+        </Slide>
+        <Slide direction="right" in={true} timeout={400}>
+          <Button color="info" variant="outlined" size="large" disabled>
+            Matchmaking
+          </Button>
+        </Slide>
       </Stack>
     </Box>
   );

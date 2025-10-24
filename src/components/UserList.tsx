@@ -16,7 +16,7 @@ const UserList = ({ usersState }: { usersState: UserType[] }) => {
         {usersState.map((user) => {
           return (
             <Zoom key={user.socketId} unmountOnExit>
-              <ListItem disablePadding>
+              <ListItem>
                 <ListItemIcon>
                   <UserAvatar user={user} />
                 </ListItemIcon>

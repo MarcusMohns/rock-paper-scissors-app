@@ -7,6 +7,7 @@ import type { UserType, RoomType } from "../types";
 import { Button } from "@mui/material";
 import ArrowCircleLeftRoundedIcon from "@mui/icons-material/ArrowCircleLeftRounded";
 import Fade from "@mui/material/Fade";
+
 type LobbyProps = {
   handleSetInRoom: (roomName: string) => void;
   handleOpenMenu: () => void;
@@ -65,7 +66,7 @@ const Lobby = ({ handleSetInRoom, handleOpenMenu }: LobbyProps) => {
   }, [updateUserAndRoomList]);
 
   return (
-    <Fade in timeout={500}>
+    <Fade in timeout={600}>
       <Box
         sx={{
           display: "flex",

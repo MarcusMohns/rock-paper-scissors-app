@@ -16,8 +16,9 @@ import MoveDisplay from "./components/moveDisplay/MoveDisplay";
 import PlayerResult from "./components/playerResult/PlayerResult";
 import StartGameButton from "./components/startGameButton/StartGameButton";
 import UserAvatar from "../../../../../components/UserAvatar";
-import Zoom from "@mui/material/Zoom";
 import GameFinishedAlert from "./components/GameFinishedAlert";
+import Zoom from "@mui/material/Zoom";
+import Fade from "@mui/material/Fade";
 
 type GameplayProps = {
   gameName: string;
@@ -200,135 +201,137 @@ const Gameplay = ({
         mt: 3,
       }}
     >
-      <Box
-        sx={{
-          display: "flex",
-          flexDirection: isPlayer1 ? "column-reverse" : "column",
-          alignItems: "center",
-          justifyContent: "center",
-          minHeight: "200px",
-          width: "100%",
-          borderRadius: 2,
-        }}
-      >
-        <PlayerResult
-          elementIndex={1}
-          isPlayer1={isPlayer1}
-          playerName={players.player1 ? players.player1.name : false}
-          playerMoves={player1.moves}
-          playerScore={player1.score}
-          roundQty={rounds.length}
-        />
+      <Fade in timeout={1500}>
         <Box
           sx={{
             display: "flex",
+            flexDirection: isPlayer1 ? "column-reverse" : "column",
             alignItems: "center",
             justifyContent: "center",
-            flexDirection: "column",
-            minHeight: "400px",
+            minHeight: "200px",
             width: "100%",
+            borderRadius: 2,
           }}
         >
-          {inGame ? (
-            // Player in game
-            <>
-              {gameState.status === "finished" && (
-                <GameFinishedAlert gameState={gameState} userId={user.id} />
-              )}
-              {!showIngameCountdown && gameState.status === "waiting" && (
-                // If game hasnt started and there's no countdown
-                <StartGameButton
-                  handleStartGame={handleStartGame}
-                  gameName={gameName}
-                />
-              )}
-              {showIngameCountdown && gameState.status === "playing" ? (
-                <Countdown handleEndRound={handleEndRound} />
-              ) : (
-                previousRound && (
-                  <MoveDisplay
-                    round={previousRound}
-                    players={players}
-                    isPlayer1={isPlayer1}
+          <PlayerResult
+            elementIndex={1}
+            isPlayer1={isPlayer1}
+            playerName={players.player1 ? players.player1.name : false}
+            playerMoves={player1.moves}
+            playerScore={player1.score}
+            roundQty={rounds.length}
+          />
+          <Box
+            sx={{
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              flexDirection: "column",
+              minHeight: "400px",
+              width: "100%",
+            }}
+          >
+            {inGame ? (
+              // Player in game
+              <>
+                {gameState.status === "finished" && (
+                  <GameFinishedAlert gameState={gameState} userId={user.id} />
+                )}
+                {!showIngameCountdown && gameState.status === "waiting" && (
+                  // If game hasnt started and there's no countdown
+                  <StartGameButton
+                    handleStartGame={handleStartGame}
+                    gameName={gameName}
                   />
-                )
-              )}
-            </>
-          ) : (
-            // Spectator
-            <>
-              {gameState.status === "waiting" && (
-                <Zoom in>
-                  <Box>Waiting for game to start...</Box>
-                </Zoom>
-              )}
-              {gameState.status === "playing" && (
-                <Zoom in>
-                  <Box>Game is in progress!</Box>
-                </Zoom>
-              )}
-            </>
-          )}
-          {gameState.status === "finished" && previousRound === undefined && (
-            <Zoom in>
-              <Box
-                sx={{
-                  display: "flex",
-                  flexDirection: "column",
-                  alignItems: "center",
-                  justifyContent: "center",
-                }}
-              >
-                Game has ended
-                {gameState.winner && gameState.winner !== "draw" ? (
-                  <Box
-                    sx={{
-                      display: "flex",
-                      alignItems: "center",
-                      justifyContent: "center",
-                      gap: 1,
-                    }}
-                  >
+                )}
+                {showIngameCountdown && gameState.status === "playing" ? (
+                  <Countdown handleEndRound={handleEndRound} />
+                ) : (
+                  previousRound && (
+                    <MoveDisplay
+                      round={previousRound}
+                      players={players}
+                      isPlayer1={isPlayer1}
+                    />
+                  )
+                )}
+              </>
+            ) : (
+              // Spectator
+              <>
+                {gameState.status === "waiting" && (
+                  <Zoom in>
+                    <Box>Waiting for game to start...</Box>
+                  </Zoom>
+                )}
+                {gameState.status === "playing" && (
+                  <Zoom in>
+                    <Box>Game is in progress!</Box>
+                  </Zoom>
+                )}
+              </>
+            )}
+            {gameState.status === "finished" && previousRound === undefined && (
+              <Zoom in>
+                <Box
+                  sx={{
+                    display: "flex",
+                    flexDirection: "column",
+                    alignItems: "center",
+                    justifyContent: "center",
+                  }}
+                >
+                  Game has ended
+                  {gameState.winner && gameState.winner !== "draw" ? (
                     <Box
                       sx={{
                         display: "flex",
                         alignItems: "center",
                         justifyContent: "center",
-                        backgroundColor: "primary.main",
                         gap: 1,
-                        p: 1,
-                        borderRadius: 4,
                       }}
                     >
-                      <UserAvatar user={gameState.winner} />
                       <Box
                         sx={{
-                          maxWidth: "230px",
-                          overflow: "hidden",
-                          textOverflow: "ellipsis",
+                          display: "flex",
+                          alignItems: "center",
+                          justifyContent: "center",
+                          backgroundColor: "primary.main",
+                          gap: 1,
+                          p: 1,
+                          borderRadius: 4,
                         }}
                       >
-                        {gameState.winner.name}
+                        <UserAvatar user={gameState.winner} />
+                        <Box
+                          sx={{
+                            maxWidth: "230px",
+                            overflow: "hidden",
+                            textOverflow: "ellipsis",
+                          }}
+                        >
+                          {gameState.winner.name}
+                        </Box>
                       </Box>
+                      won!
                     </Box>
-                    won!
-                  </Box>
-                ) : (
-                  "in a draw"
-                )}
-              </Box>
-            </Zoom>
-          )}
+                  ) : (
+                    "in a draw"
+                  )}
+                </Box>
+              </Zoom>
+            )}
+          </Box>
+          <PlayerResult
+            elementIndex={2}
+            isPlayer1={isPlayer1}
+            playerName={players.player2 ? players.player2.name : false}
+            playerMoves={player2.moves}
+            playerScore={player2.score}
+            roundQty={rounds.length}
+          />
         </Box>
-        <PlayerResult
-          elementIndex={2}
-          isPlayer1={isPlayer1}
-          playerName={players.player2 ? players.player2.name : false}
-          playerMoves={player2.moves}
-          playerScore={player2.score}
-          roundQty={rounds.length}
-        />
-      </Box>
+      </Fade>
       <RockPaperScissorsToggle
         display={inGame && gameState.status === "playing"}
         handleSubmitChoice={handleSubmitChoice}

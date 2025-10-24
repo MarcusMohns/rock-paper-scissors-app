@@ -2,7 +2,7 @@ import Stack from "@mui/material/Stack";
 import Player from "./Player";
 import type { PlayersType, UserType } from "../../../../types";
 import { memo } from "react";
-import Grow from "@mui/material/Grow";
+import Fade from "@mui/material/Fade";
 interface PlayersProps {
   players: PlayersType;
   winner: UserType | "draw" | null;
@@ -18,7 +18,7 @@ const Players = ({ players, winner }: PlayersProps) => {
       ? false
       : players.player2.id === winner.id;
   return (
-    <Grow in={true} timeout={500}>
+    <Fade in={true} timeout={800}>
       <Stack
         direction="row"
         spacing={{ xs: 3, md: 10 }}
@@ -33,7 +33,7 @@ const Players = ({ players, winner }: PlayersProps) => {
         <img src="images/crossed-swords.svg" alt="VS" width="50" height="50" />
         <Player player={players.player2} winner={player2Won} />
       </Stack>
-    </Grow>
+    </Fade>
   );
 };
 

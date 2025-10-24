@@ -3,7 +3,7 @@ import Box from "@mui/material/Box";
 import Typography from "@mui/material/Typography";
 import Stack from "@mui/material/Stack";
 import LobbyRoom from "./LobbyRoom";
-import Zoom from "@mui/material/Zoom";
+import Grow from "@mui/material/Grow";
 import { TransitionGroup } from "react-transition-group";
 import CreateRoomBtnDialog from "./CreateRoomBtnDialog";
 
@@ -43,7 +43,7 @@ const LobbyRoomList = ({ handleSetInRoom, rooms }: LobbyRoomListProps) => {
       >
         <TransitionGroup>
           {rooms.map((room) => (
-            <Zoom>
+            <Grow in>
               <Box sx={{ height: "100%", mb: 1 }} key={room.name}>
                 <LobbyRoom
                   key={room.name}
@@ -51,7 +51,7 @@ const LobbyRoomList = ({ handleSetInRoom, rooms }: LobbyRoomListProps) => {
                   room={room}
                 />
               </Box>
-            </Zoom>
+            </Grow>
           ))}
         </TransitionGroup>
       </Box>
