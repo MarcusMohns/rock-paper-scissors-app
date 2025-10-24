@@ -43,7 +43,11 @@ const LeaveGameButton = ({ gameName, inGame, gameStatus }: LeaveGameProps) => {
         ml: { xs: "0px", sm: "auto" },
       }}
     >
-      <Dialog onClose={handleCloseDialog} open={dialogOpen}>
+      <Dialog
+        onClose={handleCloseDialog}
+        open={dialogOpen}
+        disableScrollLock={true}
+      >
         <DialogTitle>Are you sure you want to leave the game?</DialogTitle>
         <DialogContent>
           <Typography variant="subtitle2">You will concede the game</Typography>

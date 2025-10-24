@@ -105,10 +105,14 @@ export default function App() {
             alignItems: "center",
             width: "100%",
             overflow: "hidden",
-            // backgroundImage:
-            //   user.themePreference === "light"
-            //     ? "url(images/flat-mountains.svg)"
-            //     : "url(images/confetti-doodles.svg)",
+            backgroundPosition: "bottom",
+            backgroundRepeat: "no-repeat",
+            backgroundAttachment: "fixed",
+            backgroundSize: "cover",
+            backgroundImage:
+              user.themePreference === "light"
+                ? "url(images/flat-mountains.svg)"
+                : "url(images/confetti-doodles.svg)",
           }}
         >
           <Navbar />

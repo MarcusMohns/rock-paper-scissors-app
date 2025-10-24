@@ -73,6 +73,7 @@ const CreateRoomBtnDialog = ({
         Create Room
       </Button>
       <Dialog
+        disableScrollLock={true}
         open={dialogOpen}
         onClose={handleClose}
         aria-labelledby="create-room-alert"

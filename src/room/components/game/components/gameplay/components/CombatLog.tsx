@@ -33,6 +33,7 @@ const CombatLog = ({ log }: { log: string[] }) => {
         Combat Log
       </Button>
       <Dialog
+        disableScrollLock={true}
         maxWidth="sm"
         fullWidth
         open={open}

@@ -54,7 +54,7 @@ const UserListPopover = ({ roomName }: { roomName: string }) => {
   };
 
   const open = Boolean(anchorEl);
-  const id = open ? "simple-popover" : undefined;
+  const id = open ? "users-popover" : undefined;
 
   return (
     <Box
@@ -84,6 +84,7 @@ const UserListPopover = ({ roomName }: { roomName: string }) => {
             vertical: "bottom",
             horizontal: "left",
           }}
+          disableScrollLock={true}
         >
           <UserList usersState={usersInRoom} />
         </Popover>

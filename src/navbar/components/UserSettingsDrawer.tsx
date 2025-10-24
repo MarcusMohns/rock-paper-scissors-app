@@ -64,6 +64,7 @@ const UserSettingsDrawer = () => {
         </Avatar>
       </Button>
       <Drawer
+        disableScrollLock={true}
         open={open}
         role="presentation"
         anchor="right"
