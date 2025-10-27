@@ -5,6 +5,7 @@ import UserAvatar from "../../../../components/UserAvatar";
 import Zoom from "@mui/material/Zoom";
 import Fade from "@mui/material/Fade";
 import Box from "@mui/material/Box";
+import Stack from "@mui/material/Stack";
 
 type PlayerProps = {
   player: UserType | null;
@@ -62,16 +63,38 @@ const Player = ({ player, winner }: PlayerProps) => {
             }}
           >
             <UserAvatar user={player} />
-            <Typography
+
+            <Stack
+              direction="column"
               sx={{
-                overflow: "hidden",
-                textOverflow: "ellipsis",
-                maxWidth: "100px",
-                ml: 1,
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
               }}
             >
-              {player.name}
-            </Typography>
+              <Typography
+                sx={{
+                  overflow: "hidden",
+                  textOverflow: "ellipsis",
+                  maxWidth: "100px",
+                  ml: 1,
+                }}
+              >
+                {player.name}
+              </Typography>
+              <Zoom in={true} key={`${player.stats.rating}-${player.id}`}>
+                <Typography
+                  sx={{
+                    overflow: "hidden",
+                    textOverflow: "ellipsis",
+                    maxWidth: "100px",
+                    ml: 1,
+                  }}
+                >
+                  {player.stats.rating} ⭐
+                </Typography>
+              </Zoom>
+            </Stack>
           </Box>
         </Zoom>
       </Box>
