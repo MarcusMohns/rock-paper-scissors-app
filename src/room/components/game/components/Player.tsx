@@ -63,7 +63,6 @@ const Player = ({ player, winner }: PlayerProps) => {
             }}
           >
             <UserAvatar user={player} />
-
             <Stack
               direction="column"
               sx={{

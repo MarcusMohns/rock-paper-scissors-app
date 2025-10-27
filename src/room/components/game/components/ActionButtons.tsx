@@ -1,8 +1,7 @@
 import Button from "@mui/material/Button";
-import { UserContext } from "../../../../Context";
-import { useContext } from "react";
+
 import Stack from "@mui/material/Stack";
-import { handleLoseGame, handleResetGame } from "../gameSocketHandlers";
+import { handleResetGame } from "../gameSocketHandlers";
 import type { StatusType } from "../../../../types";
 import EmojiFlagsIcon from "@mui/icons-material/EmojiFlags";
 import RestartAltIcon from "@mui/icons-material/RestartAlt";
@@ -11,21 +10,21 @@ type ActionButtonsProps = {
   gameStatus: StatusType;
   gameName: string;
   inGame: boolean;
+  concede: () => void;
 };
 
 const ActionButtons = ({
   gameStatus,
   gameName,
   inGame,
+  concede,
 }: ActionButtonsProps) => {
-  const { user } = useContext(UserContext);
-
   // TODO Move handle lose game into here and make it disabled if we havnt recieved "OK" from callback etc
 
   return (
     <Stack direction="row" gap={1}>
       <Button
-        onClick={() => handleLoseGame(gameName, user)}
+        onClick={concede}
         variant="contained"
         color="error"
         startIcon={<EmojiFlagsIcon />}

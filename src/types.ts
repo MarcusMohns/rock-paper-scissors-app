@@ -83,6 +83,10 @@ export type GameStateResponseType = {
   status: string;
   gameState: GameStateType | null;
 };
+export type GameResponseType = {
+  status: string;
+  game: GameType | null;
+};
 
 export type EndRoundStateResponseType = {
   status: string;

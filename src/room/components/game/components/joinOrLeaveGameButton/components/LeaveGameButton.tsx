@@ -5,19 +5,22 @@ import DialogTitle from "@mui/material/DialogTitle";
 import DialogContent from "@mui/material/DialogContent";
 import DialogActions from "@mui/material/DialogActions";
 import { gamesSocket } from "../../../../../../socketio/socket";
-import { useState, useContext } from "react";
+import { useState } from "react";
 import { Typography } from "@mui/material";
-import { UserContext } from "../../../../../../Context";
-import { handleLoseGame } from "../../../gameSocketHandlers";
 import CloseIcon from "@mui/icons-material/Close";
 type LeaveGameProps = {
   gameName: string;
   inGame: boolean;
   gameStatus: "waiting" | "playing" | "finished";
+  concede: () => void;
 };
 
-const LeaveGameButton = ({ gameName, inGame, gameStatus }: LeaveGameProps) => {
-  const { user } = useContext(UserContext);
+const LeaveGameButton = ({
+  gameName,
+  inGame,
+  gameStatus,
+  concede,
+}: LeaveGameProps) => {
   const [dialogOpen, setDialogOpen] = useState(false);
 
   const leaveGame = (gameName: string) => {
@@ -26,7 +29,7 @@ const LeaveGameButton = ({ gameName, inGame, gameStatus }: LeaveGameProps) => {
 
   const leaveAndLoseGame = (gameName: string) => {
     gamesSocket.emit("leaveAllGames", gameName);
-    handleLoseGame(gameName, user);
+    concede();
   };
 
   const handleClickOpenDialog = () => {

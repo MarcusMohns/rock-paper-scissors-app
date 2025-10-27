@@ -5,9 +5,15 @@ interface props {
   gameName: string;
   inGame: boolean;
   gameStatus: "waiting" | "playing" | "finished";
+  concede: () => void;
 }
 
-const JoinOrLeaveButton = ({ gameName, inGame, gameStatus }: props) => {
+const JoinOrLeaveButton = ({
+  gameName,
+  inGame,
+  gameStatus,
+  concede,
+}: props) => {
   if (!inGame) return <JoinGameButton gameName={gameName} />;
   else
     return (
@@ -15,6 +21,7 @@ const JoinOrLeaveButton = ({ gameName, inGame, gameStatus }: props) => {
         gameName={gameName}
         inGame={inGame}
         gameStatus={gameStatus}
+        concede={concede}
       />
     );
 };

@@ -3,6 +3,7 @@ import type {
   GameType,
   PlayersResponseType,
   GameStateType,
+  GameStateResponseType,
 } from "../../../types";
 import Players from "./components/Players";
 import { gamesSocket, socket } from "../../../socketio/socket";
@@ -20,7 +21,7 @@ type GameProps = {
 };
 
 const Game = ({ gameName }: GameProps) => {
-  const { user } = useContext(UserContext);
+  const { user, handleSetUser } = useContext(UserContext);
   const [game, setGame] = useState({ ...initialGame(3) });
   const [inGame, setInGame] = useState(false);
 
@@ -65,6 +66,66 @@ const Game = ({ gameName }: GameProps) => {
     }));
   }, []);
 
+  const concede = useCallback(() => {
+    // Give up - update stats update the gameState and emit it to other the player
+    if (!game || !game.players.player1 || !game.players.player2) {
+      console.log("Game not found");
+      return;
+    }
+    const winner =
+      game.players.player1.id === user.id
+        ? // Determine the winner as the one who didn't concede
+          game.players.player2
+        : game.players.player1;
+
+    const concededGameState = {
+      ...game.state,
+      status: "finished",
+      winner,
+      combatLog: [
+        ...game.state.combatLog,
+        `${user.name} gave up. ${winner.name} won!`,
+      ],
+    };
+
+    handleSetUser({
+      // Update user stats
+      ...user,
+      stats: {
+        ...user.stats,
+        losses: user.stats.losses + 1,
+        rating: user.stats.rating - 25,
+      },
+    });
+
+    gamesSocket.emit(
+      "concede",
+      gameName,
+      concededGameState,
+      (response: GameStateResponseType) => {
+        if (response.status === "ok" && response.gameState) {
+          handleSetGameState(response.gameState);
+        } else {
+          console.error(response.status);
+        }
+      }
+    );
+  }, [gameName, game, user, handleSetUser, handleSetGameState]);
+
+  const onOpponentConcede = useCallback(
+    (gameState: GameStateType) => {
+      // Update user stats when opponent gives up
+      handleSetGameState(gameState);
+      const stats = {
+        ...user.stats,
+        wins: user.stats.wins + 1,
+        rating: user.stats.rating + 25,
+      };
+      handleSetUser({ ...user, stats });
+    },
+    [user, handleSetUser, handleSetGameState]
+  );
+
   const handleGameLeft = useCallback(() => {
     // Only update players on leave so we can still see results post game.
     updatePlayers();
@@ -97,14 +158,14 @@ const Game = ({ gameName }: GameProps) => {
     socket.on("gameJoined", handleGameJoined);
     socket.on("gameLeft", handleGameLeft);
     socket.on("gameReset", handleSetGame);
-    socket.on("gameLost", handleSetGame);
+    gamesSocket.on("opponentConceded", onOpponentConcede);
     socket.on("roundEndedForSpectators", handleRoundEndForSpectators);
 
     return () => {
       socket.off("gameJoined", handleGameJoined);
       socket.off("gameLeft", handleGameLeft);
       socket.off("gameReset", handleSetGame);
-      socket.off("gameLost", handleSetGame);
+      gamesSocket.off("opponentConceded", onOpponentConcede);
       socket.off("roundEndedForSpectators", handleRoundEndForSpectators);
     };
   }, [
@@ -112,6 +173,7 @@ const Game = ({ gameName }: GameProps) => {
     handleGameLeft,
     handleSetGame,
     handleRoundEndForSpectators,
+    onOpponentConcede,
   ]);
 
   return (
@@ -147,12 +209,14 @@ const Game = ({ gameName }: GameProps) => {
           gameName={gameName}
           inGame={inGame}
           gameStatus={game.state.status}
+          concede={concede}
         />
         <CombatLog log={game.state.combatLog} />
         <JoinOrLeaveButton
           gameName={gameName}
           inGame={inGame}
           gameStatus={game.state.status}
+          concede={concede}
         />
       </Stack>
       <Box
