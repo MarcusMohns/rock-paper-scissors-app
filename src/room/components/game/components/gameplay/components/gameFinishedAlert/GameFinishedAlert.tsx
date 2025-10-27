@@ -5,17 +5,30 @@ import { useState } from "react";
 import Stack from "@mui/material/Stack";
 import Button from "@mui/material/Button";
 import CloseIcon from "@mui/icons-material/Close";
-import type { GameStateType } from "../../../../../../types";
+import type { GameStateType } from "../../../../../../../types";
 import Zoom from "@mui/material/Zoom";
+import RatingProgressBar from "./components/RatingProgressBar";
+import RoundResults from "./components/RoundResults";
 
 const GameFinishedAlert = ({
   gameState,
   userId,
+  userRating,
 }: {
   gameState: GameStateType;
   userId: string;
+  userRating: number;
 }) => {
+  const winnerId =
+    gameState.winner && gameState.winner !== "draw" ? gameState.winner.id : 0;
   const [open, setOpen] = useState(true);
+  const oldRating =
+    gameState.winner === "draw"
+      ? userRating
+      : userId === winnerId
+      ? userRating - 25
+      : userRating + 25;
+  // Maybe make default at 1000 and anything above that is an increase on the progress i mean
   const handleClose = () => setOpen(false);
   if (!gameState.winner) return null;
   return (
@@ -129,81 +142,12 @@ const GameFinishedAlert = ({
                     py: 4,
                   }}
                 >
-                  <Typography fontSize={16} fontWeight={700}>
-                    Round Results
-                  </Typography>
-                  <Box
-                    sx={{
-                      display: "flex",
-                      flexDirection: "row",
-                      px: 2,
-                      flexWrap: "wrap",
-                      alignSelf: "center",
-                      justifyContent: "center",
-                    }}
-                  >
-                    {gameState.history.map((round, index) => {
-                      return (
-                        <Zoom
-                          in={true}
-                          key={index}
-                          style={{
-                            transitionDelay: `${1000 + 400 * index}ms`,
-                          }}
-                        >
-                          <Box key={index}>
-                            <Typography variant="overline">
-                              Round {index + 1}
-                            </Typography>
-                            <Box
-                              sx={{
-                                display: "flex",
-                                flexDirection: "row",
-                                alignItems: "center",
-                                justifyContent: "center",
-                                border: "2px solid",
-                                borderColor:
-                                  round.winner === "draw"
-                                    ? "info.light"
-                                    : round.winner && round.winner.id === userId
-                                    ? "success.dark"
-                                    : "error.dark",
-                                borderRadius: "5px",
-                                boxShadow: 2,
-                                p: 1,
-                                mx: 1,
-                              }}
-                            >
-                              <Stack
-                                direction="row"
-                                sx={{
-                                  display: "flex",
-                                  alignItems: "center",
-                                }}
-                              >
-                                <img
-                                  src={`images/${round.player1Choice}.svg`}
-                                  alt={round.player1Choice}
-                                  height={"40px"}
-                                  width={"40px"}
-                                />
-                                vs
-                                <img
-                                  src={`images/${round.player2Choice}.svg`}
-                                  alt={round.player2Choice}
-                                  height={"40px"}
-                                  width={"40px"}
-                                />
-                              </Stack>
-                            </Box>
-                          </Box>
-                        </Zoom>
-                      );
-                    })}
-                  </Box>
-                  <Typography fontSize={16} fontWeight={700}>
-                    MMR Change
-                  </Typography>
+                  <RatingProgressBar
+                    winner={gameState.winner.id === userId}
+                    oldRating={oldRating}
+                    newRating={userRating}
+                  />
+                  <RoundResults history={gameState.history} userId={userId} />
                 </Box>
               </Box>
             )}

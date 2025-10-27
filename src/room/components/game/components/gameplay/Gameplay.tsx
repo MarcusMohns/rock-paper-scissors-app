@@ -16,7 +16,7 @@ import MoveDisplay from "./components/moveDisplay/MoveDisplay";
 import PlayerResult from "./components/playerResult/PlayerResult";
 import StartGameButton from "./components/startGameButton/StartGameButton";
 import UserAvatar from "../../../../../components/UserAvatar";
-import GameFinishedAlert from "./components/GameFinishedAlert";
+import GameFinishedAlert from "./components/gameFinishedAlert/GameFinishedAlert";
 import Zoom from "@mui/material/Zoom";
 import Fade from "@mui/material/Fade";
 
@@ -235,7 +235,11 @@ const Gameplay = ({
               // Player in game
               <>
                 {gameState.status === "finished" && (
-                  <GameFinishedAlert gameState={gameState} userId={user.id} />
+                  <GameFinishedAlert
+                    gameState={gameState}
+                    userId={user.id}
+                    userRating={user.stats.rating}
+                  />
                 )}
                 {!showIngameCountdown && gameState.status === "waiting" && (
                   // If game hasnt started and there's no countdown
