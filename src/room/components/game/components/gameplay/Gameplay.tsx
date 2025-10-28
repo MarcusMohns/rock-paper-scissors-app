@@ -173,7 +173,6 @@ const Gameplay = ({
       setPlayersReady({ player1: false, player2: false });
     }
   }, [playersReady, IS_FIRST_ROUND, setShowIngameCountdown]);
-
   useEffect(() => {
     // Make sure to reset the countdown when game is finished or reset
     if (gameState.status === "finished" || gameState.status === "waiting") {
@@ -197,7 +196,7 @@ const Gameplay = ({
         flexDirection: "column",
         alignItems: "center",
         justifyContent: "center",
-        width: { xs: "100%", xl: "100%" },
+        width: "100%",
         mt: 3,
       }}
     >
@@ -248,10 +247,12 @@ const Gameplay = ({
                     gameName={gameName}
                   />
                 )}
+
                 {showIngameCountdown && gameState.status === "playing" ? (
                   <Countdown handleEndRound={handleEndRound} />
                 ) : (
                   previousRound && (
+                    // Main bit of the gameplay - show both players moves at the end of countdown
                     <MoveDisplay
                       round={previousRound}
                       players={players}

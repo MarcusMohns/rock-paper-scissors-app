@@ -40,7 +40,7 @@ const GameFinishedAlert = ({
       aria-describedby="modal-modal-description"
       slotProps={{
         backdrop: {
-          timeout: 500,
+          timeout: 1000,
         },
       }}
     >
@@ -56,7 +56,7 @@ const GameFinishedAlert = ({
         <Zoom
           in={true}
           style={{
-            transitionDelay: "500ms",
+            transitionDelay: "1500ms",
           }}
         >
           <Box

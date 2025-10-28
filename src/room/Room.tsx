@@ -30,7 +30,7 @@ const Room = ({ roomName, joinRoom }: RoomType) => {
           height: "100%",
           width: { xs: "100%", lg: "70%" },
           pt: 5,
-          mx: { xs: 1, lg: 0 },
+          mx: { xs: 1, xl: 0 },
         }}
       >
         <Button
@@ -40,7 +40,7 @@ const Room = ({ roomName, joinRoom }: RoomType) => {
           size="large"
           sx={{
             width: "max-content",
-            ml: { xs: 2, lg: 0 },
+            ml: { xs: 2, xl: 0 },
           }}
           startIcon={<ArrowCircleLeftRoundedIcon />}
         >
@@ -54,7 +54,7 @@ const Room = ({ roomName, joinRoom }: RoomType) => {
             flexDirection: "column",
             height: "100%",
             width: "100%",
-            p: { xs: 0, lg: 5 },
+            py: { xs: 0, xl: 5 },
           }}
         >
           <RoomInfo roomName={roomName} />
@@ -62,7 +62,7 @@ const Room = ({ roomName, joinRoom }: RoomType) => {
             sx={{
               display: "flex",
               justifyContent: "center",
-              flexDirection: { xs: "column", lg: "row" },
+              flexDirection: { xs: "column", xl: "row" },
               mt: 2,
             }}
           >
@@ -77,8 +77,8 @@ const Room = ({ roomName, joinRoom }: RoomType) => {
                 borderRadius: 1,
                 boxShadow: 3,
                 height: "100%",
-                width: { xs: "100%", lg: "40%" },
-                mx: { xs: 0, lg: 5 },
+                width: { xs: "100%", xl: "50%" },
+                mx: { xs: 0, xl: 5 },
                 mt: 1,
               }}
             >

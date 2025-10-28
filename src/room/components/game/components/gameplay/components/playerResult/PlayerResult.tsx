@@ -65,7 +65,7 @@ const PlayerResult = ({
         >
           {playerScore}
         </Typography>
-        <Zoom in={transitionPlaying}>
+        <Zoom in={transitionPlaying} timeout={200}>
           <Box
             sx={{
               fontSize: 17,

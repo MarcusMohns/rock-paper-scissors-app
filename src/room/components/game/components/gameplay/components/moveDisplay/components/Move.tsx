@@ -1,22 +1,28 @@
 import Box from "@mui/material/Box";
 import Typography from "@mui/material/Typography";
-import Zoom from "@mui/material/Zoom";
 import type { UserType } from "../../../../../../../../types";
+import Zoom from "@mui/material/Zoom";
 
 type MoveProps = {
   playerChoice: string;
   player: UserType;
+  delay: string;
 };
 
 const allowedChoices = ["rock", "paper", "scissors"];
 
-const Move = ({ playerChoice, player }: MoveProps) => {
+const Move = ({ playerChoice, player, delay }: MoveProps) => {
   const safeChoice = allowedChoices.includes(playerChoice)
     ? playerChoice
     : "none";
   // Defends against path traversal attacks
   return (
-    <Zoom in={true}>
+    <Zoom
+      in={true}
+      style={{
+        transitionDelay: delay,
+      }}
+    >
       <Box
         sx={{
           display: "flex",

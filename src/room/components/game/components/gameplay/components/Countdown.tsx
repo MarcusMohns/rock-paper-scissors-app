@@ -72,6 +72,11 @@ const Countdown = ({ handleEndRound }: { handleEndRound: () => void }) => {
           </Zoom>
         </Box>
         <LinearProgress
+          sx={{
+            p: 0.5,
+            width: "75%",
+            mx: "auto",
+          }}
           variant="determinate"
           value={progress}
           color={

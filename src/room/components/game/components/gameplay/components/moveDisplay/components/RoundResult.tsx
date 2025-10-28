@@ -62,7 +62,12 @@ const RoundResult = ({ round, players }: MoveDisplayProps) => {
   };
 
   return (
-    <Zoom in>
+    <Zoom
+      in
+      style={{
+        transitionDelay: "800ms",
+      }}
+    >
       <Box
         sx={{
           width: "100%",

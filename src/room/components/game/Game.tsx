@@ -56,7 +56,6 @@ const Game = ({ gameName }: GameProps) => {
 
   const handleSetGame = useCallback((game: GameType) => {
     setGame(game);
-    console.log("Game state updated");
   }, []);
 
   const handleSetGameState = useCallback((gameState: GameStateType) => {
@@ -69,7 +68,7 @@ const Game = ({ gameName }: GameProps) => {
   const concede = useCallback(() => {
     // Give up - update stats update the gameState and emit it to other the player
     if (!game || !game.players.player1 || !game.players.player2) {
-      console.log("Game not found");
+      console.error("Game not found");
       return;
     }
     const winner =

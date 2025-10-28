@@ -4,6 +4,7 @@ import ListItemText from "@mui/material/ListItemText";
 import Typography from "@mui/material/Typography";
 import type { MessageType } from "../../../types";
 import UserAvatar from "../../UserAvatar";
+import Box from "@mui/material/Box";
 
 const Message = ({ chatMessage }: { chatMessage: MessageType }) => {
   return (
@@ -19,10 +20,17 @@ const Message = ({ chatMessage }: { chatMessage: MessageType }) => {
       </ListItemIcon>
       <ListItemText
         primary={
-          <Typography variant="body2">
-            {chatMessage.user.name} -{" "}
-            <span style={{ fontSize: "0.8em" }}>
-              {" "}
+          <Box>
+            <Typography
+              variant="body2"
+              sx={{
+                overflow: "hidden",
+                textOverflow: "ellipsis",
+              }}
+            >
+              {chatMessage.user.name}
+            </Typography>
+            <Typography fontSize={12} variant="subtitle1">
               {new Date().toLocaleTimeString(navigator.language, {
                 weekday: "short",
                 day: "2-digit",
@@ -32,8 +40,8 @@ const Message = ({ chatMessage }: { chatMessage: MessageType }) => {
                 minute: "2-digit",
                 hour12: false,
               })}
-            </span>
-          </Typography>
+            </Typography>
+          </Box>
         }
         secondary={
           <Typography variant="body1">{chatMessage.message}</Typography>

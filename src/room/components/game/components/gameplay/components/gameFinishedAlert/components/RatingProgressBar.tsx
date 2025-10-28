@@ -19,7 +19,7 @@ const RatingProgressBar = ({
   useEffect(() => {
     setTimeout(() => {
       setRating(newRating);
-    }, 1000);
+    }, 2000);
   }, [newRating]);
 
   return (
