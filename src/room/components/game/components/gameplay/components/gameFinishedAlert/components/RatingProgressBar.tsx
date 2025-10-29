@@ -25,6 +25,8 @@ const RatingProgressBar = ({
     };
   }, [newRating]);
 
+  const pct = Math.min(100, Math.max(0, (rating / 2000) * 100));
+
   return (
     <Box
       sx={{
@@ -34,8 +36,24 @@ const RatingProgressBar = ({
         mt: 2,
         mb: 2,
         width: "100%",
+        position: "relative",
       }}
     >
+      {/* Hidden live region for screen readers to announce rating changes */}
+      <Typography
+        component="span"
+        aria-live="polite"
+        role="status"
+        sx={{
+          position: "absolute",
+          left: -9999,
+          width: 1,
+          height: 1,
+          overflow: "hidden",
+        }}
+      >
+        {`Rating: ${rating}`}
+      </Typography>
       <Typography fontSize={16} fontWeight={700}>
         Rating Change:
       </Typography>
@@ -64,8 +82,9 @@ const RatingProgressBar = ({
           <Typography variant="overline">0</Typography>
           <LinearProgress
             variant="determinate"
-            value={Math.min(100, Math.max(0, (rating / 2000) * 100))}
+            value={pct}
             sx={{ width: "100%", p: 1, mx: 1, boxShadow: 1, borderRadius: 1 }}
+            aria-label={`Rating progress: ${Math.round(pct)} percent`}
             color={winner === "draw" ? "info" : winner ? "success" : "error"}
           />
           <Typography variant="overline">2000</Typography>

@@ -128,7 +128,7 @@ const UserSettingsDrawer = () => {
             <ToggleButtonGroup
               value={userMenuState.themePreference}
               exclusive
-              onChange={(e, newThemePreference) =>
+              onChange={(_, newThemePreference) =>
                 handleSetUserMenuState({
                   ...userMenuState,
                   themePreference: newThemePreference,
