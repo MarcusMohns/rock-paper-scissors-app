@@ -27,9 +27,9 @@ const Chat = ({ chat }: { chat: MessageType[] }) => {
     >
       <TransitionGroup>
         {chat.map((chatMessage, index) => (
-          <Grow in>
+          <Grow in key={index}>
             <Box sx={{ width: "100%" }}>
-              <Message chatMessage={chatMessage} key={index} />
+              <Message chatMessage={chatMessage} />
             </Box>
           </Grow>
         ))}

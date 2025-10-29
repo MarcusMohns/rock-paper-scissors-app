@@ -43,13 +43,9 @@ const LobbyRoomList = ({ handleSetInRoom, rooms }: LobbyRoomListProps) => {
       >
         <TransitionGroup>
           {rooms.map((room) => (
-            <Grow in>
-              <Box sx={{ height: "100%", mb: 1 }} key={room.name}>
-                <LobbyRoom
-                  key={room.name}
-                  handleSetInRoom={handleSetInRoom}
-                  room={room}
-                />
+            <Grow in key={room.name}>
+              <Box sx={{ height: "100%", mb: 1 }}>
+                <LobbyRoom handleSetInRoom={handleSetInRoom} room={room} />
               </Box>
             </Grow>
           ))}

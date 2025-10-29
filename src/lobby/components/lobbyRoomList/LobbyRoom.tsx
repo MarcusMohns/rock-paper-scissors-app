@@ -68,7 +68,7 @@ const LobbyRoom = ({
         <Typography variant="subtitle2">Max users: 10</Typography>
         <TransitionGroup>
           {room.users.map((user) => (
-            <Grow>
+            <Grow in key={user.socketId}>
               <Chip
                 variant="outlined"
                 sx={{ ml: 0.5 }}
@@ -87,7 +87,6 @@ const LobbyRoom = ({
                   </Avatar>
                 }
                 label={user.name}
-                key={user.socketId}
               />
             </Grow>
           ))}

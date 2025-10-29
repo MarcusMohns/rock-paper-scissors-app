@@ -14,7 +14,7 @@ type MoveDisplayProps = {
 };
 const RoundResult = ({ round, players }: MoveDisplayProps) => {
   const { user } = useContext(UserContext);
-  if (!players.player1 || !players.player2) return;
+  if (!players.player1 || !players.player2) return null;
 
   const MovesAndResult = (player1Wins: boolean) => {
     return (

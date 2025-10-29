@@ -6,7 +6,7 @@ const UserAvatar = ({ user }: { user: UserType }) => {
       sx={{ bgcolor: user.color, color: "primary.contrastText" }}
       alt={user.name}
     >
-      {user.name[0]}
+      {user.name[0] ? user.name[0] : "??"}
     </Avatar>
   );
 };

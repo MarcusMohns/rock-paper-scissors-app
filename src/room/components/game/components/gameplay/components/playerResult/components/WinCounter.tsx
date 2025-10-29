@@ -29,9 +29,9 @@ const WinCounter = ({ roundQty, playerMoves }: WinCounterProps) => {
       {[...Array(roundQty)].map((_, idx) => {
         const move = playerMoves[idx];
         return (
-          <div key={`wincounter-${idx}`}>
+          <Box key={`wincounter-${idx}`}>
             {renderWinBox(move ? move.won : null)}
-          </div>
+          </Box>
         );
       })}
     </Stack>

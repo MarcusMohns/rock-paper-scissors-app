@@ -6,6 +6,7 @@ import WinCounter from "./components/WinCounter";
 import PreviousMove from "./components/PreviousMove";
 import { useEffect, useState } from "react";
 import Zoom from "@mui/material/Zoom";
+import { memo } from "react";
 
 type PlayerResultProps = {
   elementIndex: number;
@@ -33,9 +34,10 @@ const PlayerResult = ({
   useEffect(() => {
     if (playerScore === 0) return;
     setTransitionPlaying(true);
-    setTimeout(() => {
+    const timeout = setTimeout(() => {
       setTransitionPlaying(false);
     }, 1000);
+    return () => clearTimeout(timeout);
   }, [playerScore]);
 
   return (
@@ -80,7 +82,8 @@ const PlayerResult = ({
         sx={{
           display: "flex",
           flexDirection: isPlayer1
-            ? elementIndex === 1
+            ? // TODO SIMPLIFY
+              elementIndex === 1
               ? "column-reverse"
               : "column"
             : elementIndex === 2
@@ -120,4 +123,4 @@ const PlayerResult = ({
   );
 };
 
-export default PlayerResult;
+export default memo(PlayerResult);

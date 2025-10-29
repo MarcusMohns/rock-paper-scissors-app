@@ -2,6 +2,7 @@ import Box from "@mui/material/Box";
 import Typography from "@mui/material/Typography";
 import type { UserType } from "../../../../../../../../types";
 import Zoom from "@mui/material/Zoom";
+import { memo } from "react";
 
 type MoveProps = {
   playerChoice: string;
@@ -47,9 +48,11 @@ const Move = ({ playerChoice, player, delay }: MoveProps) => {
         </Typography>
         <img
           src={`/images/${safeChoice}.svg`}
-          alt={safeChoice}
+          alt={`${player.name} chose ${safeChoice}`} // More descriptive
           width={50}
           height={50}
+          role="img"
+          aria-label={`${player.name}'s choice: ${safeChoice}`}
         />
         <Typography variant="overline">{safeChoice}</Typography>
       </Box>
@@ -57,4 +60,4 @@ const Move = ({ playerChoice, player, delay }: MoveProps) => {
   );
 };
 
-export default Move;
+export default memo(Move);

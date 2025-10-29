@@ -8,19 +8,26 @@ import Button from "@mui/material/Button";
 
 const ChatInput = ({ roomName }: { roomName: string }) => {
   const { user } = useContext(UserContext);
-
+  const MAX_LEN = 255;
   const [value, setValue] = useState("");
   const [isLoading, setIsLoading] = useState(false);
-  const [error, setError] = useState(false);
+  const [error, setError] = useState(true);
 
   function onSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setIsLoading(true);
 
+    const trimmed = value.trim();
+    if (trimmed.length > MAX_LEN || !trimmed) {
+      setError(true);
+      setIsLoading(false);
+      return;
+    }
+
     socket.emit(
       "chatMessage",
       {
-        user: user,
+        user,
         message: value,
         date: new Date().toUTCString(),
         room: roomName,
@@ -29,7 +36,7 @@ const ChatInput = ({ roomName }: { roomName: string }) => {
         if (response.status === "ok") {
           setIsLoading(false);
           setError(false);
-        } else if (response.status === "error") {
+        } else {
           setIsLoading(false);
           setError(true);
         }
@@ -41,16 +48,11 @@ const ChatInput = ({ roomName }: { roomName: string }) => {
   return (
     <Box component="form" onSubmit={onSubmit} noValidate sx={{ mt: "auto" }}>
       <Input
-        sx={{
-          borderRadius: "4px",
-          padding: "8px",
-          backgroundColor: "primary.light",
-        }}
         spellCheck="false"
         type="text"
+        error={error}
         placeholder="Type your message here..."
         disableUnderline
-        error={error}
         fullWidth
         endAdornment={
           <Button

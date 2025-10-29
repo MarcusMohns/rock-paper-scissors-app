@@ -31,15 +31,18 @@ const Message = ({ chatMessage }: { chatMessage: MessageType }) => {
               {chatMessage.user.name}
             </Typography>
             <Typography fontSize={12} variant="subtitle1">
-              {new Date().toLocaleTimeString(navigator.language, {
-                weekday: "short",
-                day: "2-digit",
-                month: "short",
-                year: "numeric",
-                hour: "2-digit",
-                minute: "2-digit",
-                hour12: false,
-              })}
+              {new Date(chatMessage.date).toLocaleTimeString(
+                navigator.language,
+                {
+                  weekday: "short",
+                  day: "2-digit",
+                  month: "short",
+                  year: "numeric",
+                  hour: "2-digit",
+                  minute: "2-digit",
+                  hour12: false,
+                }
+              )}
             </Typography>
           </Box>
         }

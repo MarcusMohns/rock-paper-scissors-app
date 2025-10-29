@@ -17,9 +17,12 @@ const RatingProgressBar = ({
 }: RatingProgressBarProps) => {
   const [rating, setRating] = useState(oldRating);
   useEffect(() => {
-    setTimeout(() => {
+    const timeout = setTimeout(() => {
       setRating(newRating);
     }, 2000);
+    return () => {
+      clearTimeout(timeout);
+    };
   }, [newRating]);
 
   return (
@@ -61,7 +64,7 @@ const RatingProgressBar = ({
           <Typography variant="overline">0</Typography>
           <LinearProgress
             variant="determinate"
-            value={(rating / 2000) * 100}
+            value={Math.min(100, Math.max(0, (rating / 2000) * 100))}
             sx={{ width: "100%", p: 1, mx: 1, boxShadow: 1, borderRadius: 1 }}
             color={winner === "draw" ? "info" : winner ? "success" : "error"}
           />
