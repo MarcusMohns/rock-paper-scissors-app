@@ -1,22 +1,4 @@
-import {
-  indigo,
-  green,
-  lightGreen,
-  amber,
-  pink,
-  purple,
-  blue,
-  red,
-  teal,
-  lime,
-  blueGrey,
-  deepPurple,
-  deepOrange,
-  grey,
-  lightBlue,
-  orange,
-  brown,
-} from "@mui/material/colors";
+import { green, lightGreen, amber, blueGrey, grey } from "@mui/material/colors";
 import { createTheme } from "@mui/material/styles";
 export const darkTheme = createTheme({
   typography: {
