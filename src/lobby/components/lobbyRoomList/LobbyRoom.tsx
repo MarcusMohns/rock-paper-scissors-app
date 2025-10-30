@@ -3,7 +3,6 @@ import Button from "@mui/material/Button";
 import Box from "@mui/material/Box";
 import Typography from "@mui/material/Typography";
 import Chip from "@mui/material/Chip";
-import Avatar from "@mui/material/Avatar";
 import PlayCircleFilledIcon from "@mui/icons-material/PlayCircleFilled";
 import { TransitionGroup } from "react-transition-group";
 import Grow from "@mui/material/Grow";
@@ -12,6 +11,7 @@ import { socket } from "../../../socketio/socket";
 import type { RoomResponseType } from "../../../types";
 import TimedErrorMsg from "../../../components/TimedErrorMsg";
 import Stack from "@mui/material/Stack";
+import UserAvatar from "../../../components/UserAvatar";
 
 const LobbyRoom = ({
   room,
@@ -44,7 +44,7 @@ const LobbyRoom = ({
 
   return (
     <Box
-      key={room.name}
+      className="lobby-room"
       sx={{
         p: 2,
         borderRadius: 2,
@@ -71,21 +71,8 @@ const LobbyRoom = ({
             <Grow in key={user.socketId}>
               <Chip
                 variant="outlined"
-                sx={{ ml: 0.5 }}
-                avatar={
-                  <Avatar
-                    sx={{
-                      bgcolor: user.color,
-                    }}
-                  >
-                    <Typography
-                      variant="subtitle2"
-                      color="primary.contrastText"
-                    >
-                      {user.name[0]}
-                    </Typography>
-                  </Avatar>
-                }
+                sx={{ ml: 0.5, pl: 0.2 }}
+                avatar={<UserAvatar user={user} size={28} />}
                 label={user.name}
               />
             </Grow>

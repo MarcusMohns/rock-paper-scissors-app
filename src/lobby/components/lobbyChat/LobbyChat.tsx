@@ -3,7 +3,7 @@ import { socket } from "../../../socketio/socket.ts";
 import type { MessageType } from "../../../types.ts";
 import ChatRoom from "../../../components/chatRoom/ChatRoom.tsx";
 import Box from "@mui/material/Box";
-import { Typography } from "@mui/material";
+import Typography from "@mui/material/Typography";
 import Stack from "@mui/material/Stack";
 import LobbyUserList from "./LobbyUserList.tsx";
 import type { UserType } from "../../../types";
@@ -22,7 +22,7 @@ const LobbyChat = ({ usersInLobby }: { usersInLobby: UserType[] }) => {
 
   return (
     <Box
-      className="chat"
+      className="lobby-chat"
       sx={{
         display: "flex",
         flexDirection: { xs: "column", lg: "row" },

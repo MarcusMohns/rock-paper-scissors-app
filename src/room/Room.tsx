@@ -47,7 +47,7 @@ const Room = ({ roomName, joinRoom }: RoomType) => {
           Leave Room
         </Button>
         <Box
-          className="game"
+          className="info-game-container"
           sx={{
             position: "relative",
             display: "flex",
@@ -59,6 +59,7 @@ const Room = ({ roomName, joinRoom }: RoomType) => {
         >
           <RoomInfo roomName={roomName} />
           <Box
+            className="game-and-chat-container"
             sx={{
               display: "flex",
               justifyContent: "center",
@@ -67,7 +68,6 @@ const Room = ({ roomName, joinRoom }: RoomType) => {
             }}
           >
             <Game gameName={roomName} />
-
             <Stack
               className="room-chat"
               direction="column"

@@ -16,7 +16,7 @@ const Message = ({ chatMessage }: { chatMessage: MessageType }) => {
       }}
     >
       <ListItemIcon>
-        <UserAvatar user={chatMessage.user} />
+        <UserAvatar user={chatMessage.user} size={40} />
       </ListItemIcon>
       <ListItemText
         primary={

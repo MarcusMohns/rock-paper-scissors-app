@@ -1,8 +1,8 @@
-import Box from "@mui/material/Box";
-import { socket } from "./socketio/socket";
-import CircularProgress from "@mui/material/CircularProgress";
 import { useState, useEffect } from "react";
+import Box from "@mui/material/Box";
 import Typography from "@mui/material/Typography";
+import CircularProgress from "@mui/material/CircularProgress";
+import { socket } from "./socketio/socket";
 import Fade from "@mui/material/Fade";
 
 const InfoBar = () => {
@@ -23,6 +23,7 @@ const InfoBar = () => {
   return (
     <Fade in>
       <Box
+        className="info-bar"
         sx={{
           display: "flex",
           alignItems: "center",

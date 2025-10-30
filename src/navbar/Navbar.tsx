@@ -6,7 +6,11 @@ import UserSettingsDrawer from "./components/UserSettingsDrawer";
 
 const Navbar = () => {
   return (
-    <Box sx={{ flexGrow: 1, width: "100%" }} component={"nav"}>
+    <Box
+      sx={{ flexGrow: 1, width: "100%" }}
+      component={"nav"}
+      className="navbar"
+    >
       <AppBar
         position="static"
         sx={{

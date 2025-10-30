@@ -51,7 +51,7 @@ const Player = ({ player, winner }: PlayerProps) => {
     borderColor: "success.light",
   };
   return player ? (
-    <Box>
+    <Box className="player">
       {winner && winnerCrown}
       <Box sx={winner ? winnerStyles : playerStyles}>
         <Zoom in={true}>
@@ -62,7 +62,7 @@ const Player = ({ player, winner }: PlayerProps) => {
               alignItems: "center",
             }}
           >
-            <UserAvatar user={player} />
+            <UserAvatar user={player} size={40} />
             <Stack
               direction="column"
               sx={{

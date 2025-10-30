@@ -6,6 +6,7 @@ import Typography from "@mui/material/Typography";
 const LobbyUserList = ({ usersInLobby }: { usersInLobby: UserType[] }) => {
   return (
     <Box
+      className="lobby-user-list"
       sx={{
         display: "flex",
         flexDirection: "column",

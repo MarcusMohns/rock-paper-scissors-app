@@ -12,6 +12,8 @@ type MainMenuType = {
 const MainMenu = ({ joinLobby, isConnected }: MainMenuType) => {
   return (
     <Box
+      component={"section"}
+      className="main-menu"
       sx={{
         display: "flex",
         flexDirection: "column",

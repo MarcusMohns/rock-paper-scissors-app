@@ -1,12 +1,13 @@
-import { Typography } from "@mui/material";
-import Box from "@mui/material/Box";
 import { memo } from "react";
+import Typography from "@mui/material/Typography";
+import Box from "@mui/material/Box";
 import Link from "@mui/material/Link";
 
 const Footer = () => {
   return (
     <Box
       component={"footer"}
+      className="footer"
       sx={{
         display: "flex",
         flexDirection: { xs: "column", md: "row" },

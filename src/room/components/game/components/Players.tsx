@@ -20,6 +20,7 @@ const Players = ({ players, winner }: PlayersProps) => {
   return (
     <Fade in={true} timeout={800}>
       <Stack
+        className="players"
         direction="row"
         spacing={{ xs: 3, md: 10 }}
         sx={{

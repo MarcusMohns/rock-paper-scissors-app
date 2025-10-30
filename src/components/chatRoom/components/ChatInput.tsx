@@ -3,12 +3,12 @@ import { socket } from "../../../socketio/socket";
 import { UserContext } from "../../../Context";
 import Box from "@mui/material/Box";
 import Input from "@mui/material/Input";
-// import TextField from "@mui/material/TextField";
 import Button from "@mui/material/Button";
 
 const ChatInput = ({ roomName }: { roomName: string }) => {
   const { user } = useContext(UserContext);
   const MAX_LEN = 255;
+
   const [value, setValue] = useState("");
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState(true);
@@ -21,6 +21,7 @@ const ChatInput = ({ roomName }: { roomName: string }) => {
     if (trimmed.length > MAX_LEN || !trimmed) {
       setError(true);
       setIsLoading(false);
+      setValue("");
       return;
     }
 
@@ -28,7 +29,7 @@ const ChatInput = ({ roomName }: { roomName: string }) => {
       "chatMessage",
       {
         user,
-        message: value,
+        message: trimmed,
         date: new Date().toUTCString(),
         room: roomName,
       },

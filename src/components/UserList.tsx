@@ -3,22 +3,22 @@ import ListItem from "@mui/material/ListItem";
 import ListItemIcon from "@mui/material/ListItemIcon";
 import ListItemText from "@mui/material/ListItemText";
 import type { UserType } from "../types.ts";
-import { Typography } from "@mui/material";
+import Typography from "@mui/material/Typography";
 import Zoom from "@mui/material/Zoom";
 import { TransitionGroup } from "react-transition-group";
 import UserAvatar from "./UserAvatar.tsx";
 
 const UserList = ({ usersState }: { usersState: UserType[] }) => {
   return (
-    <List>
+    <List className="user-list">
       {usersState.length === 0 && <Typography>No users</Typography>}
       <TransitionGroup>
         {usersState.map((user) => {
           return (
-            <Zoom key={user.socketId} unmountOnExit>
+            <Zoom key={user.socketId}>
               <ListItem>
                 <ListItemIcon>
-                  <UserAvatar user={user} />
+                  <UserAvatar user={user} size={40} />
                 </ListItemIcon>
                 <ListItemText
                   primary={

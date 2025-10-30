@@ -1,7 +1,7 @@
-import { Typography } from "@mui/material";
+import { useEffect, useState } from "react";
+import Typography from "@mui/material/Typography";
 import Box from "@mui/material/Box";
 import LinearProgress from "@mui/material/LinearProgress";
-import { useEffect, useState } from "react";
 import Zoom from "@mui/material/Zoom";
 
 const Countdown = ({ handleEndRound }: { handleEndRound: () => void }) => {

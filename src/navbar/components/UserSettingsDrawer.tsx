@@ -66,6 +66,7 @@ const UserSettingsDrawer = () => {
       <Drawer
         disableScrollLock={true}
         open={open}
+        className="drawer"
         role="presentation"
         anchor="right"
         onClose={saveSettings}

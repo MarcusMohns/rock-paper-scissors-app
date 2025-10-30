@@ -15,7 +15,7 @@ type LobbyRoomListProps = {
 const LobbyRoomList = ({ handleSetInRoom, rooms }: LobbyRoomListProps) => {
   return (
     <Box
-      className="rooms"
+      className="lobby-rooms"
       sx={{
         width: { xs: "100%", lg: "40%" },
         height: "100%",

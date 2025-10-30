@@ -43,6 +43,7 @@ const RoomInfo = ({ roomName }: { roomName: string }) => {
 
   return (
     <Box
+      className="room-info"
       sx={{
         display: "flex",
         flexDirection: { xs: "column", sm: "row" },

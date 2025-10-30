@@ -42,6 +42,7 @@ const PlayerResult = ({
 
   return (
     <Box
+      className="player-result"
       sx={{
         display: "flex",
         flexDirection: "row",

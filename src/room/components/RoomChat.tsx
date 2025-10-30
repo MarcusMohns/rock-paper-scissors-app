@@ -19,6 +19,7 @@ const RoomChat = ({ roomName }: { roomName: string }) => {
 
   return (
     <Box
+      className="room-chat"
       sx={{
         display: "flex",
         flexDirection: "column",

@@ -1,19 +1,19 @@
+import { useState, useEffect, useCallback, useMemo } from "react";
 import "./App.css";
 import CssBaseline from "@mui/material/CssBaseline";
-import { ThemeProvider } from "@mui/material/styles";
+import Box from "@mui/material/Box";
+import { ThemeProvider } from "@mui/material/styles/";
 import { darkTheme, lightTheme } from "./themes.ts";
 import InfoBar from "./InfoBar.tsx";
-import { useState, useEffect, useCallback, useMemo } from "react";
 import { gamesSocket, socket } from "./socketio/socket";
 import Lobby from "./lobby/Lobby";
 import MainMenu from "./MainMenu.tsx";
 import { UserContext } from "./Context";
-import type { UserType, RoomResponseType } from "./types";
 import Navbar from "./navbar/Navbar.tsx";
 import Footer from "./Footer.tsx";
-import Box from "@mui/material/Box";
-import { defaultUser } from "./store.ts";
 import Room from "./room/Room.tsx";
+import { defaultUser } from "./store.ts";
+import type { UserType, RoomResponseType } from "./types";
 
 export default function App() {
   const [isConnected, setIsConnected] = useState<boolean>(socket.connected);
@@ -98,7 +98,7 @@ export default function App() {
         {!isConnected && <InfoBar />}
         <Box
           component="main"
-          id="main"
+          className="main"
           sx={{
             display: "flex",
             flexDirection: "column",

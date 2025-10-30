@@ -1,3 +1,4 @@
+import { useState } from "react";
 import Button from "@mui/material/Button";
 import Box from "@mui/material/Box";
 import Dialog from "@mui/material/Dialog";
@@ -5,8 +6,7 @@ import DialogTitle from "@mui/material/DialogTitle";
 import DialogContent from "@mui/material/DialogContent";
 import DialogActions from "@mui/material/DialogActions";
 import { gamesSocket } from "../../../../../../socketio/socket";
-import { useState } from "react";
-import { Typography } from "@mui/material";
+import Typography from "@mui/material/Typography";
 import CloseIcon from "@mui/icons-material/Close";
 type LeaveGameProps = {
   gameName: string;

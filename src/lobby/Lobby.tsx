@@ -4,7 +4,7 @@ import LobbyRoomList from "./components/lobbyRoomList/LobbyRoomList";
 import { socket } from "../socketio/socket";
 import { useState, useEffect, useCallback } from "react";
 import type { UserType, RoomType } from "../types";
-import { Button } from "@mui/material";
+import Button from "@mui/material/Button";
 import ArrowCircleLeftRoundedIcon from "@mui/icons-material/ArrowCircleLeftRounded";
 import Fade from "@mui/material/Fade";
 
@@ -92,12 +92,12 @@ const Lobby = ({ handleSetInRoom, handleOpenMenu }: LobbyProps) => {
           Back to Menu
         </Button>
         <Box
+          className="lobby-content"
           sx={{
             display: "flex",
             flexDirection: { xs: "column", lg: "row" },
             width: "100%",
             justifyContent: "center",
-            p: { xs: 0 },
             mt: 8,
             gap: { xs: 2, lg: 20 },
           }}

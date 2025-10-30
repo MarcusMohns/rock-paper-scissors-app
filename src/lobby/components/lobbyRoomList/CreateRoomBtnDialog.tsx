@@ -1,13 +1,11 @@
 import React from "react";
-import {
-  Button,
-  Dialog,
-  DialogActions,
-  DialogContent,
-  DialogContentText,
-  DialogTitle,
-  TextField,
-} from "@mui/material";
+import Dialog from "@mui/material/Dialog";
+import DialogTitle from "@mui/material/DialogTitle";
+import DialogContent from "@mui/material/DialogContent";
+import DialogActions from "@mui/material/DialogActions";
+import Button from "@mui/material/Button";
+import TextField from "@mui/material/TextField";
+import DialogContentText from "@mui/material/DialogContentText";
 import { useCallback, useState } from "react";
 import type { ErrorType, RoomResponseType } from "../../../types";
 import AddCircleRoundedIcon from "@mui/icons-material/AddCircleRounded";

@@ -1,9 +1,9 @@
-import type { MessageType } from "../../../types.ts";
-import List from "@mui/material/List";
-import { TransitionGroup } from "react-transition-group";
-import Grow from "@mui/material/Grow";
-import Box from "@mui/material/Box";
 import { useRef, useEffect } from "react";
+import Grow from "@mui/material/Grow";
+import List from "@mui/material/List";
+import Box from "@mui/material/Box";
+import type { MessageType } from "../../../types.ts";
+import { TransitionGroup } from "react-transition-group";
 import Message from "./Message.tsx";
 
 const Chat = ({ chat }: { chat: MessageType[] }) => {

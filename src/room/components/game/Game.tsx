@@ -1,4 +1,5 @@
 import Box from "@mui/material/Box";
+import Stack from "@mui/material/Stack";
 import type {
   GameType,
   PlayersResponseType,
@@ -15,7 +16,6 @@ import ActionButtons from "./components/ActionButtons";
 import { handleResetGame } from "./gameSocketHandlers";
 import Gameplay from "./components/gameplay/Gameplay";
 import CombatLog from "./components/gameplay/components/CombatLog";
-import Stack from "@mui/material/Stack";
 type GameProps = {
   gameName: string;
 };
@@ -177,6 +177,7 @@ const Game = ({ gameName }: GameProps) => {
 
   return (
     <Box
+      className="game"
       sx={{
         display: "flex",
         flexDirection: "column",
@@ -190,6 +191,7 @@ const Game = ({ gameName }: GameProps) => {
       }}
     >
       <Stack
+        className="buttons"
         direction="row"
         sx={{
           display: "flex",
@@ -219,6 +221,7 @@ const Game = ({ gameName }: GameProps) => {
         />
       </Stack>
       <Box
+        className="players-and-board"
         sx={{
           display: "flex",
           flexDirection: "column",

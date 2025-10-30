@@ -19,6 +19,7 @@ import UserAvatar from "../../../../../components/UserAvatar";
 import GameFinishedAlert from "./components/gameFinishedAlert/GameFinishedAlert";
 import Zoom from "@mui/material/Zoom";
 import Fade from "@mui/material/Fade";
+import { Typography } from "@mui/material";
 
 type GameplayProps = {
   gameName: string;
@@ -191,6 +192,7 @@ const Gameplay = ({
 
   return (
     <Box
+      className="gameplay"
       sx={{
         display: "flex",
         flexDirection: "column",
@@ -202,6 +204,7 @@ const Gameplay = ({
     >
       <Fade in timeout={1500}>
         <Box
+          className="gameplay-container"
           sx={{
             display: "flex",
             flexDirection: isPlayer1 ? "column-reverse" : "column",
@@ -221,6 +224,7 @@ const Gameplay = ({
             roundQty={rounds.length}
           />
           <Box
+            className="gameplay-board"
             sx={{
               display: "flex",
               alignItems: "center",
@@ -266,12 +270,12 @@ const Gameplay = ({
               <>
                 {gameState.status === "waiting" && (
                   <Zoom in>
-                    <Box>Waiting for game to start...</Box>
+                    <Typography>Waiting for game to start...</Typography>
                   </Zoom>
                 )}
                 {gameState.status === "playing" && (
                   <Zoom in>
-                    <Box>Game is in progress!</Box>
+                    <Typography>Game is in progress!</Typography>
                   </Zoom>
                 )}
               </>
@@ -307,7 +311,7 @@ const Gameplay = ({
                           borderRadius: 4,
                         }}
                       >
-                        <UserAvatar user={gameState.winner} />
+                        <UserAvatar user={gameState.winner} size={40} />
                         <Box
                           sx={{
                             maxWidth: "230px",
