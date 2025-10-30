@@ -7,28 +7,22 @@ import Button from "@mui/material/Button";
 import TextField from "@mui/material/TextField";
 import DialogContentText from "@mui/material/DialogContentText";
 import { useCallback, useState } from "react";
-import type { ErrorType, RoomResponseType } from "../../../types";
+import type { RoomResponseType } from "../../../types";
 import AddCircleRoundedIcon from "@mui/icons-material/AddCircleRounded";
 import { socket } from "../../../socketio/socket";
 import TimedErrorMsg from "../../../components/TimedErrorMsg";
+import { useError } from "../../../hooks/useError";
 
-const CreateRoomBtnDialog = ({
-  handleSetInRoom,
-}: {
+type CreateRoomBtnDialogProps = {
   handleSetInRoom: (roomName: string) => void;
-}) => {
+};
+
+const CreateRoomBtnDialog = ({ handleSetInRoom }: CreateRoomBtnDialogProps) => {
   const [dialogOpen, setDialogOpen] = useState(false);
   const [dialogInput, setDialogInput] = useState({
     roomName: "",
   });
-  const [error, setError] = useState<ErrorType>({
-    status: false,
-    message: "",
-  });
-
-  const handleSetError = useCallback((error: ErrorType) => {
-    setError(error);
-  }, []);
+  const { error, handleSetError } = useError();
 
   const createRoom = useCallback(
     (roomName: string) => {
@@ -37,11 +31,11 @@ const CreateRoomBtnDialog = ({
         if (response.status === "ok") {
           handleSetInRoom(response.roomName);
         } else {
-          setError({ status: true, message: response.status });
+          handleSetError({ status: true, message: response.status });
         }
       });
     },
-    [handleSetInRoom]
+    [handleSetInRoom, handleSetError]
   );
 
   const handleClickOpen = () => {
@@ -54,7 +48,7 @@ const CreateRoomBtnDialog = ({
   const handleOnChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     setDialogInput({ ...dialogInput, roomName: event.target.value });
     if (error.message === "Room already exists") {
-      setError({ ...error, status: false });
+      handleSetError({ ...error, status: false });
     }
   };
 

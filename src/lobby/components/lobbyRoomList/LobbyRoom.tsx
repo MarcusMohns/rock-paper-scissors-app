@@ -1,4 +1,4 @@
-import type { RoomType, ErrorType } from "../../../types";
+import type { RoomType } from "../../../types";
 import Button from "@mui/material/Button";
 import Box from "@mui/material/Box";
 import Typography from "@mui/material/Typography";
@@ -6,28 +6,20 @@ import Chip from "@mui/material/Chip";
 import PlayCircleFilledIcon from "@mui/icons-material/PlayCircleFilled";
 import { TransitionGroup } from "react-transition-group";
 import Grow from "@mui/material/Grow";
-import { useCallback, useState } from "react";
+import { useCallback } from "react";
 import { socket } from "../../../socketio/socket";
 import type { RoomResponseType } from "../../../types";
 import TimedErrorMsg from "../../../components/TimedErrorMsg";
 import Stack from "@mui/material/Stack";
 import UserAvatar from "../../../components/UserAvatar";
+import { useError } from "../../../hooks/useError";
 
-const LobbyRoom = ({
-  room,
-  handleSetInRoom,
-}: {
-  handleSetInRoom: (roomName: string) => void;
+type LobbyRoomProps = {
   room: RoomType;
-}) => {
-  const [error, setError] = useState<ErrorType>({
-    status: false,
-    message: "",
-  });
-
-  const handleSetError = useCallback((error: ErrorType) => {
-    setError(error);
-  }, []);
+  handleSetInRoom: (roomName: string) => void;
+};
+const LobbyRoom = ({ room, handleSetInRoom }: LobbyRoomProps) => {
+  const { error, handleSetError } = useError();
 
   const joinRoom = useCallback(
     (roomName: string) => {
@@ -35,11 +27,11 @@ const LobbyRoom = ({
         if (response.status === "ok") {
           handleSetInRoom(roomName);
         } else {
-          setError({ status: true, message: response.status });
+          handleSetError({ status: true, message: response.status });
         }
       });
     },
-    [handleSetInRoom]
+    [handleSetInRoom, handleSetError]
   );
 
   return (

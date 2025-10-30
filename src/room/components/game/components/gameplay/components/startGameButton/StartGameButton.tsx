@@ -1,12 +1,13 @@
 import Button from "@mui/material/Button";
 import TimedErrorMsg from "../../../../../../../components/TimedErrorMsg";
 import { useCallback, useState, useEffect } from "react";
-import type { ErrorType, ResponseType } from "../../../../../../../types";
+import type { ResponseType } from "../../../../../../../types";
 import { gamesSocket, socket } from "../../../../../../../socketio/socket";
 import Box from "@mui/material/Box";
 import StartGameCountdown from "./components/StartGameCountdown";
 import Zoom from "@mui/material/Zoom";
 import PlayArrowIcon from "@mui/icons-material/PlayArrow";
+import { useError } from "../../../../../../../hooks/useError";
 
 type StartGameButtonProps = {
   handleStartGame: (gameName: string) => void;
@@ -16,15 +17,8 @@ const StartGameButton = ({
   gameName,
   handleStartGame,
 }: StartGameButtonProps) => {
-  const [error, setError] = useState<ErrorType>({
-    status: false,
-    message: "",
-  });
   const [countdownActive, setCountdownActive] = useState(false);
-
-  const handleSetError = useCallback((error: ErrorType) => {
-    setError(error);
-  }, []);
+  const { error, handleSetError } = useError();
 
   const handleSetCountdownActive = useCallback((active: boolean) => {
     setCountdownActive(active);
