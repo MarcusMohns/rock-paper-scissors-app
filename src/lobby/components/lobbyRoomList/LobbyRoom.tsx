@@ -9,10 +9,9 @@ import Grow from "@mui/material/Grow";
 import { useCallback } from "react";
 import { socket } from "../../../socketio/socket";
 import type { RoomResponseType } from "../../../types";
-import TimedErrorMsg from "../../../components/TimedErrorMsg";
-import Stack from "@mui/material/Stack";
 import UserAvatar from "../../../components/UserAvatar";
 import { useError } from "../../../hooks/useError";
+import ToastAlert from "../../../components/ToastAlert";
 
 type LobbyRoomProps = {
   room: RoomType;
@@ -71,31 +70,21 @@ const LobbyRoom = ({ room, handleSetInRoom }: LobbyRoomProps) => {
           ))}
         </TransitionGroup>
       </Box>
-      <Stack
-        direction={"row"}
-        sx={{
-          width: "100%",
-          height: "max-content",
-          alignItems: "center",
-          mt: 2,
-        }}
-        gap={2}
+      <Button
+        onClick={() => joinRoom(room.name)}
+        color="success"
+        variant="contained"
+        disabled={room.users.length >= 10 || error.status}
+        endIcon={<PlayCircleFilledIcon />}
       >
-        <Button
-          onClick={() => joinRoom(room.name)}
-          color="success"
-          variant="contained"
-          endIcon={<PlayCircleFilledIcon />}
-        >
-          Join
-        </Button>
-        <TimedErrorMsg
-          message={error.message}
-          status={error.status}
-          timer={2000}
-          handleSetError={handleSetError}
-        />
-      </Stack>
+        Join
+      </Button>
+      <ToastAlert
+        open={error.status}
+        handleClose={() => handleSetError({ status: false, message: "" })}
+        message={error.message}
+        severity="warning"
+      />
     </Box>
   );
 };

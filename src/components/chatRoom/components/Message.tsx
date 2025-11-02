@@ -47,7 +47,16 @@ const Message = ({ chatMessage }: { chatMessage: MessageType }) => {
           </Box>
         }
         secondary={
-          <Typography variant="body1">{chatMessage.message}</Typography>
+          <Typography
+            variant="body1"
+            sx={{
+              display: "flex",
+              flexWrap: "wrap",
+              wordBreak: "break-word",
+            }}
+          >
+            {chatMessage.message}
+          </Typography>
         }
       />
     </ListItem>

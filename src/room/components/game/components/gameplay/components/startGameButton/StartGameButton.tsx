@@ -1,5 +1,4 @@
 import Button from "@mui/material/Button";
-import TimedErrorMsg from "../../../../../../../components/TimedErrorMsg";
 import { useCallback, useState, useEffect } from "react";
 import type { ResponseType } from "../../../../../../../types";
 import { gamesSocket, socket } from "../../../../../../../socketio/socket";
@@ -8,6 +7,7 @@ import StartGameCountdown from "./components/StartGameCountdown";
 import Zoom from "@mui/material/Zoom";
 import PlayArrowIcon from "@mui/icons-material/PlayArrow";
 import { useError } from "../../../../../../../hooks/useError";
+import ToastAlert from "../../../../../../../components/ToastAlert";
 
 type StartGameButtonProps = {
   handleStartGame: (gameName: string) => void;
@@ -53,47 +53,41 @@ const StartGameButton = ({
   }, [startCountdownHandler]);
 
   return (
-    <Zoom in={true}>
-      <Box
-        sx={{
-          display: "flex",
-          justifyContent: "center",
-        }}
-      >
-        {countdownActive ? (
-          <StartGameCountdown
-            handleStartGame={handleStartGame}
-            handleSetCountdownActive={handleSetCountdownActive}
-            gameName={gameName}
-          />
-        ) : (
-          <Box
-            sx={{
-              display: "flex",
-              flexDirection: "column",
-              gap: 1,
-              justifyContent: "flex-end",
-              alignItems: "center",
-            }}
-          >
-            <TimedErrorMsg
-              message={error.message}
-              status={error.status}
-              timer={2000}
-              handleSetError={handleSetError}
+    <>
+      <Zoom in={true}>
+        <Box
+          sx={{
+            display: "flex",
+            justifyContent: "center",
+          }}
+        >
+          {countdownActive ? (
+            <StartGameCountdown
+              handleStartGame={handleStartGame}
+              handleSetCountdownActive={handleSetCountdownActive}
+              gameName={gameName}
             />
+          ) : (
             <Button
               variant="contained"
               color="success"
               onClick={() => startGameCountdown(gameName)}
               endIcon={<PlayArrowIcon />}
+              size="large"
+              disabled={error.status}
             >
               Start Game
             </Button>
-          </Box>
-        )}
-      </Box>
-    </Zoom>
+          )}
+        </Box>
+      </Zoom>
+      <ToastAlert
+        open={error.status}
+        message={error.message}
+        handleClose={() => handleSetError({ ...error, status: false })}
+        severity="warning"
+      />
+    </>
   );
 };
 

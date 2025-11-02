@@ -10,8 +10,8 @@ import { useCallback, useState } from "react";
 import type { RoomResponseType } from "../../../types";
 import AddCircleRoundedIcon from "@mui/icons-material/AddCircleRounded";
 import { socket } from "../../../socketio/socket";
-import TimedErrorMsg from "../../../components/TimedErrorMsg";
 import { useError } from "../../../hooks/useError";
+import ToastAlert from "../../../components/ToastAlert";
 
 type CreateRoomBtnDialogProps = {
   handleSetInRoom: (roomName: string) => void;
@@ -99,12 +99,6 @@ const CreateRoomBtnDialog = ({ handleSetInRoom }: CreateRoomBtnDialogProps) => {
               helperText={!dialogInput.roomName ? "Room name required" : ""}
               onChange={handleOnChange}
             />
-            <TimedErrorMsg
-              message={error.message}
-              status={error.status}
-              timer={2000}
-              handleSetError={handleSetError}
-            />
           </DialogContentText>
         </DialogContent>
         <DialogActions>
@@ -116,11 +110,17 @@ const CreateRoomBtnDialog = ({ handleSetInRoom }: CreateRoomBtnDialogProps) => {
             autoFocus
             variant="contained"
             color="warning"
-            disabled={!dialogInput.roomName}
+            disabled={!dialogInput.roomName || error.status}
           >
             Create
           </Button>
         </DialogActions>
+        <ToastAlert
+          message={error.message}
+          open={error.status}
+          handleClose={() => handleSetError({ ...error, status: false })}
+          severity="warning"
+        />
       </Dialog>
     </>
   );

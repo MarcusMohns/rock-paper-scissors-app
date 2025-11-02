@@ -4,14 +4,16 @@ import { UserContext } from "../../../Context";
 import Box from "@mui/material/Box";
 import Input from "@mui/material/Input";
 import Button from "@mui/material/Button";
+import { useError } from "../../../hooks/useError";
+import ToastAlert from "../../ToastAlert";
 
 const ChatInput = ({ roomName }: { roomName: string }) => {
   const { user } = useContext(UserContext);
+  const { error, handleSetError } = useError();
   const MAX_LEN = 255;
 
   const [value, setValue] = useState("");
   const [isLoading, setIsLoading] = useState(false);
-  const [error, setError] = useState(true);
 
   function onSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -19,12 +21,15 @@ const ChatInput = ({ roomName }: { roomName: string }) => {
 
     const trimmed = value.trim();
     if (trimmed.length > MAX_LEN || !trimmed) {
-      setError(true);
+      if (trimmed.length > MAX_LEN) {
+        handleSetError({ status: true, message: "Message too long" });
+      } else {
+        handleSetError({ status: true, message: "Message cannot be empty" });
+      }
       setIsLoading(false);
       setValue("");
       return;
     }
-
     socket.emit(
       "chatMessage",
       {
@@ -36,10 +41,10 @@ const ChatInput = ({ roomName }: { roomName: string }) => {
       (response: { status: "ok" | "error" }) => {
         if (response.status === "ok") {
           setIsLoading(false);
-          setError(false);
+          handleSetError({ status: false, message: "" });
         } else {
           setIsLoading(false);
-          setError(true);
+          handleSetError({ status: true, message: response.status });
         }
       }
     );
@@ -51,10 +56,10 @@ const ChatInput = ({ roomName }: { roomName: string }) => {
       <Input
         spellCheck="false"
         type="text"
-        error={error}
         placeholder="Type your message here..."
         disableUnderline
         fullWidth
+        inputProps={{ maxLength: MAX_LEN, minLength: 1 }}
         endAdornment={
           <Button
             variant="text"
@@ -68,6 +73,12 @@ const ChatInput = ({ roomName }: { roomName: string }) => {
         }
         onChange={(e) => setValue(e.target.value)}
         value={value}
+      />
+      <ToastAlert
+        open={error.status}
+        handleClose={() => handleSetError({ ...error, status: false })}
+        message={error.message}
+        severity="warning"
       />
     </Box>
   );
