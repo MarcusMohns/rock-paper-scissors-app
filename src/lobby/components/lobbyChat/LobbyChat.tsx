@@ -1,25 +1,11 @@
-import { useState, useEffect } from "react";
-import { socket } from "../../../socketio/socket.ts";
-import type { MessageType } from "../../../types.ts";
 import ChatRoom from "../../../components/chatRoom/ChatRoom.tsx";
 import Box from "@mui/material/Box";
 import Typography from "@mui/material/Typography";
 import Stack from "@mui/material/Stack";
 import LobbyUserList from "./LobbyUserList.tsx";
-import type { UserType } from "../../../types";
-const LobbyChat = ({ usersInLobby }: { usersInLobby: UserType[] }) => {
-  const [lobbyChat, setLobbyChat] = useState<MessageType[]>([]);
-
-  const onMessageSent = (message: MessageType) =>
-    setLobbyChat((previous) => [...previous, message]);
-
-  useEffect(() => {
-    socket.on("chatMessage", onMessageSent);
-    return () => {
-      socket.off("chatMessage", onMessageSent);
-    };
-  }, []);
-
+import { useChat } from "../../../hooks/useChat.ts";
+const LobbyChat = () => {
+  const { chat } = useChat();
   return (
     <Box
       className="lobby-chat"
@@ -38,9 +24,9 @@ const LobbyChat = ({ usersInLobby }: { usersInLobby: UserType[] }) => {
         <Typography variant="h5" sx={{ fontWeight: 700 }}>
           Chat
         </Typography>
-        <ChatRoom chat={lobbyChat} roomName="lobby" />
+        <ChatRoom roomName="lobby" chat={chat} />
       </Stack>
-      <LobbyUserList usersInLobby={usersInLobby} />
+      <LobbyUserList />
     </Box>
   );
 };

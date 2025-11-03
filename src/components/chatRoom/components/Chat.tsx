@@ -2,11 +2,15 @@ import { useRef, useEffect } from "react";
 import Grow from "@mui/material/Grow";
 import List from "@mui/material/List";
 import Box from "@mui/material/Box";
-import type { MessageType } from "../../../types.ts";
 import { TransitionGroup } from "react-transition-group";
 import Message from "./Message.tsx";
+import type { MessageType } from "../../../types";
 
-const Chat = ({ chat }: { chat: MessageType[] }) => {
+type props = {
+  chat: MessageType[];
+};
+
+const Chat = ({ chat }: props) => {
   const listRef = useRef<HTMLUListElement>(null);
   useEffect(() => {
     if (listRef.current) {

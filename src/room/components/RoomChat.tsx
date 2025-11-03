@@ -1,21 +1,9 @@
 import ChatRoom from "../../components/chatRoom/ChatRoom";
-import { useState, useEffect } from "react";
-import type { MessageType } from "../../types";
-import { socket } from "../../socketio/socket";
 import Box from "@mui/material/Box";
+import { useChat } from "../../hooks/useChat";
 
 const RoomChat = ({ roomName }: { roomName: string }) => {
-  const [roomChat, setRoomChat] = useState<MessageType[]>([]);
-
-  const onMessageSent = (message: MessageType) =>
-    setRoomChat((previous) => [...previous, message]);
-
-  useEffect(() => {
-    socket.on("chatMessage", onMessageSent);
-    return () => {
-      socket.off("chatMessage", onMessageSent);
-    };
-  }, []);
+  const { chat } = useChat();
 
   return (
     <Box
@@ -27,7 +15,7 @@ const RoomChat = ({ roomName }: { roomName: string }) => {
         p: 3,
       }}
     >
-      <ChatRoom chat={roomChat} roomName={roomName} />
+      <ChatRoom chat={chat} roomName={roomName} />
     </Box>
   );
 };

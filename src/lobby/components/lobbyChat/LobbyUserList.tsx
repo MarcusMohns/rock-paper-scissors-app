@@ -1,9 +1,10 @@
 import UserList from "../../../components/UserList";
 import Box from "@mui/material/Box";
-import type { UserType } from "../../../types";
 import Typography from "@mui/material/Typography";
+import useUserList from "../../../hooks/useUserList";
 
-const LobbyUserList = ({ usersInLobby }: { usersInLobby: UserType[] }) => {
+const LobbyUserList = () => {
+  const { userList } = useUserList({ roomName: "lobby" });
   return (
     <Box
       className="lobby-user-list"
@@ -24,7 +25,7 @@ const LobbyUserList = ({ usersInLobby }: { usersInLobby: UserType[] }) => {
       <Typography variant="h6" sx={{ fontWeight: 700, mt: { xs: 2, lg: 1 } }}>
         Users
       </Typography>
-      <UserList usersState={usersInLobby} />
+      <UserList userList={userList} />
     </Box>
   );
 };

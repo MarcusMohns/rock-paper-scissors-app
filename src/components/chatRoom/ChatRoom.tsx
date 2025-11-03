@@ -1,15 +1,14 @@
 import ChatInput from "./components/ChatInput.tsx";
 import Chat from "./components/Chat.tsx";
-import type { MessageType } from "../../types.ts";
 import Box from "@mui/material/Box";
+import type { MessageType } from "../../types";
 
-const ChatRoom = ({
-  chat,
-  roomName,
-}: {
+type props = {
   chat: MessageType[];
   roomName: string;
-}) => {
+};
+
+const ChatRoom = ({ roomName, chat }: props) => {
   return (
     <Box
       sx={{

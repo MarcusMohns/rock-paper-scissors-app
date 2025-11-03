@@ -8,12 +8,15 @@ import Zoom from "@mui/material/Zoom";
 import { TransitionGroup } from "react-transition-group";
 import UserAvatar from "./UserAvatar.tsx";
 
-const UserList = ({ usersState }: { usersState: UserType[] }) => {
+type props = {
+  userList: UserType[];
+};
+const UserList = ({ userList }: props) => {
   return (
     <List className="user-list">
-      {usersState.length === 0 && <Typography>No users</Typography>}
+      {userList.length === 0 && <Typography>No users</Typography>}
       <TransitionGroup>
-        {usersState.map((user) => {
+        {userList.map((user) => {
           return (
             <Zoom key={user.socketId}>
               <ListItem>

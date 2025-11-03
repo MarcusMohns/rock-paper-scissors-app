@@ -1,4 +1,3 @@
-import type { RoomType } from "../../../types";
 import Box from "@mui/material/Box";
 import Typography from "@mui/material/Typography";
 import Stack from "@mui/material/Stack";
@@ -6,13 +5,14 @@ import LobbyRoom from "./LobbyRoom";
 import Grow from "@mui/material/Grow";
 import { TransitionGroup } from "react-transition-group";
 import CreateRoomBtnDialog from "./CreateRoomBtnDialog";
+import useRoomList from "../../../hooks/useRoomList";
 
 type LobbyRoomListProps = {
   handleSetInRoom: (room: string) => void;
-  rooms: RoomType[];
 };
 
-const LobbyRoomList = ({ handleSetInRoom, rooms }: LobbyRoomListProps) => {
+const LobbyRoomList = ({ handleSetInRoom }: LobbyRoomListProps) => {
+  const { roomList } = useRoomList("lobby");
   return (
     <Box
       className="lobby-rooms"
@@ -42,7 +42,7 @@ const LobbyRoomList = ({ handleSetInRoom, rooms }: LobbyRoomListProps) => {
         }}
       >
         <TransitionGroup>
-          {rooms.map((room) => (
+          {roomList.map((room) => (
             <Grow in key={room.name}>
               <Box sx={{ height: "100%", mb: 1 }}>
                 <LobbyRoom handleSetInRoom={handleSetInRoom} room={room} />
