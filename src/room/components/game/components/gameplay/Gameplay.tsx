@@ -29,7 +29,6 @@ type GameplayProps = {
   handleSetGameState: (gameState: GameStateType) => void;
   previousRound: RoundHistoryType;
   rounds: RoundType[];
-  isPlayer1: boolean;
 };
 const Gameplay = ({
   gameName,
@@ -39,7 +38,6 @@ const Gameplay = ({
   previousRound,
   handleSetGameState,
   rounds,
-  isPlayer1,
 }: GameplayProps) => {
   const { user, handleSetUser } = useContext(UserContext);
   const [showIngameCountdown, setShowIngameCountdown] =
@@ -52,6 +50,8 @@ const Gameplay = ({
     player2: false,
   });
   const IS_FIRST_ROUND = gameState.history.length === 0;
+  const isPlayer1 =
+    players.player1 && user.id === players.player1.id ? true : false;
   const { player1, player2 } = gameResults({ rounds, players });
 
   const handleGameOver = useCallback(

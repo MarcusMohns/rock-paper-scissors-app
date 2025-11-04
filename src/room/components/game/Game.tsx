@@ -239,11 +239,6 @@ const Game = ({ gameName }: GameProps) => {
           handleSetGameState={handleSetGameState}
           previousRound={game.state.history[game.state.history.length - 1]}
           rounds={game.state.rounds}
-          isPlayer1={
-            game.players.player1 && game.players.player1.id === user.id
-              ? true
-              : false
-          }
         />
       </Box>
     </Box>
