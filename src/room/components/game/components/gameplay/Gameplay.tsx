@@ -1,17 +1,12 @@
 import Box from "@mui/material/Box";
 import RockPaperScissorsToggle from "./components/RockPaperScissorsToggles";
-import { useCallback, useState, useContext, useEffect } from "react";
 import type {
   GameStateType,
   RoundType,
   PlayersType,
   RoundHistoryType,
-  GameStateResponseType,
 } from "../../../../../types";
 import Countdown from "./components/Countdown";
-import { gamesSocket } from "../../../../../socketio/socket";
-import { UserContext } from "../../../../../Context";
-import { endRound, submitChoice, gameResults } from "./gameLogic";
 import MoveDisplay from "./components/moveDisplay/MoveDisplay";
 import PlayerResult from "./components/playerResult/PlayerResult";
 import StartGameButton from "./components/startGameButton/StartGameButton";
@@ -19,9 +14,11 @@ import UserAvatar from "../../../../../components/UserAvatar";
 import GameFinishedAlert from "./components/gameFinishedAlert/GameFinishedAlert";
 import Zoom from "@mui/material/Zoom";
 import Fade from "@mui/material/Fade";
-import { Typography } from "@mui/material";
+import { useGamePlay } from "../../../../../hooks/useGameplay";
+import ToastAlert from "../../../../../components/ToastAlert";
+import SpectatorView from "./components/SpectatorView";
 
-type GameplayProps = {
+type props = {
   gameName: string;
   inGame: boolean;
   players: PlayersType;
@@ -38,157 +35,25 @@ const Gameplay = ({
   previousRound,
   handleSetGameState,
   rounds,
-}: GameplayProps) => {
-  const { user, handleSetUser } = useContext(UserContext);
-  const [showIngameCountdown, setShowIngameCountdown] =
-    useState<boolean>(false);
-  const [playersReady, setPlayersReady] = useState<{
-    player1: boolean;
-    player2: boolean;
-  }>({
-    player1: false,
-    player2: false,
-  });
-  const isFirstRound = gameState.history.length === 0;
-  const isPlayer1 =
-    players.player1 && user.id === players.player1.id ? true : false;
-  const { player1, player2 } = gameResults({ rounds, players });
-
-  const handleGameOver = useCallback(
-    (gameState: GameStateType) => {
-      if (!gameState.winner) return null;
-      const gameResult =
-        gameState.winner === "draw"
-          ? "draw"
-          : gameState.winner.id === user.id
-          ? "win"
-          : "loss";
-      handleSetUser({
-        ...user,
-        stats: {
-          ...user.stats,
-          rating:
-            gameResult === "win"
-              ? user.stats.rating + 25
-              : user.stats.rating - 25,
-          wins: gameResult === "win" ? user.stats.wins + 1 : user.stats.wins,
-          losses:
-            gameResult === "loss" ? user.stats.losses + 1 : user.stats.losses,
-          draws:
-            gameResult === "draw" ? user.stats.draws + 1 : user.stats.draws,
-        },
-      });
-    },
-    [handleSetUser, user]
-  );
-
-  const onOpponentChoice = useCallback(
-    (rounds: RoundType[]) => {
-      handleSetGameState({ ...gameState, rounds: rounds });
-    },
-    [gameState, handleSetGameState]
-  );
-
-  const handleShowIngameCountdown = useCallback((bool: boolean) => {
-    setShowIngameCountdown(bool);
-  }, []);
-
-  const handleSetPlayerReady = useCallback(() => {
-    setPlayersReady((prevPlayersReady) =>
-      isPlayer1
-        ? { ...prevPlayersReady, player1: true }
-        : { ...prevPlayersReady, player2: true }
-    );
-  }, [isPlayer1]);
-
-  const onOpponentReady = useCallback(() => {
-    setPlayersReady((prevPlayersReady) =>
-      isPlayer1
-        ? { ...prevPlayersReady, player2: true }
-        : { ...prevPlayersReady, player1: true }
-    );
-  }, [isPlayer1]);
-
-  const handleStartGame = (gameName: string) => {
-    // This is called at the end of the game starting countdown for both users
-    gamesSocket.emit(
-      "startGame",
-      gameName,
-      user,
-      (response: GameStateResponseType) => {
-        if (response.status === "ok" && response.gameState) {
-          handleSetGameState(response.gameState);
-          // Ready up this players local state
-          handleSetPlayerReady();
-        } else {
-          console.error(response.status);
-          // error handling
-        }
-      }
-    );
-  };
-
-  const handleEndRound = useCallback(() => {
-    // This is called at the end of countdown
-    endRound({
-      gameName,
-      players,
-      gameState,
-      handleShowIngameCountdown,
-      handleSetGameState,
-      handleGameOver,
-      handleSetPlayerReady,
-    });
-  }, [
+}: props) => {
+  const {
+    showIngameCountdown,
+    player1,
+    player2,
+    isPlayer1,
+    user,
+    error,
+    handleSetError,
+    handleStartGame,
+    handleEndRound,
+    handleSubmitChoice,
+  } = useGamePlay({
     gameName,
-    players,
     gameState,
-    handleShowIngameCountdown,
+    players,
+    rounds,
     handleSetGameState,
-    handleGameOver,
-    handleSetPlayerReady,
-  ]);
-
-  const handleSubmitChoice = useCallback(
-    (selected: string | null) => {
-      // This is called when a player makes a choice
-      submitChoice({
-        gameState,
-        gameName,
-        selected,
-        user,
-        handleSetGameState,
-      });
-    },
-    [gameState, gameName, user, handleSetGameState]
-  );
-
-  useEffect(() => {
-    if (playersReady.player1 && playersReady.player2) {
-      // If both players ready for the next stage - start the countdown & reset playersReady
-      if (isFirstRound) {
-        setShowIngameCountdown(true);
-      } else {
-        setTimeout(() => setShowIngameCountdown(true), 3000);
-      }
-      setPlayersReady({ player1: false, player2: false });
-    }
-  }, [playersReady, isFirstRound, setShowIngameCountdown]);
-  useEffect(() => {
-    // Make sure to reset the countdown when game is finished or reset
-    if (gameState.status === "finished" || gameState.status === "waiting") {
-      setShowIngameCountdown(false);
-    }
-  }, [showIngameCountdown, gameState.status]);
-
-  useEffect(() => {
-    gamesSocket.on("opponentChoice", onOpponentChoice);
-    gamesSocket.on("opponentReady", onOpponentReady);
-    return () => {
-      gamesSocket.off("opponentChoice", onOpponentChoice);
-      gamesSocket.off("opponentReady", onOpponentReady);
-    };
-  }, [onOpponentChoice, onOpponentReady]);
+  });
 
   return (
     <Box
@@ -266,19 +131,7 @@ const Gameplay = ({
                 )}
               </>
             ) : (
-              // Spectator
-              <>
-                {gameState.status === "waiting" && (
-                  <Zoom in>
-                    <Typography>Waiting for game to start...</Typography>
-                  </Zoom>
-                )}
-                {gameState.status === "playing" && (
-                  <Zoom in>
-                    <Typography>Game is in progress!</Typography>
-                  </Zoom>
-                )}
-              </>
+              <SpectatorView status={gameState.status} />
             )}
             {gameState.status === "finished" && previousRound === undefined && (
               <Zoom in>
@@ -346,6 +199,14 @@ const Gameplay = ({
         handleSubmitChoice={handleSubmitChoice}
         history={gameState.history}
       />
+      {error && (
+        <ToastAlert
+          open={error.status}
+          handleClose={() => handleSetError({ ...error, status: false })}
+          message={error.message}
+          severity="warning"
+        />
+      )}
     </Box>
   );
 };

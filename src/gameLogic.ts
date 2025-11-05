@@ -6,8 +6,10 @@ import type {
   UserType,
   MoveType,
   EndRoundStateResponseType,
-} from "../../../../../types";
-import { gamesSocket } from "../../../../../socketio/socket";
+  GameStateResponseType,
+  ErrorType,
+} from "./types";
+import { gamesSocket } from "./socketio/socket";
 export const getWinnerOfRound = (round: RoundType, players: PlayersType) => {
   const player1Choice = round.player1Choice;
   const player2Choice = round.player2Choice;
@@ -59,26 +61,58 @@ const getWinnerOfGame = (gameState: GameStateType, players: PlayersType) => {
   }
 };
 
-// End round
-interface endRoundProps {
-  gameName: string;
-  players: PlayersType;
-  gameState: GameStateType;
-  handleShowIngameCountdown: (bool: boolean) => void;
-  handleSetGameState: (gameState: GameStateType) => void;
-  handleGameOver: (gameState: GameStateType) => void;
-  handleSetPlayerReady: () => void;
-}
+export const startGame = (
+  gameName: string,
+  handleSetGameState: (gameState: GameStateType) => void,
+  handleSetPlayerReady: () => void,
+  handleSetError: (error: ErrorType) => void
+) => {
+  gamesSocket.emit("startGame", gameName, (response: GameStateResponseType) => {
+    if (response.status === "ok" && response.gameState) {
+      handleSetGameState(response.gameState);
+      // Ready up this players local state
+      handleSetPlayerReady();
+    } else {
+      handleSetError({ status: true, message: response.status });
+    }
+  });
+};
 
-export const endRound = ({
-  gameName,
-  players,
-  gameState,
-  handleShowIngameCountdown,
-  handleSetGameState,
-  handleGameOver,
-  handleSetPlayerReady,
-}: endRoundProps) => {
+export const gameOver = (
+  gameState: GameStateType,
+  user: UserType,
+  handleSetUser: (user: UserType) => void
+) => {
+  if (!gameState.winner) return null;
+  const gameResult =
+    gameState.winner === "draw"
+      ? "draw"
+      : gameState.winner.id === user.id
+      ? "win"
+      : "loss";
+  handleSetUser({
+    ...user,
+    stats: {
+      ...user.stats,
+      rating:
+        gameResult === "win" ? user.stats.rating + 25 : user.stats.rating - 25,
+      wins: gameResult === "win" ? user.stats.wins + 1 : user.stats.wins,
+      losses: gameResult === "loss" ? user.stats.losses + 1 : user.stats.losses,
+      draws: gameResult === "draw" ? user.stats.draws + 1 : user.stats.draws,
+    },
+  });
+};
+
+// End round
+export const endRound = (
+  gameName: string,
+  players: PlayersType,
+  gameState: GameStateType,
+  handleGameOver: () => void,
+  handleShowIngameCountdown: (bool: boolean) => void,
+  handleSetGameState: (gameState: GameStateType) => void,
+  handleSetPlayerReady: () => void
+) => {
   handleShowIngameCountdown(false);
   const round = gameState.rounds[gameState.currRound - 1];
   const roundWinner = getWinnerOfRound(round, players);
@@ -123,7 +157,6 @@ export const endRound = ({
       updatedGameState.currRound = gameState.currRound + 1;
     }
   }
-
   gamesSocket.emit(
     "endRound",
     gameName,
@@ -132,7 +165,7 @@ export const endRound = ({
       if (response.status === "ok" && response.gameState) {
         handleSetGameState(response.gameState);
         if (response.gameState.status === "finished") {
-          handleGameOver(response.gameState);
+          handleGameOver();
         } else {
           // Ready player up for next round
           handleSetPlayerReady();
@@ -145,21 +178,13 @@ export const endRound = ({
   );
 };
 
-interface submitChoiceProps {
-  gameState: GameStateType;
-  gameName: string;
-  selected: string | null;
-  user: UserType;
-  handleSetGameState: (gameState: GameStateType) => void;
-}
-
-export const submitChoice = ({
-  gameState,
-  gameName,
-  selected,
-  user,
-  handleSetGameState,
-}: submitChoiceProps) => {
+export const submitChoice = (
+  gameState: GameStateType,
+  gameName: string,
+  selected: string | null,
+  user: UserType,
+  handleSetGameState: (gameState: GameStateType) => void
+) => {
   const localRoundsState =
     gameState.rounds[gameState.currRound - 1].player1Choice ||
     gameState.rounds[gameState.currRound - 1].player2Choice
@@ -184,13 +209,7 @@ export const submitChoice = ({
   );
 };
 
-export const gameResults = ({
-  rounds,
-  players,
-}: {
-  rounds: RoundType[];
-  players: PlayersType;
-}) => {
+export const gameResults = (rounds: RoundType[], players: PlayersType) => {
   // Put in round number and pass through.
   let player1Score = 0;
   let player2Score = 0;
