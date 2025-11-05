@@ -22,6 +22,17 @@ export const useGame = ({ gameName, inGame }: props) => {
   const { error, handleSetError } = useError();
   const [game, setGame] = useState({ ...initialGame(3) });
 
+  const handleSetGame = useCallback((game: GameType) => {
+    setGame(game);
+  }, []);
+
+  const handleSetGameState = useCallback((gameState: GameStateType) => {
+    setGame((prevGame) => ({
+      ...prevGame,
+      state: gameState,
+    }));
+  }, []);
+
   const updatePlayers = useCallback(() => {
     gamesSocket.emit(
       "fetchPlayers",
@@ -39,29 +50,6 @@ export const useGame = ({ gameName, inGame }: props) => {
     );
   }, [gameName, handleSetError]);
 
-  const handleRoundEndForSpectators = useCallback(
-    (gameState: GameStateType) => {
-      // Spectators aren't in socketIOs game 'room' so they will be served the latest game state manually on roundEnd.
-      if (inGame) return;
-      setGame((prevGame) => ({
-        ...prevGame,
-        state: gameState,
-      }));
-    },
-    [inGame]
-  );
-
-  const handleSetGame = useCallback((game: GameType) => {
-    setGame(game);
-  }, []);
-
-  const handleSetGameState = useCallback((gameState: GameStateType) => {
-    setGame((prevGame) => ({
-      ...prevGame,
-      state: gameState,
-    }));
-  }, []);
-
   const handleResetGame = useCallback(
     (gameName: string) => {
       gamesSocket.emit(
@@ -77,6 +65,27 @@ export const useGame = ({ gameName, inGame }: props) => {
       );
     },
     [handleSetError]
+  );
+
+  const handleGameJoined = useCallback(() => {
+    handleResetGame(gameName);
+  }, [gameName, handleResetGame]);
+
+  const handleGameLeft = useCallback(() => {
+    // Only update players on leave so we can still see results post game.
+    updatePlayers();
+  }, [updatePlayers]);
+
+  const handleRoundEndForSpectators = useCallback(
+    (gameState: GameStateType) => {
+      // Spectators aren't in socketIOs game 'room' so they will be served the latest game state manually on roundEnd.
+      if (inGame) return;
+      setGame((prevGame) => ({
+        ...prevGame,
+        state: gameState,
+      }));
+    },
+    [inGame]
   );
 
   const concede = useCallback(() => {
@@ -138,15 +147,6 @@ export const useGame = ({ gameName, inGame }: props) => {
     },
     [user, handleSetUser, handleSetGameState]
   );
-
-  const handleGameLeft = useCallback(() => {
-    // Only update players on leave so we can still see results post game.
-    updatePlayers();
-  }, [updatePlayers]);
-
-  const handleGameJoined = useCallback(() => {
-    handleResetGame(gameName);
-  }, [gameName, handleResetGame]);
 
   useEffect(() => {
     // Connect to the game socket & fetch players when the component mounts
