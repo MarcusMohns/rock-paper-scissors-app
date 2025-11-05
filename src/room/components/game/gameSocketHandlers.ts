@@ -1,5 +1,5 @@
 import { gamesSocket } from "../../../socketio/socket";
-import type { UserType, SetSocketDataResponse } from "../../../types";
+import type { SetSocketDataResponse } from "../../../types";
 
 export const handleResetGame = (gameName: string) => {
   gamesSocket.emit("resetGame", gameName, (response: SetSocketDataResponse) => {
@@ -11,23 +11,23 @@ export const handleResetGame = (gameName: string) => {
   });
 };
 
-export const handleSubmitChoice = (
-  gameName: string,
-  selected: string | null,
-  user: UserType
-) => {
-  gamesSocket.emit(
-    "submitChoice",
-    gameName,
-    selected,
-    user,
-    (response: SetSocketDataResponse) => {
-      if (response.status === "ok") {
-        console.log("Move registered! :)");
-      } else {
-        console.log("move was not registered ");
-        console.error(response.status);
-      }
-    }
-  );
-};
+// export const handleSubmitChoice = (
+//   gameName: string,
+//   selected: string | null,
+//   user: UserType
+// ) => {
+//   gamesSocket.emit(
+//     "submitChoice",
+//     gameName,
+//     selected,
+//     user,
+//     (response: SetSocketDataResponse) => {
+//       if (response.status === "ok") {
+//         console.log("Move registered! :)");
+//       } else {
+//         console.log("move was not registered ");
+//         console.error(response.status);
+//       }
+//     }
+//   );
+// };

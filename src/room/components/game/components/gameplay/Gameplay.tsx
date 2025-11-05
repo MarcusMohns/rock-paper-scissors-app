@@ -49,7 +49,7 @@ const Gameplay = ({
     player1: false,
     player2: false,
   });
-  const IS_FIRST_ROUND = gameState.history.length === 0;
+  const isFirstRound = gameState.history.length === 0;
   const isPlayer1 =
     players.player1 && user.id === players.player1.id ? true : false;
   const { player1, player2 } = gameResults({ rounds, players });
@@ -166,14 +166,14 @@ const Gameplay = ({
   useEffect(() => {
     if (playersReady.player1 && playersReady.player2) {
       // If both players ready for the next stage - start the countdown & reset playersReady
-      if (IS_FIRST_ROUND) {
+      if (isFirstRound) {
         setShowIngameCountdown(true);
       } else {
         setTimeout(() => setShowIngameCountdown(true), 3000);
       }
       setPlayersReady({ player1: false, player2: false });
     }
-  }, [playersReady, IS_FIRST_ROUND, setShowIngameCountdown]);
+  }, [playersReady, isFirstRound, setShowIngameCountdown]);
   useEffect(() => {
     // Make sure to reset the countdown when game is finished or reset
     if (gameState.status === "finished" || gameState.status === "waiting") {
