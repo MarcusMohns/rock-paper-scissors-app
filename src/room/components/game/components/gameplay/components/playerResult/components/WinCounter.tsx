@@ -1,11 +1,11 @@
 import Box from "@mui/material/Box";
 import Stack from "@mui/material/Stack";
 import type { MoveType } from "../../../../../../../../types";
-type WinCounterProps = {
+type Props = {
   roundQty: number;
   playerMoves: MoveType[];
 };
-const WinCounter = ({ roundQty, playerMoves }: WinCounterProps) => {
+const WinCounter = ({ roundQty, playerMoves }: Props) => {
   const renderWinBox = (win: boolean | null) => {
     return (
       <Box

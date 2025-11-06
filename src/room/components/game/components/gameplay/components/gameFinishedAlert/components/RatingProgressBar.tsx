@@ -4,17 +4,13 @@ import Typography from "@mui/material/Typography";
 import LinearProgress from "@mui/material/LinearProgress";
 import { Zoom } from "@mui/material";
 
-type RatingProgressBarProps = {
+type Props = {
   winner: boolean | "draw";
   oldRating: number;
   newRating: number;
 };
 
-const RatingProgressBar = ({
-  winner,
-  oldRating,
-  newRating,
-}: RatingProgressBarProps) => {
+const RatingProgressBar = ({ winner, oldRating, newRating }: Props) => {
   const [rating, setRating] = useState(oldRating);
   useEffect(() => {
     const timeout = setTimeout(() => {

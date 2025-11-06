@@ -1,9 +1,9 @@
 import Zoom from "@mui/material/Zoom";
 import Typography from "@mui/material/Typography";
-type props = {
+type Props = {
   status: string;
 };
-const SpectatorView = ({ status }: props) => {
+const SpectatorView = ({ status }: Props) => {
   return (
     <div>
       {status === "waiting" && (

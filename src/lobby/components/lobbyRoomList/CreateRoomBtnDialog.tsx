@@ -13,11 +13,11 @@ import { socket } from "../../../socketio/socket";
 import { useError } from "../../../hooks/useError";
 import ToastAlert from "../../../components/ToastAlert";
 
-type CreateRoomBtnDialogProps = {
+type Props = {
   handleSetInRoom: (roomName: string) => void;
 };
 
-const CreateRoomBtnDialog = ({ handleSetInRoom }: CreateRoomBtnDialogProps) => {
+const CreateRoomBtnDialog = ({ handleSetInRoom }: Props) => {
   const [dialogOpen, setDialogOpen] = useState(false);
   const [dialogInput, setDialogInput] = useState({
     roomName: "",

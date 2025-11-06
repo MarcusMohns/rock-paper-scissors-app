@@ -1,26 +1,26 @@
 import Box from "@mui/material/Box";
 import type { MoveType } from "../../../../../../../../types";
 
-type PreviousMoveProps = {
+type Props = {
   playerMove: MoveType;
 };
-const allowedMoves = ["rock", "paper", "scissors", "none", "tbd"];
-const tbdIcon = (
-  <Box
-    sx={{
-      display: "flex",
-      alignItems: "center",
-      justifyContent: "center",
-      width: "30px",
-      height: "30px",
-      fontSize: "2rem",
-    }}
-  >
-    ?
-  </Box>
-);
 
-const PreviousMove = ({ playerMove }: PreviousMoveProps) => {
+const PreviousMove = ({ playerMove }: Props) => {
+  const allowedMoves = ["rock", "paper", "scissors", "none", "tbd"];
+  const tbdIcon = (
+    <Box
+      sx={{
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "center",
+        width: "30px",
+        height: "30px",
+        fontSize: "2rem",
+      }}
+    >
+      ?
+    </Box>
+  );
   const safeMove = allowedMoves.includes(playerMove.move)
     ? playerMove.move
     : false;

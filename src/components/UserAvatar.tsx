@@ -15,7 +15,6 @@ const UserAvatar = ({ user, size = 40 }: { user: UserType; size: number }) => {
       className="avatar"
     >
       <Typography variant="subtitle2">{username}</Typography>
-      {/* {username} */}
     </Avatar>
   );
 };

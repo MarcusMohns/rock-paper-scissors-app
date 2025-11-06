@@ -3,10 +3,10 @@ import Box from "@mui/material/Box";
 import UserAvatar from "../../../../../../components/UserAvatar";
 import type { GameStateType } from "../../../../../../types";
 
-type props = {
+type Props = {
   gameState: GameStateType;
 };
-const GameFinishedDisplay = ({ gameState }: props) => {
+const GameFinishedDisplay = ({ gameState }: Props) => {
   return (
     <Zoom in>
       <Box

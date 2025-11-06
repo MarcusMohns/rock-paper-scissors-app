@@ -6,11 +6,11 @@ import { TransitionGroup } from "react-transition-group";
 import Message from "./Message.tsx";
 import type { MessageType } from "../../../types";
 
-type props = {
+type Props = {
   chat: MessageType[];
 };
 
-const Chat = ({ chat }: props) => {
+const Chat = ({ chat }: Props) => {
   const listRef = useRef<HTMLUListElement>(null);
   useEffect(() => {
     if (listRef.current) {

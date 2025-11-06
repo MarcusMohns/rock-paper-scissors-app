@@ -8,13 +8,13 @@ import type {
 } from "../../../../../types";
 import PlayerResult from "./components/playerResult/PlayerResult";
 import Fade from "@mui/material/Fade";
-import { useGamePlay } from "../../../../../hooks/useGameplay";
+import { useGameplay } from "../../../../../hooks/useGameplay";
 import ToastAlert from "../../../../../components/ToastAlert";
 import SpectatorView from "./components/SpectatorView";
 import PlayerView from "./components/PlayerView";
 import GameFinishedDisplay from "./components/GameFinishedDisplay";
 
-type props = {
+type Props = {
   gameName: string;
   inGame: boolean;
   players: PlayersType;
@@ -31,7 +31,7 @@ const Gameplay = ({
   previousRound,
   handleSetGameState,
   rounds,
-}: props) => {
+}: Props) => {
   const {
     showIngameCountdown,
     player1,
@@ -43,7 +43,7 @@ const Gameplay = ({
     handleStartGame,
     handleEndRound,
     handleSubmitChoice,
-  } = useGamePlay({
+  } = useGameplay({
     gameName,
     gameState,
     players,
@@ -137,7 +137,7 @@ const Gameplay = ({
           open={error.status}
           handleClose={() => handleSetError({ ...error, status: false })}
           message={error.message}
-          severity="warning"
+          severity="error"
         />
       )}
     </Box>

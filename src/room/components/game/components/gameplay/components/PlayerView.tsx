@@ -9,7 +9,7 @@ import type {
   PlayersType,
 } from "../../../../../../types";
 
-type props = {
+type Props = {
   gameState: GameStateType;
   user: UserType;
   showIngameCountdown: boolean;
@@ -31,7 +31,7 @@ const PlayerView = ({
   previousRound,
   players,
   isPlayer1,
-}: props) => {
+}: Props) => {
   return (
     <>
       {gameState.status === "finished" && (
@@ -50,10 +50,12 @@ const PlayerView = ({
       )}
 
       {showIngameCountdown && gameState.status === "playing" ? (
+        // Game is starting (countdown is running)
         <Countdown handleEndRound={handleEndRound} />
       ) : (
-        previousRound && (
-          // Main bit of the gameplay - show both players moves at the end of countdown
+        previousRound &&
+        !showIngameCountdown && (
+          // Game has started and a round has been played
           <MoveDisplay
             round={previousRound}
             players={players}

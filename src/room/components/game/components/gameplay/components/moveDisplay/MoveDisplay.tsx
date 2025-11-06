@@ -2,16 +2,15 @@ import Stack from "@mui/material/Stack";
 import type { RoundHistoryType, PlayersType } from "../../../../../../../types";
 import Move from "./components/Move";
 import RoundResult from "./components/RoundResult";
-import Typography from "@mui/material/Typography";
-type MoveDisplayProps = {
+type Props = {
   round: RoundHistoryType;
   players: PlayersType;
   isPlayer1: boolean;
 };
 
-const MoveDisplay = ({ round, players, isPlayer1 }: MoveDisplayProps) => {
-  if (!round || !players.player1 || !players.player2 || !players)
-    return <Typography>Loading</Typography>;
+const MoveDisplay = ({ round, players, isPlayer1 }: Props) => {
+  if (players.player1 === null || players.player2 === null) return null;
+
   return (
     <Stack
       direction={isPlayer1 ? "column-reverse" : "column"}

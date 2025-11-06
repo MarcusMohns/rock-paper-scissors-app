@@ -6,7 +6,10 @@ import Button from "@mui/material/Button";
 import SupervisedUserCircleIcon from "@mui/icons-material/SupervisedUserCircle";
 import useUserList from "../../hooks/useUserList";
 
-const UserListPopover = ({ roomName }: { roomName: string }) => {
+type Props = {
+  roomName: string;
+};
+const UserListPopover = ({ roomName }: Props) => {
   const { userList } = useUserList({ roomName });
   const [anchorEl, setAnchorEl] = useState<HTMLButtonElement | null>(null);
 

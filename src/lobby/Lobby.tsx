@@ -5,12 +5,12 @@ import Button from "@mui/material/Button";
 import ArrowCircleLeftRoundedIcon from "@mui/icons-material/ArrowCircleLeftRounded";
 import Fade from "@mui/material/Fade";
 
-type props = {
+type Props = {
   handleSetInRoom: (roomName: string) => void;
   handleOpenMenu: () => void;
 };
 
-const Lobby = ({ handleSetInRoom, handleOpenMenu }: props) => {
+const Lobby = ({ handleSetInRoom, handleOpenMenu }: Props) => {
   return (
     <Fade in timeout={600}>
       <Box

@@ -13,11 +13,11 @@ import UserAvatar from "../../../components/UserAvatar";
 import { useError } from "../../../hooks/useError";
 import ToastAlert from "../../../components/ToastAlert";
 
-type LobbyRoomProps = {
+type Props = {
   room: RoomType;
   handleSetInRoom: (roomName: string) => void;
 };
-const LobbyRoom = ({ room, handleSetInRoom }: LobbyRoomProps) => {
+const LobbyRoom = ({ room, handleSetInRoom }: Props) => {
   const { error, handleSetError } = useError();
 
   const joinRoom = useCallback(

@@ -5,11 +5,11 @@ import Stack from "@mui/material/Stack";
 import PeopleAltIcon from "@mui/icons-material/PeopleAlt";
 import Slide from "@mui/material/Slide";
 
-type MainMenuType = {
+type Props = {
   joinLobby: () => void;
   isConnected: boolean;
 };
-const MainMenu = ({ joinLobby, isConnected }: MainMenuType) => {
+const MainMenu = ({ joinLobby, isConnected }: Props) => {
   return (
     <Box
       component={"section"}

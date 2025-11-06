@@ -8,7 +8,7 @@ import { useEffect, useState } from "react";
 import Zoom from "@mui/material/Zoom";
 import { memo } from "react";
 
-type PlayerResultProps = {
+type Props = {
   elementIndex: number;
   isPlayer1: boolean;
   playerName: string | false;
@@ -24,7 +24,7 @@ const PlayerResult = ({
   playerMoves,
   playerScore,
   roundQty,
-}: PlayerResultProps) => {
+}: Props) => {
   const previousMoves = Array.from({ length: roundQty }, (_, idx) =>
     playerMoves[idx] ? playerMoves[idx] : { move: "tbd", won: false }
   );

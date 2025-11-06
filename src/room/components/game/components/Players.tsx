@@ -3,12 +3,12 @@ import Player from "./Player";
 import type { PlayersType, UserType } from "../../../../types";
 import { memo } from "react";
 import Fade from "@mui/material/Fade";
-interface PlayersProps {
+type Props = {
   players: PlayersType;
   winner: UserType | "draw" | null;
-}
+};
 
-const Players = ({ players, winner }: PlayersProps) => {
+const Players = ({ players, winner }: Props) => {
   const player1Won =
     winner === "draw" || winner === null || players.player1 === null
       ? false

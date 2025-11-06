@@ -6,7 +6,11 @@ import type { MessageType } from "../../../types";
 import UserAvatar from "../../UserAvatar";
 import Box from "@mui/material/Box";
 
-const Message = ({ chatMessage }: { chatMessage: MessageType }) => {
+type Props = {
+  chatMessage: MessageType;
+};
+
+const Message = ({ chatMessage }: Props) => {
   return (
     <ListItem
       sx={{

@@ -8,19 +8,14 @@ import DialogActions from "@mui/material/DialogActions";
 import { gamesSocket } from "../../../../../../socketio/socket";
 import Typography from "@mui/material/Typography";
 import CloseIcon from "@mui/icons-material/Close";
-type LeaveGameProps = {
+type Props = {
   gameName: string;
   inGame: boolean;
   gameStatus: "waiting" | "playing" | "finished";
   concede: () => void;
 };
 
-const LeaveGameButton = ({
-  gameName,
-  inGame,
-  gameStatus,
-  concede,
-}: LeaveGameProps) => {
+const LeaveGameButton = ({ gameName, inGame, gameStatus, concede }: Props) => {
   const [dialogOpen, setDialogOpen] = useState(false);
 
   const leaveGame = (gameName: string) => {

@@ -9,14 +9,11 @@ import PlayArrowIcon from "@mui/icons-material/PlayArrow";
 import { useError } from "../../../../../../../hooks/useError";
 import ToastAlert from "../../../../../../../components/ToastAlert";
 
-type StartGameButtonProps = {
+type Props = {
   handleStartGame: (gameName: string) => void;
   gameName: string;
 };
-const StartGameButton = ({
-  gameName,
-  handleStartGame,
-}: StartGameButtonProps) => {
+const StartGameButton = ({ gameName, handleStartGame }: Props) => {
   const [countdownActive, setCountdownActive] = useState(false);
   const { error, handleSetError } = useError();
 

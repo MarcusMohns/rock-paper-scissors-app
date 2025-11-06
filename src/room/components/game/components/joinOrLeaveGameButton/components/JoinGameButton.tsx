@@ -6,11 +6,11 @@ import ArrowDownwardIcon from "@mui/icons-material/ArrowDownward";
 import { useError } from "../../../../../../hooks/useError";
 import ToastAlert from "../../../../../../components/ToastAlert";
 
-type props = {
+type Props = {
   gameName: string;
 };
 
-const JoinGameButton = ({ gameName }: props) => {
+const JoinGameButton = ({ gameName }: Props) => {
   const { error, handleSetError } = useError();
 
   const joinGame = useCallback(() => {

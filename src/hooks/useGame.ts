@@ -12,12 +12,12 @@ import initialGame from "../room/components/game/store";
 import { gamesSocket } from "../socketio/socket";
 import { UserContext } from "../Context";
 
-type props = {
+type Props = {
   gameName: string;
   inGame: boolean;
 };
 
-export const useGame = ({ gameName, inGame }: props) => {
+export const useGame = ({ gameName, inGame }: Props) => {
   const { user, handleSetUser } = useContext(UserContext);
   const { error, handleSetError } = useError();
   const [game, setGame] = useState({ ...initialGame(3) });

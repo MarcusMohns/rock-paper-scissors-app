@@ -6,19 +6,14 @@ import type { StatusType } from "../../../../types";
 import EmojiFlagsIcon from "@mui/icons-material/EmojiFlags";
 import RestartAltIcon from "@mui/icons-material/RestartAlt";
 
-type ActionButtonsProps = {
+type Props = {
   gameStatus: StatusType;
   gameName: string;
   inGame: boolean;
   concede: () => void;
 };
 
-const ActionButtons = ({
-  gameStatus,
-  gameName,
-  inGame,
-  concede,
-}: ActionButtonsProps) => {
+const ActionButtons = ({ gameStatus, gameName, inGame, concede }: Props) => {
   // TODO Move handle lose game into here and make it disabled if we havnt recieved "OK" from callback etc
 
   return (

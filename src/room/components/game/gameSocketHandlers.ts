@@ -10,7 +10,7 @@ export const handleResetGame = (gameName: string) => {
     }
   });
 };
-
+// TODO REMOVE HANDLERSET GAME
 // export const handleSubmitChoice = (
 //   gameName: string,
 //   selected: string | null,

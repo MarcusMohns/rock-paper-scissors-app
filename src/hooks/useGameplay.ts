@@ -11,7 +11,7 @@ import {
   gameOver,
 } from "../gameLogic";
 
-type props = {
+type Props = {
   gameName: string;
   gameState: GameStateType;
   players: PlayersType;
@@ -19,13 +19,13 @@ type props = {
   handleSetGameState: (gameState: GameStateType) => void;
 };
 
-export const useGamePlay = ({
+export const useGameplay = ({
   gameName,
   gameState,
   players,
   rounds,
   handleSetGameState,
-}: props) => {
+}: Props) => {
   const { user, handleSetUser } = useContext(UserContext);
   const { error, handleSetError } = useError();
   const [showIngameCountdown, setShowIngameCountdown] =

@@ -8,12 +8,12 @@ import ArrowCircleLeftRoundedIcon from "@mui/icons-material/ArrowCircleLeftRound
 import Fade from "@mui/material/Fade";
 import RoomInfo from "./components/RoomInfo";
 
-type RoomType = {
+type Props = {
   roomName: string;
   joinRoom: (roomName: string) => void;
 };
 
-const Room = ({ roomName, joinRoom }: RoomType) => {
+const Room = ({ roomName, joinRoom }: Props) => {
   const backToLobby = () => {
     joinRoom("lobby");
   };

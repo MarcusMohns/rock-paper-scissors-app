@@ -10,15 +10,12 @@ import Zoom from "@mui/material/Zoom";
 import RatingProgressBar from "./components/RatingProgressBar";
 import RoundResults from "./components/RoundResults";
 
-const GameFinishedAlert = ({
-  gameState,
-  userId,
-  userRating,
-}: {
+type Props = {
   gameState: GameStateType;
   userId: string;
   userRating: number;
-}) => {
+};
+const GameFinishedAlert = ({ gameState, userId, userRating }: Props) => {
   const winnerId =
     gameState.winner && gameState.winner !== "draw" ? gameState.winner.id : 0;
   const [open, setOpen] = useState(true);

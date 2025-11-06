@@ -4,7 +4,7 @@ import type { UserType } from "../../../../../../../../types";
 import Zoom from "@mui/material/Zoom";
 import { memo } from "react";
 
-type MoveProps = {
+type Props = {
   playerChoice: string;
   player: UserType;
   delay: string;
@@ -12,7 +12,7 @@ type MoveProps = {
 
 const allowedChoices = ["rock", "paper", "scissors"];
 
-const Move = ({ playerChoice, player, delay }: MoveProps) => {
+const Move = ({ playerChoice, player, delay }: Props) => {
   const safeChoice = allowedChoices.includes(playerChoice)
     ? playerChoice
     : "none";

@@ -8,11 +8,11 @@ import Gameplay from "./components/gameplay/Gameplay";
 import CombatLog from "./components/gameplay/components/CombatLog";
 import { useGame } from "../../../hooks/useGame";
 import ToastAlert from "../../../components/ToastAlert";
-type GameProps = {
+type Props = {
   gameName: string;
 };
 
-const Game = ({ gameName }: GameProps) => {
+const Game = ({ gameName }: Props) => {
   const [inGame, setInGame] = useState(false);
   const { game, user, concede, error, handleSetError, handleSetGameState } =
     useGame({

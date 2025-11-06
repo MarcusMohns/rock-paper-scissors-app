@@ -7,32 +7,31 @@ import Fade from "@mui/material/Fade";
 import Box from "@mui/material/Box";
 import Stack from "@mui/material/Stack";
 
-type PlayerProps = {
+type Props = {
   player: UserType | null;
   winner: boolean;
 };
 
-const winnerCrown = (
-  <Zoom in={true}>
-    <Box sx={{ position: "absolute", width: { xs: "120px", sm: "200px" } }}>
-      <Box
-        sx={{
-          display: "flex",
-          justifyContent: "center",
-          alignItems: "center",
-          zIndex: 1,
-          width: "100%",
-          position: "relative",
-          bottom: 26,
-        }}
-      >
-        <img src="images/crown.png" alt="crown" width="32" height="32" />
+const Player = ({ player, winner }: Props) => {
+  const winnerCrown = (
+    <Zoom in={true}>
+      <Box sx={{ position: "absolute", width: { xs: "120px", sm: "200px" } }}>
+        <Box
+          sx={{
+            display: "flex",
+            justifyContent: "center",
+            alignItems: "center",
+            zIndex: 1,
+            width: "100%",
+            position: "relative",
+            bottom: 26,
+          }}
+        >
+          <img src="images/crown.png" alt="crown" width="32" height="32" />
+        </Box>
       </Box>
-    </Box>
-  </Zoom>
-);
-
-const Player = ({ player, winner }: PlayerProps) => {
+    </Zoom>
+  );
   const playerStyles = {
     display: "flex",
     flexDirection: "row",
@@ -50,6 +49,7 @@ const Player = ({ player, winner }: PlayerProps) => {
     ...playerStyles,
     borderColor: "success.light",
   };
+
   return player ? (
     <Box className="player">
       {winner && winnerCrown}

@@ -2,7 +2,11 @@ import ChatRoom from "../../components/chatRoom/ChatRoom";
 import Box from "@mui/material/Box";
 import { useChat } from "../../hooks/useChat";
 
-const RoomChat = ({ roomName }: { roomName: string }) => {
+type Props = {
+  roomName: string;
+};
+
+const RoomChat = ({ roomName }: Props) => {
   const { chat } = useChat();
 
   return (

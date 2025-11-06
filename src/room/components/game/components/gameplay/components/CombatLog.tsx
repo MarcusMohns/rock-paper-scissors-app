@@ -9,7 +9,11 @@ import Box from "@mui/material/Box";
 import SubjectIcon from "@mui/icons-material/Subject";
 import { memo } from "react";
 
-const CombatLog = ({ log }: { log: string[] }) => {
+type Props = {
+  log: string[];
+};
+
+const CombatLog = ({ log }: Props) => {
   const [open, setOpen] = React.useState(false);
 
   const handleClickOpen = () => {

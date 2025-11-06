@@ -7,11 +7,11 @@ import { TransitionGroup } from "react-transition-group";
 import CreateRoomBtnDialog from "./CreateRoomBtnDialog";
 import useRoomList from "../../../hooks/useRoomList";
 
-type LobbyRoomListProps = {
+type Props = {
   handleSetInRoom: (room: string) => void;
 };
 
-const LobbyRoomList = ({ handleSetInRoom }: LobbyRoomListProps) => {
+const LobbyRoomList = ({ handleSetInRoom }: Props) => {
   const { roomList } = useRoomList("lobby");
   return (
     <Box

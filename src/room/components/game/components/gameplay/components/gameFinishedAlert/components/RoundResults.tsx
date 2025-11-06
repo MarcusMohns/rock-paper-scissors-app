@@ -4,12 +4,12 @@ import Zoom from "@mui/material/Zoom";
 import Stack from "@mui/material/Stack";
 import type { RoundHistoryType } from "../../../../../../../../types";
 
-type RoundResultsProps = {
+type Props = {
   history: RoundHistoryType[];
   userId: string;
 };
 
-const RoundResults = ({ history, userId }: RoundResultsProps) => {
+const RoundResults = ({ history, userId }: Props) => {
   if (history.length === 0)
     return (
       <Typography fontSize={16} fontWeight={700}>

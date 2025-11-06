@@ -8,10 +8,10 @@ import Zoom from "@mui/material/Zoom";
 import { TransitionGroup } from "react-transition-group";
 import UserAvatar from "./UserAvatar.tsx";
 
-type props = {
+type Props = {
   userList: UserType[];
 };
-const UserList = ({ userList }: props) => {
+const UserList = ({ userList }: Props) => {
   return (
     <List className="user-list">
       {userList.length === 0 && <Typography>No users</Typography>}

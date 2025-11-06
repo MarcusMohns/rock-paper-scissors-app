@@ -4,7 +4,11 @@ import Box from "@mui/material/Box";
 import LinearProgress from "@mui/material/LinearProgress";
 import Zoom from "@mui/material/Zoom";
 
-const Countdown = ({ handleEndRound }: { handleEndRound: () => void }) => {
+type Props = {
+  handleEndRound: () => void;
+};
+
+const Countdown = ({ handleEndRound }: Props) => {
   const TIMEOUT_SECONDS = 5;
 
   const [progress, setProgress] = useState(100);

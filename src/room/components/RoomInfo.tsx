@@ -4,7 +4,11 @@ import type { UserType } from "../../types";
 import { memo } from "react";
 import { useEffect, useCallback, useState } from "react";
 import { socket } from "../../socketio/socket";
-const RoomInfo = ({ roomName }: { roomName: string }) => {
+
+type Props = {
+  roomName: string;
+};
+const RoomInfo = ({ roomName }: Props) => {
   const [usersInRoom, setUsersInRoom] = useState<UserType[]>([]);
 
   const updateUserList = useCallback(() => {

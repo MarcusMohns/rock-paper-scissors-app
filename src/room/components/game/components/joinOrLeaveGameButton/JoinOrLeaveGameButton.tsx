@@ -1,19 +1,20 @@
 import JoinGameButton from "./components/JoinGameButton";
 import LeaveGameButton from "./components/LeaveGameButton";
 import { memo } from "react";
-interface props {
+
+type Props = {
   gameName: string;
   inGame: boolean;
   gameStatus: "waiting" | "playing" | "finished";
   concede: () => void;
-}
+};
 
 const JoinOrLeaveButton = ({
   gameName,
   inGame,
   gameStatus,
   concede,
-}: props) => {
+}: Props) => {
   if (!inGame) return <JoinGameButton gameName={gameName} />;
   else
     return (

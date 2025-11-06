@@ -8,7 +8,7 @@ import Button from "@mui/material/Button";
 import Typography from "@mui/material/Typography";
 import Zoom from "@mui/material/Zoom";
 
-type RockPaperScissorsToggleProps = {
+type Props = {
   display: boolean;
   handleSubmitChoice: (selected: string | null) => void;
   history: RoundHistoryType[];
@@ -18,7 +18,7 @@ const RockPaperScissorsToggle = ({
   display,
   handleSubmitChoice,
   history,
-}: RockPaperScissorsToggleProps) => {
+}: Props) => {
   const [selected, setSelected] = useState<RockPaperScissor>("none");
 
   const handleRockPaperOrScissor = (rockPaperOrScissor: RockPaperScissor) => {

@@ -6,7 +6,7 @@ import { Typography } from "@mui/material";
 import { socket, gamesSocket } from "../../../../../../../../socketio/socket";
 import Zoom from "@mui/material/Zoom";
 
-type StartGameButtonProps = {
+type Props = {
   handleStartGame: (gameName: string) => void;
   handleSetCountdownActive: (active: boolean) => void;
   gameName: string;
@@ -18,7 +18,7 @@ const StartGameCountdown = ({
   handleStartGame,
   handleSetCountdownActive,
   gameName,
-}: StartGameButtonProps) => {
+}: Props) => {
   const [progress, setProgress] = useState<number>(TOTAL_PROGRESS);
 
   const startGame = useCallback(() => {

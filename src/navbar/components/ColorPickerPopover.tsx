@@ -8,13 +8,14 @@ import colors from "../../store";
 import IconButton from "@mui/material/IconButton";
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 
+type Props = {
+  userMenuState: UserType;
+  handleSetUserMenuState: (user: UserType) => void;
+};
 const UserSettingsPopover = ({
   userMenuState,
   handleSetUserMenuState,
-}: {
-  userMenuState: UserType;
-  handleSetUserMenuState: (user: UserType) => void;
-}) => {
+}: Props) => {
   const [anchorEl, setAnchorEl] = useState<HTMLButtonElement | null>(null);
 
   const handleOpen = (event: React.MouseEvent<HTMLButtonElement>) => {

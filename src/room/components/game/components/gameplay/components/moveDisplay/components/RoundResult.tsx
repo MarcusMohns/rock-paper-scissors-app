@@ -8,11 +8,11 @@ import type {
 import { useContext } from "react";
 import { UserContext } from "../../../../../../../../Context";
 
-type MoveDisplayProps = {
+type Props = {
   round: RoundHistoryType;
   players: PlayersType;
 };
-const RoundResult = ({ round, players }: MoveDisplayProps) => {
+const RoundResult = ({ round, players }: Props) => {
   const { user } = useContext(UserContext);
   if (!players.player1 || !players.player2) return null;
 
