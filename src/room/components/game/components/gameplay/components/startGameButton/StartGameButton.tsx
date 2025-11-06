@@ -1,7 +1,7 @@
 import Button from "@mui/material/Button";
 import { useCallback, useState, useEffect } from "react";
 import type { ResponseType } from "../../../../../../../types";
-import { gamesSocket, socket } from "../../../../../../../socketio/socket";
+import { gamesSocket } from "../../../../../../../socketio/socket";
 import Box from "@mui/material/Box";
 import StartGameCountdown from "./components/StartGameCountdown";
 import Zoom from "@mui/material/Zoom";
@@ -21,31 +21,32 @@ const StartGameButton = ({ gameName, handleStartGame }: Props) => {
     setCountdownActive(active);
   }, []);
 
+  const startCountdownHandler = useCallback(() => {
+    // Called when Start Game btn is clicked OR when startCountdown emit is received
+    handleSetCountdownActive(true);
+  }, [handleSetCountdownActive]);
+
   const startGameCountdown = useCallback(
-    // Called when the start game button is clicked
     (roomName: string) => {
       gamesSocket.emit(
         "startGameCountdown",
         roomName,
         (response: ResponseType) => {
-          if (response.status !== "ok") {
+          if (response.status === "ok") {
+            startCountdownHandler();
+          } else {
             handleSetError({ status: true, message: response.status });
           }
         }
       );
     },
-    [handleSetError]
+    [handleSetError, startCountdownHandler]
   );
 
-  const startCountdownHandler = useCallback(() => {
-    // Called when socketio emits startCountdown (both players recieve this)
-    handleSetCountdownActive(true);
-  }, [handleSetCountdownActive]);
-
   useEffect(() => {
-    socket.on("startCountdown", startCountdownHandler);
+    gamesSocket.on("startCountdown", startCountdownHandler);
     return () => {
-      socket.off("startCountdown", startCountdownHandler);
+      gamesSocket.off("startCountdown", startCountdownHandler);
     };
   }, [startCountdownHandler]);
 
