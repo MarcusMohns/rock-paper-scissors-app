@@ -111,7 +111,8 @@ export const endRound = (
   handleGameOver: () => void,
   handleShowIngameCountdown: (bool: boolean) => void,
   handleSetGameState: (gameState: GameStateType) => void,
-  handleSetPlayerReady: () => void
+  handleSetPlayerReady: () => void,
+  handleSetError: (error: ErrorType) => void
 ) => {
   handleShowIngameCountdown(false);
   const round = gameState.rounds[gameState.currRound - 1];
@@ -171,8 +172,7 @@ export const endRound = (
           handleSetPlayerReady();
         }
       } else {
-        // todo error handling
-        console.log("errror ending round endRound");
+        handleSetError({ status: true, message: response.status });
       }
     }
   );
@@ -183,7 +183,8 @@ export const submitChoice = (
   gameName: string,
   selected: string | null,
   user: UserType,
-  handleSetGameState: (gameState: GameStateType) => void
+  handleSetGameState: (gameState: GameStateType) => void,
+  handleSetError: (error: ErrorType) => void
 ) => {
   const localRoundsState =
     gameState.rounds[gameState.currRound - 1].player1Choice ||
@@ -203,14 +204,14 @@ export const submitChoice = (
           rounds: response.updatedRounds,
         });
       } else {
-        console.error(response.status);
+        handleSetError({ status: true, message: response.status });
       }
     }
   );
 };
 
 export const gameResults = (rounds: RoundType[], players: PlayersType) => {
-  // Put in round number and pass through.
+  // Calculate and return object with scores and moves
   let player1Score = 0;
   let player2Score = 0;
 

@@ -1,11 +1,11 @@
 import Button from "@mui/material/Button";
-
+import { gamesSocket } from "../../../../socketio/socket";
 import Stack from "@mui/material/Stack";
-import { handleResetGame } from "../gameSocketHandlers";
-import type { StatusType } from "../../../../types";
+import type { StatusType, SetSocketDataResponse } from "../../../../types";
 import EmojiFlagsIcon from "@mui/icons-material/EmojiFlags";
 import RestartAltIcon from "@mui/icons-material/RestartAlt";
-
+import { useError } from "../../../../hooks/useError";
+import ToastAlert from "../../../../components/ToastAlert";
 type Props = {
   gameStatus: StatusType;
   gameName: string;
@@ -14,31 +14,51 @@ type Props = {
 };
 
 const ActionButtons = ({ gameStatus, gameName, inGame, concede }: Props) => {
-  // TODO Move handle lose game into here and make it disabled if we havnt recieved "OK" from callback etc
-
+  const { error, handleSetError } = useError();
+  const handleResetGame = (gameName: string) => {
+    gamesSocket.emit(
+      "resetGame",
+      gameName,
+      (response: SetSocketDataResponse) => {
+        if (response.status !== "ok") {
+          handleSetError({ status: true, message: response.status });
+        }
+      }
+    );
+  };
   return (
-    <Stack direction="row" gap={1}>
-      <Button
-        onClick={concede}
-        variant="contained"
-        color="error"
-        startIcon={<EmojiFlagsIcon />}
-        disabled={gameStatus !== "playing" || inGame === false}
-        size="small"
-      >
-        Give up
-      </Button>
-      <Button
-        onClick={() => handleResetGame(gameName)}
-        variant="contained"
-        color="warning"
-        startIcon={<RestartAltIcon />}
-        disabled={gameStatus !== "finished" || inGame === false}
-        size="small"
-      >
-        Reset
-      </Button>
-    </Stack>
+    <>
+      <Stack direction="row" gap={1}>
+        <Button
+          onClick={concede}
+          variant="contained"
+          color="error"
+          startIcon={<EmojiFlagsIcon />}
+          disabled={gameStatus !== "playing" || inGame === false}
+          size="small"
+        >
+          Give up
+        </Button>
+        <Button
+          onClick={() => handleResetGame(gameName)}
+          variant="contained"
+          color="warning"
+          startIcon={<RestartAltIcon />}
+          disabled={gameStatus !== "finished" || inGame === false}
+          size="small"
+        >
+          Reset
+        </Button>
+      </Stack>
+      {error && (
+        <ToastAlert
+          open={error.status}
+          handleClose={() => handleSetError({ status: false, message: "" })}
+          message={error.message}
+          severity="error"
+        />
+      )}
+    </>
   );
 };
 
