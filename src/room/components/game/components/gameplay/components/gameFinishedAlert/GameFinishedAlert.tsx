@@ -25,7 +25,6 @@ const GameFinishedAlert = ({ gameState, userId, userRating }: Props) => {
       : userId === winnerId
       ? userRating - 25
       : userRating + 25;
-  // Maybe make default at 1000 and anything above that is an increase on the progress i mean
   const handleClose = () => setOpen(false);
   if (!gameState.winner) return null;
   return (
@@ -33,8 +32,8 @@ const GameFinishedAlert = ({ gameState, userId, userRating }: Props) => {
       disableScrollLock={true}
       open={open}
       onClose={handleClose}
-      aria-labelledby="modal-modal-title"
-      aria-describedby="modal-modal-description"
+      aria-labelledby="Game-finished-alert"
+      aria-describedby="Game-finished-alert-description"
       slotProps={{
         backdrop: {
           timeout: 1000,

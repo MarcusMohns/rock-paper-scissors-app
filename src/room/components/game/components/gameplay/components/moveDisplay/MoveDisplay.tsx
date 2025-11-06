@@ -14,7 +14,7 @@ const MoveDisplay = ({ round, players, isPlayer1 }: Props) => {
   return (
     <Stack
       direction={isPlayer1 ? "column-reverse" : "column"}
-      // Make sure the board is always turned in such a way that our moves are at the bottom.
+      // Make sure the our move is closest to us on the board
       sx={{
         display: "flex",
         alignItems: "center",
@@ -25,7 +25,6 @@ const MoveDisplay = ({ round, players, isPlayer1 }: Props) => {
       <Move
         player={players.player1}
         playerChoice={round.player1Choice}
-        // isOpponent checks if this move is from the player or the opponent
         delay={isPlayer1 ? "0ms" : "500ms"}
       />
       {round && round.winner && <RoundResult round={round} players={players} />}

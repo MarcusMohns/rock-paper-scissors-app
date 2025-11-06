@@ -23,8 +23,6 @@ const CombatLog = ({ log }: Props) => {
   const handleClose = () => {
     setOpen(false);
   };
-  // Make combat log a dialog
-  // and display previous round results in a more appealing way
   return (
     <>
       <Button

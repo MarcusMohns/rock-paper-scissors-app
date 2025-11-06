@@ -13,6 +13,7 @@ type Props = {
 const Chat = ({ chat }: Props) => {
   const listRef = useRef<HTMLUListElement>(null);
   useEffect(() => {
+    // scroll to bottom on new message
     if (listRef.current) {
       listRef.current.scrollTop = listRef.current.scrollHeight;
     }

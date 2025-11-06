@@ -82,15 +82,11 @@ const PlayerResult = ({
       <Box
         sx={{
           display: "flex",
-          flexDirection: isPlayer1
-            ? // TODO SIMPLIFY
-              elementIndex === 1
-              ? "column-reverse"
-              : "column"
-            : elementIndex === 2
-            ? "column-reverse"
-            : "column",
-          // Puts PreviousMoves closest to the board no matter which player it is
+          // If this element is on the same side as player 1 (elementIndex 1 when isPlayer1)
+          // or on the same side as player 2 (elementIndex 2 when not isPlayer1),
+          // reverse the column so the moves sit nearest the board.
+          flexDirection:
+            elementIndex === (isPlayer1 ? 1 : 2) ? "column-reverse" : "column",
           alignItems: "center",
           justifyContent: "center",
           width: { xs: "50%" },

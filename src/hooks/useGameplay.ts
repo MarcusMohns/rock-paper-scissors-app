@@ -47,6 +47,7 @@ export const useGameplay = ({
   }, [gameState, user, handleSetUser]);
 
   const onOpponentChoice = useCallback(
+    // Called when the opponent selects rock paper or scissors
     (rounds: RoundType[]) => {
       handleSetGameState({ ...gameState, rounds: rounds });
     },
@@ -58,6 +59,7 @@ export const useGameplay = ({
   }, []);
 
   const handleSetPlayerReady = useCallback(() => {
+    // Called when this user is ready for the next round
     setPlayersReady((prevPlayersReady) =>
       isPlayer1
         ? { ...prevPlayersReady, player1: true }
@@ -66,6 +68,7 @@ export const useGameplay = ({
   }, [isPlayer1]);
 
   const onOpponentReady = useCallback(() => {
+    // Called when the opponent is ready for the next round
     setPlayersReady((prevPlayersReady) =>
       isPlayer1
         ? { ...prevPlayersReady, player2: true }
@@ -92,7 +95,8 @@ export const useGameplay = ({
       handleGameOver,
       handleShowIngameCountdown,
       handleSetGameState,
-      handleSetPlayerReady
+      handleSetPlayerReady,
+      handleSetError
     );
   }, [
     gameName,
@@ -102,14 +106,22 @@ export const useGameplay = ({
     handleShowIngameCountdown,
     handleSetGameState,
     handleSetPlayerReady,
+    handleSetError,
   ]);
 
   const handleSubmitChoice = useCallback(
     (selected: string | null) => {
       // This is called when a player makes a choice
-      submitChoice(gameState, gameName, selected, user, handleSetGameState);
+      submitChoice(
+        gameState,
+        gameName,
+        selected,
+        user,
+        handleSetGameState,
+        handleSetError
+      );
     },
-    [gameState, gameName, user, handleSetGameState]
+    [gameState, gameName, user, handleSetGameState, handleSetError]
   );
 
   useEffect(() => {

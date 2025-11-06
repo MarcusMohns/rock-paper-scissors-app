@@ -41,7 +41,6 @@ const UserSettingsPopover = ({
           }}
         />
       </Button>
-      {/* display all colors and make them selectable etc */}
       <Popover
         open={open}
         anchorEl={anchorEl}
