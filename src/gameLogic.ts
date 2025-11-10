@@ -8,6 +8,7 @@ import type {
   EndRoundStateResponseType,
   GameStateResponseType,
   ErrorType,
+  GameType,
 } from "./types";
 import { gamesSocket } from "./socketio/socket";
 export const getWinnerOfRound = (round: RoundType, players: PlayersType) => {
@@ -81,7 +82,7 @@ export const startGame = (
 export const gameOver = (
   gameState: GameStateType,
   user: UserType,
-  handleSetUser: (user: UserType) => void
+  updateGameStats: (outcome: "win" | "loss") => void
 ) => {
   if (!gameState.winner) return null;
   const gameResult =
@@ -90,17 +91,11 @@ export const gameOver = (
       : gameState.winner.id === user.id
       ? "win"
       : "loss";
-  handleSetUser({
-    ...user,
-    stats: {
-      ...user.stats,
-      rating:
-        gameResult === "win" ? user.stats.rating + 25 : user.stats.rating - 25,
-      wins: gameResult === "win" ? user.stats.wins + 1 : user.stats.wins,
-      losses: gameResult === "loss" ? user.stats.losses + 1 : user.stats.losses,
-      draws: gameResult === "draw" ? user.stats.draws + 1 : user.stats.draws,
-    },
-  });
+  if (gameResult !== "draw") {
+    updateGameStats(gameResult);
+  } else {
+    return null;
+  }
 };
 
 // End round
@@ -240,4 +235,63 @@ export const gameResults = (rounds: RoundType[], players: PlayersType) => {
     player1: { score: player1Score, moves: player1Moves },
     player2: { score: player2Score, moves: player2Moves },
   };
+};
+
+export const concede = (
+  gameName: string,
+  user: UserType,
+  game: GameType,
+  handleSetUser: (user: UserType) => void,
+  handleSetGameState: ((gameState: GameStateType) => void) | null,
+  handleSetError: ((error: ErrorType) => void) | null
+) => {
+  // Give up - update stats update the gameState and emit it to other the player
+  if (!game || !game.players.player1 || !game.players.player2) {
+    if (handleSetError)
+      // If called with an error handler
+      handleSetError({ status: true, message: "Game not found" });
+    return;
+  }
+  const winner =
+    game.players.player1.id === user.id
+      ? // Determine the winner as the one who didn't concede
+        game.players.player2
+      : game.players.player1;
+
+  const concededGameState = {
+    ...game.state,
+    status: "finished",
+    winner,
+    combatLog: [
+      ...game.state.combatLog,
+      `${user.name} gave up. ${winner.name} won!`,
+    ],
+  };
+
+  handleSetUser({
+    // Update user stats
+    ...user,
+    stats: {
+      ...user.stats,
+      losses: user.stats.losses + 1,
+      rating: user.stats.rating - 25,
+    },
+  });
+
+  gamesSocket.emit(
+    "concede",
+    gameName,
+    concededGameState,
+    (response: GameStateResponseType) => {
+      if (response.status === "ok" && response.gameState) {
+        if (handleSetGameState)
+          // If called with a game state handler
+          handleSetGameState(response.gameState);
+      } else {
+        if (handleSetError)
+          // If called with an error handler
+          handleSetError({ status: true, message: response.status });
+      }
+    }
+  );
 };

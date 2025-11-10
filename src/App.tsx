@@ -12,21 +12,14 @@ import { UserContext } from "./Context";
 import Navbar from "./navbar/Navbar.tsx";
 import Footer from "./Footer.tsx";
 import Room from "./room/Room.tsx";
-import { defaultUser } from "./store.ts";
 import type { UserType, RoomResponseType } from "./types";
+import { useUser } from "./hooks/useUser.ts";
 
 export default function App() {
   const [isConnected, setIsConnected] = useState<boolean>(socket.connected);
-  const [user, setUser] = useState<UserType>({ ...defaultUser });
   const [inRoom, setInRoom] = useState<string>("lobby");
   const [inMenu, setInMenu] = useState(true);
-
-  const handleSetUser = useCallback((user: UserType) => {
-    socket.emit("setUser", user, (response: UserType) => {
-      localStorage.setItem("user", JSON.stringify(response));
-      setUser(response);
-    });
-  }, []);
+  const { user, handleSetUser, updateGameStats } = useUser();
 
   const joinRoom = useCallback((roomName: string) => {
     socket.emit("joinRoom", roomName, (response: RoomResponseType) => {
@@ -52,7 +45,7 @@ export default function App() {
     const onConnect = () => {
       setIsConnected(true);
       socket.emit("connected", user, (response: UserType) => {
-        setUser(response);
+        handleSetUser(response);
       });
     };
 
@@ -67,7 +60,7 @@ export default function App() {
       socket.off("connect", onConnect);
       socket.off("disconnect", onDisconnect);
     };
-  }, [user]);
+  }, [user, handleSetUser]);
 
   useEffect(() => {
     // Sometimes socketIO doesn't emit the connect event to client (page reload, history navigation)
@@ -76,17 +69,18 @@ export default function App() {
       // if it is, none of the onConnect operations have been called so do it here
       setIsConnected(true);
       socket.emit("connected", user, (response: UserType) => {
-        setUser(response);
+        handleSetUser(response);
       });
     }
-  }, [isConnected, user]);
+  }, [isConnected, user, handleSetUser]);
 
   const contextValue = useMemo(
     () => ({
       user,
       handleSetUser,
+      updateGameStats,
     }),
-    [user, handleSetUser]
+    [user, handleSetUser, updateGameStats]
   );
 
   return (
