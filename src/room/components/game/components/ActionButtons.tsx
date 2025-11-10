@@ -10,10 +10,15 @@ type Props = {
   gameStatus: StatusType;
   gameName: string;
   inGame: boolean;
-  concede: () => void;
+  handleConcede: () => void;
 };
 
-const ActionButtons = ({ gameStatus, gameName, inGame, concede }: Props) => {
+const ActionButtons = ({
+  gameStatus,
+  gameName,
+  inGame,
+  handleConcede,
+}: Props) => {
   const { error, handleSetError } = useError();
   const handleResetGame = (gameName: string) => {
     gamesSocket.emit(
@@ -30,7 +35,7 @@ const ActionButtons = ({ gameStatus, gameName, inGame, concede }: Props) => {
     <>
       <Stack direction="row" gap={1}>
         <Button
-          onClick={concede}
+          onClick={handleConcede}
           variant="contained"
           color="error"
           startIcon={<EmojiFlagsIcon />}

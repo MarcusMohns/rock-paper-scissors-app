@@ -14,11 +14,17 @@ type Props = {
 
 const Game = ({ gameName }: Props) => {
   const [inGame, setInGame] = useState(false);
-  const { game, user, concede, error, handleSetError, handleSetGameState } =
-    useGame({
-      gameName,
-      inGame,
-    });
+  const {
+    game,
+    user,
+    handleConcede,
+    error,
+    handleSetError,
+    handleSetGameState,
+  } = useGame({
+    gameName,
+    inGame,
+  });
 
   useEffect(() => {
     // Runs every time game or user changes
@@ -68,14 +74,14 @@ const Game = ({ gameName }: Props) => {
           gameName={gameName}
           inGame={inGame}
           gameStatus={game.state.status}
-          concede={concede}
+          handleConcede={handleConcede}
         />
         <CombatLog log={game.state.combatLog} />
         <JoinOrLeaveButton
           gameName={gameName}
           inGame={inGame}
           gameStatus={game.state.status}
-          concede={concede}
+          handleConcede={handleConcede}
         />
       </Stack>
       <Box

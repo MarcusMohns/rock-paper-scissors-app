@@ -4,21 +4,22 @@ import type {
   GameStateType,
   PlayersResponseType,
   GameType,
-  GameStateResponseType,
   SetSocketDataResponse,
 } from "../types";
 import { socket } from "../socketio/socket";
 import initialGame from "../room/components/game/store";
 import { gamesSocket } from "../socketio/socket";
 import { UserContext } from "../Context";
+import { concede } from "../gameLogic";
 
 type Props = {
   gameName: string;
   inGame: boolean;
 };
+// Todo clean up move to store
 
 export const useGame = ({ gameName, inGame }: Props) => {
-  const { user, handleSetUser } = useContext(UserContext);
+  const { user, handleSetUser, updateGameStats } = useContext(UserContext);
   const { error, handleSetError } = useError();
   const [game, setGame] = useState({ ...initialGame(3) });
 
@@ -88,49 +89,14 @@ export const useGame = ({ gameName, inGame }: Props) => {
     [inGame]
   );
 
-  const concede = useCallback(() => {
-    // Give up - update stats update the gameState and emit it to other the player
-    if (!game || !game.players.player1 || !game.players.player2) {
-      handleSetError({ status: true, message: "Game not found" });
-      return;
-    }
-    const winner =
-      game.players.player1.id === user.id
-        ? // Determine the winner as the one who didn't concede
-          game.players.player2
-        : game.players.player1;
-
-    const concededGameState = {
-      ...game.state,
-      status: "finished",
-      winner,
-      combatLog: [
-        ...game.state.combatLog,
-        `${user.name} gave up. ${winner.name} won!`,
-      ],
-    };
-
-    handleSetUser({
-      // Update user stats
-      ...user,
-      stats: {
-        ...user.stats,
-        losses: user.stats.losses + 1,
-        rating: user.stats.rating - 25,
-      },
-    });
-
-    gamesSocket.emit(
-      "concede",
+  const handleConcede = useCallback(() => {
+    concede(
       gameName,
-      concededGameState,
-      (response: GameStateResponseType) => {
-        if (response.status === "ok" && response.gameState) {
-          handleSetGameState(response.gameState);
-        } else {
-          handleSetError({ status: true, message: response.status });
-        }
-      }
+      user,
+      game,
+      handleSetUser,
+      handleSetGameState,
+      handleSetError
     );
   }, [gameName, game, user, handleSetUser, handleSetGameState, handleSetError]);
 
@@ -138,14 +104,9 @@ export const useGame = ({ gameName, inGame }: Props) => {
     (gameState: GameStateType) => {
       // Update user stats when opponent gives up
       handleSetGameState(gameState);
-      const stats = {
-        ...user.stats,
-        wins: user.stats.wins + 1,
-        rating: user.stats.rating + 25,
-      };
-      handleSetUser({ ...user, stats });
+      updateGameStats("win");
     },
-    [user, handleSetUser, handleSetGameState]
+    [updateGameStats, handleSetGameState]
   );
 
   useEffect(() => {
@@ -182,7 +143,7 @@ export const useGame = ({ gameName, inGame }: Props) => {
     user,
     error,
     handleSetError,
-    concede,
+    handleConcede,
     handleSetGameState,
   };
 };

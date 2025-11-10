@@ -12,10 +12,15 @@ type Props = {
   gameName: string;
   inGame: boolean;
   gameStatus: "waiting" | "playing" | "finished";
-  concede: () => void;
+  handleConcede: () => void;
 };
 
-const LeaveGameButton = ({ gameName, inGame, gameStatus, concede }: Props) => {
+const LeaveGameButton = ({
+  gameName,
+  inGame,
+  gameStatus,
+  handleConcede,
+}: Props) => {
   const [dialogOpen, setDialogOpen] = useState(false);
 
   const leaveGame = (gameName: string) => {
@@ -24,7 +29,7 @@ const LeaveGameButton = ({ gameName, inGame, gameStatus, concede }: Props) => {
 
   const leaveAndLoseGame = (gameName: string) => {
     gamesSocket.emit("leaveAllGames", gameName);
-    concede();
+    handleConcede();
   };
 
   const handleClickOpenDialog = () => {

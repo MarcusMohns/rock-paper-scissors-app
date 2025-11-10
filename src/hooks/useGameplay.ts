@@ -26,7 +26,7 @@ export const useGameplay = ({
   rounds,
   handleSetGameState,
 }: Props) => {
-  const { user, handleSetUser } = useContext(UserContext);
+  const { user, updateGameStats } = useContext(UserContext);
   const { error, handleSetError } = useError();
   const [showIngameCountdown, setShowIngameCountdown] =
     useState<boolean>(false);
@@ -43,8 +43,8 @@ export const useGameplay = ({
   const { player1, player2 } = gameResults(rounds, players);
 
   const handleGameOver = useCallback(() => {
-    gameOver(gameState, user, handleSetUser);
-  }, [gameState, user, handleSetUser]);
+    gameOver(gameState, user, updateGameStats);
+  }, [gameState, user, updateGameStats]);
 
   const onOpponentChoice = useCallback(
     // Called when the opponent selects rock paper or scissors

@@ -6,14 +6,14 @@ type Props = {
   gameName: string;
   inGame: boolean;
   gameStatus: "waiting" | "playing" | "finished";
-  concede: () => void;
+  handleConcede: () => void;
 };
 
 const JoinOrLeaveButton = ({
   gameName,
   inGame,
   gameStatus,
-  concede,
+  handleConcede,
 }: Props) => {
   if (!inGame) return <JoinGameButton gameName={gameName} />;
   else
@@ -22,7 +22,7 @@ const JoinOrLeaveButton = ({
         gameName={gameName}
         inGame={inGame}
         gameStatus={gameStatus}
-        concede={concede}
+        handleConcede={handleConcede}
       />
     );
 };
