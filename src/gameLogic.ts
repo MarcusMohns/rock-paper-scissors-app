@@ -98,6 +98,18 @@ export const gameOver = (
   }
 };
 
+export const winGame = (
+  gameState: GameStateType,
+  handleSetGameState: (gameState: GameStateType) => void,
+  user: UserType
+) => {
+  const updatedGameState = { ...gameState };
+  updatedGameState.winner = user;
+  updatedGameState.status = "finished";
+  updatedGameState.combatLog.push(`${user.name} won the game!`);
+  handleSetGameState(updatedGameState);
+};
+
 // End round
 export const endRound = (
   gameName: string,
@@ -241,8 +253,8 @@ export const concede = (
   gameName: string,
   user: UserType,
   game: GameType,
-  handleSetUser: (user: UserType) => void,
-  handleSetGameState: ((gameState: GameStateType) => void) | null,
+  updateGameStats: (outcome: "win" | "loss") => void,
+  handleSetGameState: (gameState: GameStateType) => void,
   handleSetError: ((error: ErrorType) => void) | null
 ) => {
   // Give up - update stats update the gameState and emit it to other the player
@@ -268,15 +280,7 @@ export const concede = (
     ],
   };
 
-  handleSetUser({
-    // Update user stats
-    ...user,
-    stats: {
-      ...user.stats,
-      losses: user.stats.losses + 1,
-      rating: user.stats.rating - 25,
-    },
-  });
+  updateGameStats("loss");
 
   gamesSocket.emit(
     "concede",

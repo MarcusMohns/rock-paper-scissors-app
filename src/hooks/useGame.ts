@@ -10,7 +10,7 @@ import { socket } from "../socketio/socket";
 import initialGame from "../room/components/game/store";
 import { gamesSocket } from "../socketio/socket";
 import { UserContext } from "../Context";
-import { concede } from "../gameLogic";
+import { concede, winGame } from "../gameLogic";
 
 type Props = {
   gameName: string;
@@ -19,7 +19,7 @@ type Props = {
 // Todo clean up move to store
 
 export const useGame = ({ gameName, inGame }: Props) => {
-  const { user, handleSetUser, updateGameStats } = useContext(UserContext);
+  const { user, updateGameStats } = useContext(UserContext);
   const { error, handleSetError } = useError();
   const [game, setGame] = useState({ ...initialGame(3) });
 
@@ -34,7 +34,7 @@ export const useGame = ({ gameName, inGame }: Props) => {
     }));
   }, []);
 
-  const updatePlayers = useCallback(() => {
+  const updatePlayers = useCallback(async () => {
     gamesSocket.emit(
       "fetchPlayers",
       gameName,
@@ -44,8 +44,10 @@ export const useGame = ({ gameName, inGame }: Props) => {
             ...prevGame,
             players: response.players,
           }));
+          return response.players;
         } else {
           handleSetError({ status: true, message: response.status });
+          return null;
         }
       }
     );
@@ -72,33 +74,53 @@ export const useGame = ({ gameName, inGame }: Props) => {
     handleResetGame(gameName);
   }, [gameName, handleResetGame]);
 
-  const handleGameLeft = useCallback(() => {
-    // Only update players on leave so we can still see results post game.
-    updatePlayers();
-  }, [updatePlayers]);
-
-  const handleRoundEndForSpectators = useCallback(
-    (gameState: GameStateType) => {
-      // Spectators aren't in socketIOs game 'room' so they will be served the latest game state manually on roundEnd.
-      if (inGame) return;
-      setGame((prevGame) => ({
-        ...prevGame,
-        state: gameState,
-      }));
-    },
-    [inGame]
-  );
-
   const handleConcede = useCallback(() => {
     concede(
       gameName,
       user,
       game,
-      handleSetUser,
+      updateGameStats,
       handleSetGameState,
       handleSetError
     );
-  }, [gameName, game, user, handleSetUser, handleSetGameState, handleSetError]);
+  }, [
+    gameName,
+    game,
+    user,
+    updateGameStats,
+    handleSetGameState,
+    handleSetError,
+  ]);
+
+  const handleWinGame = useCallback(() => {
+    winGame(game.state, handleSetGameState, user);
+  }, [game.state, handleSetGameState, user]);
+
+  const handleGameLeft = useCallback(() => {
+    // Update players component when a player leaves
+    updatePlayers();
+    if (game.state.status === "playing") {
+      // If we're in a game and a player leaves we win (1 player left)
+      handleWinGame();
+    }
+  }, [updatePlayers, game.state.status, handleWinGame]);
+
+  const handleRoundEndForSpectators = useCallback(
+    (gameState: GameStateType) => {
+      // Spectators aren't in socketIOs game 'room' so they will be served the latest game state manually on roundEnd.
+      if (inGame) {
+        // Player
+        return;
+      } else {
+        // Spectator
+        setGame((prevGame) => ({
+          ...prevGame,
+          state: gameState,
+        }));
+      }
+    },
+    [inGame]
+  );
 
   const onOpponentConcede = useCallback(
     (gameState: GameStateType) => {
@@ -109,6 +131,13 @@ export const useGame = ({ gameName, inGame }: Props) => {
     [updateGameStats, handleSetGameState]
   );
 
+  const onDisconnect = useCallback(() => {
+    if (inGame) {
+      // If we're in a game when we disconnect we lose.
+      updateGameStats("loss");
+    }
+  }, [inGame, updateGameStats]);
+
   useEffect(() => {
     // Connect to the game socket & fetch players when the component mounts
     gamesSocket.emit("connected", user);
@@ -117,6 +146,7 @@ export const useGame = ({ gameName, inGame }: Props) => {
 
   useEffect(() => {
     // Updates state whenever a user joins/leaves
+    socket.on("disconnect", onDisconnect);
     socket.on("gameJoined", handleGameJoined);
     socket.on("gameLeft", handleGameLeft);
     socket.on("gameReset", handleSetGame);
@@ -124,6 +154,7 @@ export const useGame = ({ gameName, inGame }: Props) => {
     socket.on("roundEndedForSpectators", handleRoundEndForSpectators);
 
     return () => {
+      socket.off("disconnect", onDisconnect);
       socket.off("gameJoined", handleGameJoined);
       socket.off("gameLeft", handleGameLeft);
       socket.off("gameReset", handleSetGame);
@@ -136,6 +167,7 @@ export const useGame = ({ gameName, inGame }: Props) => {
     handleSetGame,
     handleRoundEndForSpectators,
     onOpponentConcede,
+    onDisconnect,
   ]);
 
   return {
