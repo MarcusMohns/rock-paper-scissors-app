@@ -1,7 +1,7 @@
 import Box from "@mui/material/Box";
 import Stack from "@mui/material/Stack";
 import Players from "./components/Players";
-import { useEffect, useState, memo } from "react";
+import { useEffect, memo } from "react";
 import JoinOrLeaveButton from "./components/joinOrLeaveGameButton/JoinOrLeaveGameButton";
 import ActionButtons from "./components/ActionButtons";
 import Gameplay from "./components/gameplay/Gameplay";
@@ -10,10 +10,11 @@ import { useGame } from "../../../hooks/useGame";
 import ToastAlert from "../../../components/ToastAlert";
 type Props = {
   gameName: string;
+  inGame: boolean;
+  handleSetInGame: (inGame: boolean) => void;
 };
 
-const Game = ({ gameName }: Props) => {
-  const [inGame, setInGame] = useState(false);
+const Game = ({ gameName, inGame, handleSetInGame }: Props) => {
   const {
     game,
     user,
@@ -29,7 +30,7 @@ const Game = ({ gameName }: Props) => {
   useEffect(() => {
     // Runs every time game or user changes
     // Check if user is in game
-    setInGame(
+    handleSetInGame(
       (game.players.player1
         ? game.players.player1 && game.players.player1.id === user.id
         : false) ||
@@ -37,7 +38,7 @@ const Game = ({ gameName }: Props) => {
           ? game.players.player2 && game.players.player2.id === user.id
           : false)
     );
-  }, [game, user]);
+  }, [game, user, handleSetInGame]);
 
   return (
     <Box

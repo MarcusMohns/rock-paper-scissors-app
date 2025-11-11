@@ -7,6 +7,7 @@ import Game from "./components/game/Game";
 import ArrowCircleLeftRoundedIcon from "@mui/icons-material/ArrowCircleLeftRounded";
 import Fade from "@mui/material/Fade";
 import RoomInfo from "./components/RoomInfo";
+import { useCallback, useState } from "react";
 
 type Props = {
   roomName: string;
@@ -14,6 +15,11 @@ type Props = {
 };
 
 const Room = ({ roomName, joinRoom }: Props) => {
+  const [inGame, setInGame] = useState(false);
+  const handleSetInGame = useCallback((inGame: boolean) => {
+    setInGame(inGame);
+  }, []);
+
   const backToLobby = () => {
     joinRoom("lobby");
   };
@@ -37,6 +43,7 @@ const Room = ({ roomName, joinRoom }: Props) => {
           onClick={backToLobby}
           color="secondary"
           variant="contained"
+          disabled={inGame}
           size="large"
           sx={{
             width: "max-content",
@@ -67,7 +74,11 @@ const Room = ({ roomName, joinRoom }: Props) => {
               mt: 2,
             }}
           >
-            <Game gameName={roomName} />
+            <Game
+              gameName={roomName}
+              inGame={inGame}
+              handleSetInGame={handleSetInGame}
+            />
             <Stack
               className="room-chat"
               direction="column"
