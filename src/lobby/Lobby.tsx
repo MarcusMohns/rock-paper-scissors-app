@@ -7,10 +7,9 @@ import Fade from "@mui/material/Fade";
 
 type Props = {
   handleSetInRoom: (roomName: string) => void;
-  handleOpenMenu: () => void;
 };
 
-const Lobby = ({ handleSetInRoom, handleOpenMenu }: Props) => {
+const Lobby = ({ handleSetInRoom }: Props) => {
   return (
     <Fade in timeout={600}>
       <Box
@@ -26,7 +25,7 @@ const Lobby = ({ handleSetInRoom, handleOpenMenu }: Props) => {
         component="section"
       >
         <Button
-          onClick={handleOpenMenu}
+          onClick={() => handleSetInRoom("mainMenu")}
           color="secondary"
           variant="contained"
           size="large"

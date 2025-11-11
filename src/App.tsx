@@ -17,8 +17,7 @@ import { useUser } from "./hooks/useUser.ts";
 
 export default function App() {
   const [isConnected, setIsConnected] = useState<boolean>(socket.connected);
-  const [inRoom, setInRoom] = useState<string>("lobby");
-  const [inMenu, setInMenu] = useState(true);
+  const [inRoom, setInRoom] = useState<string>("mainMenu");
   const { user, handleSetUser, updateGameStats } = useUser();
 
   const joinRoom = useCallback((roomName: string) => {
@@ -30,15 +29,10 @@ export default function App() {
 
   const joinLobby = useCallback(async () => {
     joinRoom("lobby");
-    setInMenu(false);
   }, [joinRoom]);
 
   const handleSetInRoom = useCallback((roomName: string) => {
     setInRoom(roomName);
-  }, []);
-
-  const handleOpenMenu = useCallback(() => {
-    setInMenu(true);
   }, []);
 
   useEffect(() => {
@@ -110,13 +104,10 @@ export default function App() {
           }}
         >
           <Navbar />
-          {inMenu ? (
+          {inRoom === "mainMenu" ? (
             <MainMenu joinLobby={joinLobby} isConnected={isConnected} />
           ) : inRoom === "lobby" ? (
-            <Lobby
-              handleSetInRoom={handleSetInRoom}
-              handleOpenMenu={handleOpenMenu}
-            />
+            <Lobby handleSetInRoom={handleSetInRoom} />
           ) : (
             <Room roomName={inRoom} joinRoom={joinRoom} />
           )}
