@@ -110,6 +110,17 @@ export const winGame = (
   handleSetGameState(updatedGameState);
 };
 
+export const loseGame = (
+  gameState: GameStateType,
+  handleSetGameState: (gameState: GameStateType) => void,
+  user: UserType
+) => {
+  const updatedGameState = { ...gameState };
+  updatedGameState.winner = user;
+  updatedGameState.status = "finished";
+  handleSetGameState(updatedGameState);
+};
+
 // End round
 export const endRound = (
   gameName: string,
