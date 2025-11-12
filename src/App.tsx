@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback, useMemo } from "react";
+import { useState, useCallback, useMemo } from "react";
 import "./App.css";
 import CssBaseline from "@mui/material/CssBaseline";
 import Box from "@mui/material/Box";
@@ -12,13 +12,12 @@ import { UserContext } from "./Context";
 import Navbar from "./navbar/Navbar.tsx";
 import Footer from "./Footer.tsx";
 import Room from "./room/Room.tsx";
-import type { UserType, RoomResponseType } from "./types";
+import type { RoomResponseType } from "./types";
 import { useUser } from "./hooks/useUser.ts";
 
 export default function App() {
-  const [isConnected, setIsConnected] = useState<boolean>(socket.connected);
   const [inRoom, setInRoom] = useState<string>("mainMenu");
-  const { user, handleSetUser, updateGameStats } = useUser();
+  const { user, handleSetUser, isConnected, updateGameStats } = useUser();
 
   const joinRoom = useCallback((roomName: string) => {
     socket.emit("joinRoom", roomName, (response: RoomResponseType) => {
@@ -34,39 +33,6 @@ export default function App() {
   const handleSetInRoom = useCallback((roomName: string) => {
     setInRoom(roomName);
   }, []);
-
-  useEffect(() => {
-    const onConnect = () => {
-      setIsConnected(true);
-      socket.emit("connected", user, (response: UserType) => {
-        handleSetUser(response);
-      });
-    };
-
-    const onDisconnect = () => {
-      setIsConnected(false);
-    };
-
-    socket.on("connect", onConnect);
-    socket.on("disconnect", onDisconnect);
-
-    return () => {
-      socket.off("connect", onConnect);
-      socket.off("disconnect", onDisconnect);
-    };
-  }, [user, handleSetUser]);
-
-  useEffect(() => {
-    // Sometimes socketIO doesn't emit the connect event to client (page reload, history navigation)
-    if (socket.connected && !isConnected) {
-      // Check if socket is ACTUALLY connected and if isConnected is false,
-      // if it is, none of the onConnect operations have been called so do it here
-      setIsConnected(true);
-      socket.emit("connected", user, (response: UserType) => {
-        handleSetUser(response);
-      });
-    }
-  }, [isConnected, user, handleSetUser]);
 
   const contextValue = useMemo(
     () => ({

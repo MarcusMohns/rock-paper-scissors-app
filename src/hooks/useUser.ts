@@ -1,10 +1,11 @@
-import { useState, useCallback } from "react";
+import { useState, useCallback, useEffect } from "react";
 import { socket } from "../socketio/socket";
 import type { UserType } from "../types";
 import { defaultUser } from "../store";
 
 export const useUser = () => {
   const [user, setUser] = useState<UserType>({ ...defaultUser });
+  const [isConnected, setIsConnected] = useState<boolean>(socket.connected);
 
   const handleSetUser = useCallback((user: UserType) => {
     socket.emit("setUser", user, (response: UserType) => {
@@ -12,6 +13,39 @@ export const useUser = () => {
       setUser(response);
     });
   }, []);
+
+  useEffect(() => {
+    const onConnect = () => {
+      setIsConnected(true);
+      socket.emit("connected", user, (response: UserType) => {
+        handleSetUser(response);
+      });
+    };
+
+    const onDisconnect = () => {
+      setIsConnected(false);
+    };
+
+    socket.on("connect", onConnect);
+    socket.on("disconnect", onDisconnect);
+
+    return () => {
+      socket.off("connect", onConnect);
+      socket.off("disconnect", onDisconnect);
+    };
+  }, [user, handleSetUser]);
+
+  useEffect(() => {
+    // Sometimes socketIO doesn't emit the connect event to client (page reload, history navigation)
+    if (socket.connected && !isConnected) {
+      // Check if socket is ACTUALLY connected and if isConnected is false,
+      // if it is, none of the onConnect operations have been called so do it here
+      setIsConnected(true);
+      socket.emit("connected", user, (response: UserType) => {
+        handleSetUser(response);
+      });
+    }
+  }, [isConnected, user, handleSetUser]);
 
   const updateGameStats = useCallback(
     (outcome: "win" | "loss") => {
@@ -29,5 +63,5 @@ export const useUser = () => {
     [user, handleSetUser]
   );
 
-  return { user, handleSetUser, updateGameStats };
+  return { user, handleSetUser, updateGameStats, isConnected };
 };
