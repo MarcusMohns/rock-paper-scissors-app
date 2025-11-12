@@ -8,6 +8,7 @@ import Gameplay from "./components/gameplay/Gameplay";
 import CombatLog from "./components/gameplay/components/CombatLog";
 import { useGame } from "../../../hooks/useGame";
 import ToastAlert from "../../../components/ToastAlert";
+import ErrorBar from "./components/ErrorBar";
 type Props = {
   gameName: string;
   inGame: boolean;
@@ -22,13 +23,13 @@ const Game = ({ gameName, inGame, handleSetInGame }: Props) => {
     error,
     handleSetError,
     handleSetGameState,
+    isConnected,
   } = useGame({
     gameName,
     inGame,
   });
 
   useEffect(() => {
-    // Runs every time game or user changes
     // Check if user is in game
     handleSetInGame(
       (game.players.player1
@@ -85,6 +86,7 @@ const Game = ({ gameName, inGame, handleSetInGame }: Props) => {
           handleConcede={handleConcede}
         />
       </Stack>
+      {isConnected ? null : <ErrorBar />}
       <Box
         className="players-and-board"
         sx={{
