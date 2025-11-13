@@ -1,4 +1,4 @@
-import ChatRoom from "../../components/chatRoom/ChatRoom";
+import ChatRoom from "../../components/chat-room/ChatRoom";
 import Box from "@mui/material/Box";
 import { useChat } from "../../hooks/useChat";
 

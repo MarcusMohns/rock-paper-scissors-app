@@ -1,15 +1,15 @@
-import type { RoundType, GameStateType, PlayersType } from "../types";
+import type { RoundType, GameStateType, PlayersType } from "../../types";
 import { useCallback, useEffect, useState, useContext } from "react";
-import { UserContext } from "../Context";
-import { gamesSocket } from "../socketio/socket";
-import { useError } from "./useError";
+import { UserContext } from "../../Context";
+import { gamesSocket } from "../../socketio/socket";
+import { useError } from "../useError";
 import {
   endRound,
   submitChoice,
   gameResults,
   startGame,
   gameOver,
-} from "../gameLogic";
+} from "./store";
 
 type Props = {
   gameName: string;

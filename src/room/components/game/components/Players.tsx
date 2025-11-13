@@ -9,14 +9,11 @@ type Props = {
 };
 
 const Players = ({ players, winner }: Props) => {
-  const player1Won =
-    winner === "draw" || winner === null || players.player1 === null
-      ? false
-      : players.player1.id === winner.id;
-  const player2Won =
-    winner === "draw" || winner === null || players.player2 === null
-      ? false
-      : players.player2.id === winner.id;
+  const isUser = (w: UserType | "draw" | null): w is UserType =>
+    w !== null && w !== "draw";
+
+  const player1Won = isUser(winner) && players.player1?.id === winner.id;
+  const player2Won = isUser(winner) && players.player2?.id === winner.id;
   return (
     <Fade in={true} timeout={800}>
       <Stack

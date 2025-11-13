@@ -2,11 +2,11 @@ import Box from "@mui/material/Box";
 import Stack from "@mui/material/Stack";
 import Players from "./components/Players";
 import { useEffect, memo } from "react";
-import JoinOrLeaveButton from "./components/joinOrLeaveGameButton/JoinOrLeaveGameButton";
+import JoinOrLeaveButton from "./components/join-or-leave-button/JoinOrLeaveButton";
 import ActionButtons from "./components/ActionButtons";
 import Gameplay from "./components/gameplay/Gameplay";
 import CombatLog from "./components/gameplay/components/CombatLog";
-import { useGame } from "../../../hooks/useGame";
+import { useGame } from "../../../hooks/use-game/useGame";
 import ToastAlert from "../../../components/ToastAlert";
 import ErrorBar from "./components/ErrorBar";
 type Props = {
@@ -30,16 +30,10 @@ const Game = ({ gameName, inGame, handleSetInGame }: Props) => {
   });
 
   useEffect(() => {
-    // Check if user is in game
-    handleSetInGame(
-      (game.players.player1
-        ? game.players.player1 && game.players.player1.id === user.id
-        : false) ||
-        (game.players.player2
-          ? game.players.player2 && game.players.player2.id === user.id
-          : false)
-    );
-  }, [game, user, handleSetInGame]);
+    const { player1, player2 } = game.players;
+    const isInGame = player1?.id === user.id || player2?.id === user.id;
+    handleSetInGame(isInGame);
+  }, [game.players, user.id, handleSetInGame]);
 
   return (
     <Box

@@ -1,7 +1,7 @@
 import { useState, useCallback, useEffect } from "react";
-import { socket } from "../socketio/socket";
-import type { UserType } from "../types";
-import { defaultUser } from "../store";
+import { socket } from "../../socketio/socket";
+import type { UserType } from "../../types";
+import { defaultUser } from "../../store";
 
 export const useUser = () => {
   const [user, setUser] = useState<UserType>({ ...defaultUser });
@@ -54,9 +54,13 @@ export const useUser = () => {
         wins: outcome === "win" ? user.stats.wins + 1 : user.stats.wins,
         losses: outcome === "loss" ? user.stats.losses + 1 : user.stats.losses,
         rating:
-          outcome === "win" ? user.stats.rating + 25 : user.stats.rating - 25,
+          outcome === "win"
+            ? user.stats.rating + 25
+            : user.stats.rating > 0
+            ? // If rating is already 0, don't decrease it
+              user.stats.rating - 25
+            : user.stats.rating,
       };
-      console.log(stats);
       handleSetUser({ ...user, stats });
       localStorage.setItem("user", JSON.stringify({ ...user, stats }));
     },

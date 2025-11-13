@@ -6,9 +6,9 @@ import type {
   PlayersType,
   RoundHistoryType,
 } from "../../../../../types";
-import PlayerResult from "./components/playerResult/PlayerResult";
+import PlayerResult from "./components/player-result/PlayerResult";
 import Fade from "@mui/material/Fade";
-import { useGameplay } from "../../../../../hooks/useGameplay";
+import { useGameplay } from "../../../../../hooks/use-gameplay/useGameplay";
 import ToastAlert from "../../../../../components/ToastAlert";
 import SpectatorView from "./components/SpectatorView";
 import PlayerView from "./components/PlayerView";

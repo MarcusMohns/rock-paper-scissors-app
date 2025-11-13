@@ -1,4 +1,4 @@
-import ChatRoom from "../../../components/chatRoom/ChatRoom.tsx";
+import ChatRoom from "../../../components/chat-room/ChatRoom.tsx";
 import Box from "@mui/material/Box";
 import Typography from "@mui/material/Typography";
 import Stack from "@mui/material/Stack";

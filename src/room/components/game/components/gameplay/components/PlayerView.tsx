@@ -1,6 +1,6 @@
-import GameFinishedAlert from "./gameFinishedAlert/GameFinishedAlert";
-import StartGameButton from "./startGameButton/StartGameButton";
-import MoveDisplay from "./moveDisplay/MoveDisplay";
+import GameFinishedAlert from "./game-finished-alert/GameFinishedAlert";
+import StartGameButton from "./start-game-button/StartGameButton";
+import MoveDisplay from "./move-display/MoveDisplay";
 import Countdown from "./Countdown";
 import type {
   GameStateType,

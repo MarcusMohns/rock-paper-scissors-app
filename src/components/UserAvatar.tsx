@@ -2,7 +2,7 @@ import Avatar from "@mui/material/Avatar";
 import type { UserType } from "../types";
 import { Typography } from "@mui/material";
 const UserAvatar = ({ user, size = 40 }: { user: UserType; size: number }) => {
-  const username = user.name[0] ? user.name[0] : "???";
+  const userInitial = user.name[0] ? user.name[0] : "?";
   return (
     <Avatar
       sx={{
@@ -11,10 +11,10 @@ const UserAvatar = ({ user, size = 40 }: { user: UserType; size: number }) => {
         height: size,
       }}
       alt={user.name}
-      aria-label={`${username} avatar`}
+      aria-label={`${user.name} avatar`}
       className="avatar"
     >
-      <Typography variant="subtitle2">{username}</Typography>
+      <Typography variant="subtitle2">{userInitial}</Typography>
     </Avatar>
   );
 };

@@ -1,22 +1,20 @@
 import { useCallback, useState, useEffect, useContext } from "react";
-import { useError } from "./useError";
+import { useError } from "../useError";
 import type {
   GameStateType,
   PlayersResponseType,
   GameType,
   UserType,
   SetSocketDataResponse,
-} from "../types";
-import { socket, gamesSocket } from "../socketio/socket";
-import initialGame from "../room/components/game/store";
-import { UserContext } from "../Context";
-import { concede, winGame, loseGame } from "../gameLogic";
+} from "../../types";
+import { socket, gamesSocket } from "../../socketio/socket";
+import { UserContext } from "../../Context";
+import { concede, winGame, loseGame, initialGame } from "./store";
 
 type Props = {
   gameName: string;
   inGame: boolean;
 };
-// Todo clean up move to store
 
 export const useGame = ({ gameName, inGame }: Props) => {
   const { user, updateGameStats } = useContext(UserContext);
@@ -90,14 +88,15 @@ export const useGame = ({ gameName, inGame }: Props) => {
   ]);
 
   const handleWinGame = useCallback(() => {
-    console.log("WIN GAME");
     winGame(game.state, handleSetGameState, user);
   }, [game.state, handleSetGameState, user]);
 
   const handleLoseGame = useCallback(
     (user: UserType | null) => {
-      if (!user) return;
-      // Error handling?
+      if (!user) {
+        console.error("handleLoseGame: user is null");
+        return;
+      }
       loseGame(game.state, handleSetGameState, user);
     },
     [game.state, handleSetGameState]
