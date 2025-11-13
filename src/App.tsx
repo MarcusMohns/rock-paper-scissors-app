@@ -1,38 +1,22 @@
-import { useState, useCallback, useMemo } from "react";
+import { useMemo } from "react";
 import "./App.css";
 import CssBaseline from "@mui/material/CssBaseline";
 import Box from "@mui/material/Box";
 import { ThemeProvider } from "@mui/material/styles/";
 import { darkTheme, lightTheme } from "./themes.ts";
 import InfoBar from "./InfoBar.tsx";
-import { gamesSocket, socket } from "./socketio/socket";
 import Lobby from "./lobby/Lobby";
 import MainMenu from "./MainMenu.tsx";
 import { UserContext } from "./Context";
 import Navbar from "./navbar/Navbar.tsx";
 import Footer from "./Footer.tsx";
 import Room from "./room/Room.tsx";
-import type { RoomResponseType } from "./types";
-import { useUser } from "./hooks/useUser.ts";
+import { useUser } from "./hooks/use-user/useUser.ts";
+import { useInRoom } from "./hooks/useInRoom.ts";
 
 export default function App() {
-  const [inRoom, setInRoom] = useState<string>("mainMenu");
   const { user, handleSetUser, isConnected, updateGameStats } = useUser();
-
-  const joinRoom = useCallback((roomName: string) => {
-    socket.emit("joinRoom", roomName, (response: RoomResponseType) => {
-      setInRoom(response.roomName);
-    });
-    gamesSocket.emit("leaveAllGames", roomName);
-  }, []);
-
-  const joinLobby = useCallback(async () => {
-    joinRoom("lobby");
-  }, [joinRoom]);
-
-  const handleSetInRoom = useCallback((roomName: string) => {
-    setInRoom(roomName);
-  }, []);
+  const { inRoom, joinLobby, joinRoom, handleSetInRoom } = useInRoom();
 
   const contextValue = useMemo(
     () => ({
