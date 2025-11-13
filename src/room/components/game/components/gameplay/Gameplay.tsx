@@ -110,7 +110,10 @@ const Gameplay = ({
               />
             ) : (
               // If we are a spectator
-              <SpectatorView status={gameState.status} />
+              <SpectatorView
+                status={gameState.status}
+                winner={gameState.winner}
+              />
             )}
             {gameState.status === "finished" && previousRound === undefined && (
               // If game has ended and there's no previous round (i.e conceded round 1)
