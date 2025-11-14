@@ -47,7 +47,7 @@ const Move = ({ playerChoice, player, delay }: Props) => {
           {player.name}
         </Typography>
         <img
-          src={`/images/${safeChoice}.svg`}
+          src={`/images/icon-${safeChoice}.svg`}
           alt={`${player.name} chose ${safeChoice}`} // More descriptive
           width={50}
           height={50}

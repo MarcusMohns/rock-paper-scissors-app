@@ -13,6 +13,8 @@ import Footer from "./Footer.tsx";
 import Room from "./room/Room.tsx";
 import { useUser } from "./hooks/use-user/useUser.ts";
 import { useInRoom } from "./hooks/useInRoom.ts";
+import darkBg from "./assets/images/bg-dark.svg";
+import lightBg from "./assets/images/bg-light.svg";
 
 export default function App() {
   const { user, handleSetUser, isConnected, updateGameStats } = useUser();
@@ -49,8 +51,8 @@ export default function App() {
             backgroundSize: "cover",
             backgroundImage:
               user.themePreference === "light"
-                ? "url(images/flat-mountains.svg)"
-                : "url(images/confetti-doodles.svg)",
+                ? `url(${lightBg})`
+                : `url(${darkBg})`,
           }}
         >
           <Navbar />
