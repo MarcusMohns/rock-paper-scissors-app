@@ -34,6 +34,7 @@ const Footer = () => {
       >
         Made by @Marcusmohns using SocketIo and React
       </Typography>
+
       <Typography
         variant="subtitle2"
         sx={{
@@ -56,18 +57,7 @@ const Footer = () => {
         >
           BGJar
         </Link>
-      </Typography>
-      <Box
-        sx={{
-          boxShadow: { xs: 0, sm: 2 },
-          width: "max-content",
-          p: { xs: 0, sm: 1 },
-          px: { xs: 0, sm: 2 },
-          borderRadius: 2,
-          backgroundColor: { xs: "none", sm: "background.paper" },
-        }}
-      >
-        Icons by
+        - Icons by
         <Link
           href="https://icons8.com/"
           variant="body2"
@@ -89,7 +79,7 @@ const Footer = () => {
         >
           svgrepo
         </Link>
-      </Box>
+      </Typography>
     </Box>
   );
 };
