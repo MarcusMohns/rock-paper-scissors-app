@@ -15,9 +15,17 @@ import { useUser } from "./hooks/use-user/useUser.ts";
 import { useInRoom } from "./hooks/useInRoom.ts";
 import darkBg from "./assets/images/bg-dark.svg";
 import lightBg from "./assets/images/bg-light.svg";
+import ToastAlert from "./components/ToastAlert.tsx";
 
 export default function App() {
-  const { user, handleSetUser, isConnected, updateGameStats } = useUser();
+  const {
+    user,
+    handleSetUser,
+    isConnected,
+    updateGameStats,
+    error,
+    handleSetError,
+  } = useUser();
   const { inRoom, joinLobby, joinRoom, handleSetInRoom } = useInRoom();
 
   const contextValue = useMemo(
@@ -63,6 +71,12 @@ export default function App() {
           ) : (
             <Room roomName={inRoom} joinRoom={joinRoom} />
           )}
+          <ToastAlert
+            open={error.status}
+            handleClose={() => handleSetError({ ...error, status: false })}
+            message={error.message}
+            severity="error"
+          />
           <Footer />
         </Box>
       </ThemeProvider>

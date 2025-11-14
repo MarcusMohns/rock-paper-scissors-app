@@ -12,6 +12,21 @@ export type UserType = {
   };
 };
 
+export type ErrorResponseType = {
+  type: "error";
+  data: ErrorType;
+};
+
+export type UserResponseType = {
+  type: "ok";
+  data: UserType;
+};
+
+export type ErrorType = {
+  status: boolean;
+  message: string;
+};
+
 export type RoomType = {
   name: string;
   users: UserType[];
@@ -40,11 +55,6 @@ export type ChoiceSubmittedResponseType = {
 };
 export type ResponseType = {
   status: string;
-};
-
-export type ErrorType = {
-  status: boolean;
-  message: string;
 };
 
 export type PlayersType = {
