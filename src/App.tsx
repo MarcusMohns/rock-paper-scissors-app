@@ -75,7 +75,7 @@ export default function App() {
             open={error.status}
             handleClose={() => handleSetError({ ...error, status: false })}
             message={error.message}
-            severity="error"
+            severity="warning"
           />
           <Footer />
         </Box>
