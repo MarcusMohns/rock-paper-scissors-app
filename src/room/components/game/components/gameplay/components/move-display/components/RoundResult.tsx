@@ -34,7 +34,7 @@ const RoundResult = ({ round, players }: Props) => {
           }}
         >
           <img
-            src={`/images/${round.player1Choice}.svg`}
+            src={`/images/icon-${round.player1Choice}.svg`}
             alt={round.player1Choice}
             width={26}
             height={26}
@@ -51,7 +51,7 @@ const RoundResult = ({ round, players }: Props) => {
           }}
         >
           <img
-            src={`/images/${round.player2Choice}.svg`}
+            src={`/images/icon-${round.player2Choice}.svg`}
             alt={round.player2Choice}
             width={26}
             height={26}

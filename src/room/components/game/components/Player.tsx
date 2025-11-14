@@ -27,7 +27,13 @@ const Player = ({ player, winner }: Props) => {
             bottom: 26,
           }}
         >
-          <img src="images/crown.png" alt="crown" width="32" height="32" />
+          <img
+            src="images/crown.png"
+            alt="crown"
+            width="32"
+            height="32"
+            aria-hidden
+          />
         </Box>
       </Box>
     </Zoom>

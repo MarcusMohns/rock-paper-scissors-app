@@ -70,14 +70,14 @@ const RoundResults = ({ history, userId }: Props) => {
                     }}
                   >
                     <img
-                      src={`images/${round.player1Choice}.svg`}
+                      src={`images/icon-${round.player1Choice}.svg`}
                       alt={round.player1Choice}
                       height={"40px"}
                       width={"40px"}
                     />
                     vs
                     <img
-                      src={`images/${round.player2Choice}.svg`}
+                      src={`images/icon-${round.player2Choice}.svg`}
                       alt={round.player2Choice}
                       height={"40px"}
                       width={"40px"}

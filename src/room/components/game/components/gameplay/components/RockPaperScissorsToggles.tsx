@@ -61,7 +61,12 @@ const RockPaperScissorsToggle = ({
           justifyContent: "center",
         }}
       >
-        <img src={`/images/${value}.svg`} alt={value} width={30} height={30} />
+        <img
+          src={`/images/icon-${value}.svg`}
+          alt={value}
+          width={30}
+          height={30}
+        />
       </Box>
       <Typography variant="subtitle2">{value}</Typography>
     </Button>

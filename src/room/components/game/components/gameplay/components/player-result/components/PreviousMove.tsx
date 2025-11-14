@@ -49,7 +49,7 @@ const PreviousMove = ({ playerMove }: Props) => {
         tbdIcon
       ) : (
         <img
-          src={`/images/${safeMove}.svg`}
+          src={`/images/icon-${safeMove}.svg`}
           alt={safeMove}
           width={30}
           height={30}
