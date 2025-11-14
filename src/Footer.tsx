@@ -34,6 +34,29 @@ const Footer = () => {
       >
         Made by @Marcusmohns using SocketIo and React
       </Typography>
+      <Typography
+        variant="subtitle2"
+        sx={{
+          boxShadow: { xs: 0, sm: 2 },
+          width: "max-content",
+          p: { xs: 0, sm: 1 },
+          px: { xs: 0, sm: 2 },
+          borderRadius: 2,
+          backgroundColor: { xs: "none", sm: "background.paper" },
+        }}
+      >
+        Backgrounds by
+        <Link
+          href="https://bgjar.com"
+          variant="body2"
+          target="_blank"
+          rel="noopener"
+          color="inherit"
+          sx={{ mx: 0.5 }}
+        >
+          BGJar
+        </Link>
+      </Typography>
       <Box
         sx={{
           boxShadow: { xs: 0, sm: 2 },
