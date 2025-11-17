@@ -10,7 +10,6 @@ type Props = {
 };
 const RoomInfo = ({ roomName }: Props) => {
   const [usersInRoom, setUsersInRoom] = useState<UserType[]>([]);
-
   const updateUserList = useCallback(() => {
     socket.emit("fetchUsersInRoom", roomName, (response: UserType[]) => {
       setUsersInRoom(response);
